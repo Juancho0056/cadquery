@@ -3,7 +3,7 @@ import sys, zipfile, re
 from pathlib import Path
 import trimesh as tm, numpy as np
 from lxml import etree as E
-from measure import Q
+from .measure import Q
 
 def mesh_xml(m):
     me=E.Element(Q('mesh'));vs=E.SubElement(me,Q('vertices'));fs=E.SubElement(me,Q('triangles'))

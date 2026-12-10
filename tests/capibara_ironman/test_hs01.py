@@ -1,12 +1,14 @@
 import json, os
 from pathlib import Path
+import pytest
+for dependency in ('vtk','shapely','scipy','trimesh','lxml'):
+    pytest.importorskip(dependency, reason='Install requirements-ironman.txt for armor tests')
 import cadquery as cq
 import numpy as np
-import pytest
 import trimesh as tm
 from scipy.interpolate import RegularGridInterpolator
-from dorsal import panel
-from validate import validate
+from capibara_ironman.dorsal import panel
+from capibara_ironman.validate import validate
 
 def test_panel_has_planar_crown_and_one_solid():
     ip=RegularGridInterpolator(([25.,55.],[-25.,25.]),np.full((2,2),20.))

@@ -5,7 +5,7 @@ import cadquery as cq
 import numpy as np
 from scipy.interpolate import RegularGridInterpolator
 from shapely.geometry import Polygon, Point
-from measure import CX, OUTLINE
+from .measure import CX, OUTLINE
 MAIN=[(3.5,48.0),(6.6,49.6),(11.3,48.7),(13.8,46.7),(12.3,43.0),(10.7,36.6),(5.5,39.7)]
 SIDE=[(14.6,46.1),(17.6,43.3),(18.2,40.0),(16.0,35.0),(14.0,31.5),(12.4,32.5),(13.3,39.5)]
 CAP=[(3.5,49.7),(6.7,52.5),(10.1,52.0),(13.0,50.4),(11.8,48.9),(6.5,50.0)]

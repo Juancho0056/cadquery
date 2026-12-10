@@ -1,7 +1,7 @@
 import sys,json
 from pathlib import Path
 import numpy as np, trimesh as tm, vtk
-from measure import locator, rear, read_objects
+from .measure import locator, rear, read_objects
 
 def intersections(loc,p,d):
     pts=vtk.vtkPoints(); ids=vtk.vtkIdList();loc.IntersectWithLine(p+60*d,p-60*d,1e-6,pts,ids)

@@ -15,3 +15,5 @@ R10D: independent carrier and magnetic gap test fixture; 22/22 local tests, four
 R10E: 3312 symmetric seat/shift candidates screened; rear candidate gap 2.47 mm but tested insertion paths fail wall target. 26/26 local tests. No production fit; move to R11 internal-access parametric body reconstruction. See [R10E](modular_armor/R10E.md). Manufacturing plates unchanged.
 
 R11: native section-loft upper-body prototype with open base and two inward-facing rear seats; 29/29 local tests. Sampled axial skin 1.85–1.87 mm and eight insertion positions per side pass; exterior contour differs locally up to 5.61 mm, not approved. No manufacturing release; R07 unchanged. See [R11](modular_armor/R11.md).
+
+Visual review: R11 exterior rejected. R10E/R07 reference exterior frozen; hybrid internal CAD adaptation prioritized. Native reconstruction is separate and requires interface-specific geometry and visual acceptance. See [ADR](modular_armor/ADR-Exterior-preservation.md). No manufacturing changes.

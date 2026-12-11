@@ -4,3 +4,4 @@ trimesh>=4.7,<5
 shapely>=2,<3
 lxml>=5
 pytest>=8,<10
+scipy>=1.11

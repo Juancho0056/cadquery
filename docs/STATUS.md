@@ -11,3 +11,5 @@ R10/R10B: provisional assembly registration and magnetic alignment; 15/15 local 
 R10C: native cavity and coaxial seat tools; 18/18 local tests, ten STEP solids. Direct cutting rejected by sampled clearance, exterior reserve, unsupported floor and candidate gap screens. See [R10C](modular_armor/R10C.md). R07 and manufacturing plates unchanged.
 
 R10D: independent carrier and magnetic gap test fixture; 22/22 local tests, four positioned carrier candidates rejected in current pose. Fixture 3MF and STEP generated; physical force and slicer NOT_RUN. See [R10D](modular_armor/R10D.md). Manufacturing plates unchanged.
+
+R10E: 3312 symmetric seat/shift candidates screened; rear candidate gap 2.47 mm but tested insertion paths fail wall target. 26/26 local tests. No production fit; move to R11 internal-access parametric body reconstruction. See [R10E](modular_armor/R10E.md). Manufacturing plates unchanged.

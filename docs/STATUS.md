@@ -9,3 +9,5 @@ R09: six additional measured channel frames; eight upper-body disk positions, 10
 R10/R10B: provisional assembly registration and magnetic alignment; 15/15 local tests. Rigid magnet-only poses rejected due to sampled interference; surface-driven pose and local cavity adaptation next. See [R10B](modular_armor/R10B.md). No print release; R07 unchanged.
 
 R10C: native cavity and coaxial seat tools; 18/18 local tests, ten STEP solids. Direct cutting rejected by sampled clearance, exterior reserve, unsupported floor and candidate gap screens. See [R10C](modular_armor/R10C.md). R07 and manufacturing plates unchanged.
+
+R10D: independent carrier and magnetic gap test fixture; 22/22 local tests, four positioned carrier candidates rejected in current pose. Fixture 3MF and STEP generated; physical force and slicer NOT_RUN. See [R10D](modular_armor/R10D.md). Manufacturing plates unchanged.

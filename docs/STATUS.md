@@ -23,3 +23,5 @@ R11B: user authorized original native design iteration. 15 independently exporte
 R11C: refined original body silhouette after R11B visual rejection. 12 native solids, 5 new local tests passed; visual acceptance pending. Existing fabrication unchanged. See [R11C](modular_armor/R11C.md).
 
 R11D: measured 166 exterior contours and native ruled-loft upper body. 98/103 sampled contours within 0.5 mm, max 3.56 mm. Two local tests passed; head/interface defects and surface banding remain. Other nine body parts remain reference meshes. Visual inspection only. See [R11D](modular_armor/R11D.md). Existing fabrication unchanged.
+
+R11F/R11G: user-generated QuadriFlow A refined via guarded projection; editable 89,944 quads and detail 359,776 quads, two synthetic tests passed. Residual deviations and mechanical features not accepted. See [R11G](modular_armor/R11G.md). No manufacturing changes.

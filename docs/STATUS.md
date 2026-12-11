@@ -3,3 +3,5 @@ Base previamente confirmada: 141 PASS (7720e8b). Se preserva serial_arm anterior
 
 ## Modular magnetic armor (independent scope)
 R07 frozen for physical print feedback. R08: 28 local meshes audited, 8/8 local CAD tests, four positioned STEP tools/disks reimported. See [R08](modular_armor/R08.md). Assembly, magnet retention/force, physical validation and remote CI remain NOT_RUN. No production release.
+
+R09: six additional measured channel frames; eight upper-body disk positions, 10/10 local tests, inspection-only STEP/3MF. Rear candidate positions retracted 2 mm; alignment unresolved. Lower seats unresolved. See [R09](modular_armor/R09.md). R07 print files unchanged.

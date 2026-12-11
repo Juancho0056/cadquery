@@ -7,3 +7,5 @@ R07 frozen for physical print feedback. R08: 28 local meshes audited, 8/8 local 
 R09: six additional measured channel frames; eight upper-body disk positions, 10/10 local tests, inspection-only STEP/3MF. Rear candidate positions retracted 2 mm; alignment unresolved. Lower seats unresolved. See [R09](modular_armor/R09.md). R07 print files unchanged.
 
 R10/R10B: provisional assembly registration and magnetic alignment; 15/15 local tests. Rigid magnet-only poses rejected due to sampled interference; surface-driven pose and local cavity adaptation next. See [R10B](modular_armor/R10B.md). No print release; R07 unchanged.
+
+R10C: native cavity and coaxial seat tools; 18/18 local tests, ten STEP solids. Direct cutting rejected by sampled clearance, exterior reserve, unsupported floor and candidate gap screens. See [R10C](modular_armor/R10C.md). R07 and manufacturing plates unchanged.

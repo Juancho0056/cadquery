@@ -19,3 +19,5 @@ R11: native section-loft upper-body prototype with open base and two inward-faci
 Visual review: R11 exterior rejected. R10E/R07 reference exterior frozen; hybrid internal CAD adaptation prioritized. Native reconstruction is separate and requires interface-specific geometry and visual acceptance. See [ADR](modular_armor/ADR-Exterior-preservation.md). No manufacturing changes.
 
 R11B: user authorized original native design iteration. 15 independently exported CAD solids, 32/32 local tests; visual inspection only, no magnet seats or assembly validation. R07 fabrication and R10E reference preserved. See [R11B](modular_armor/R11B.md).
+
+R11C: refined original body silhouette after R11B visual rejection. 12 native solids, 5 new local tests passed; visual acceptance pending. Existing fabrication unchanged. See [R11C](modular_armor/R11C.md).

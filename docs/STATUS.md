@@ -27,3 +27,5 @@ R11D: measured 166 exterior contours and native ruled-loft upper body. 98/103 sa
 R11F/R11G: user-generated QuadriFlow A refined via guarded projection; editable 89,944 quads and detail 359,776 quads, two synthetic tests passed. Residual deviations and mechanical features not accepted. See [R11G](modular_armor/R11G.md). No manufacturing changes.
 
 R11H/R11L: visual hybrid upper plus nine topology-preserved editable parts, measured mating-plane assembly poses, 10 closed single-component meshes. Local OBJ and 3MF roundtrip pass; no full native CAD, GUI, magnet fit, physical or CI validation. See [R11L](modular_armor/R11L.md). Body only; manufacturing files unchanged.
+
+R11M–R11O: corrected face pose, color inspection and two measured eye inserts; 12 editable meshes. Waist sampled overlap zero, five torso slots and both arms screened; arms below preferred wall. Full mechanical/physical fit remains unresolved. See [R11O](modular_armor/R11O.md). Existing manufacturing unchanged.

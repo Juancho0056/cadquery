@@ -29,3 +29,5 @@ R11F/R11G: user-generated QuadriFlow A refined via guarded projection; editable 
 R11H/R11L: visual hybrid upper plus nine topology-preserved editable parts, measured mating-plane assembly poses, 10 closed single-component meshes. Local OBJ and 3MF roundtrip pass; no full native CAD, GUI, magnet fit, physical or CI validation. See [R11L](modular_armor/R11L.md). Body only; manufacturing files unchanged.
 
 R11M–R11O: corrected face pose, color inspection and two measured eye inserts; 12 editable meshes. Waist sampled overlap zero, five torso slots and both arms screened; arms below preferred wall. Full mechanical/physical fit remains unresolved. See [R11O](modular_armor/R11O.md). Existing manufacturing unchanged.
+
+R11P/R12A: ear mounting visually accepted; R11P frozen as reference. Two non-destructive regional body controls, 4 corner checks and 194 unchanged sampled internal loops. Flank/belly controls rejected visually. Blender GUI, full parameterization, mechanical/physical fit and CI pending. See [R12A](modular_armor/R12A.md). No manufacturing changes.

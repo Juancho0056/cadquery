@@ -1,0 +1,103 @@
+{
+  "revision": "CAD09",
+  "baseline": {
+    "wrist": "CAD08 unchanged",
+    "union": "CAD07 unchanged",
+    "shoulder": "R13.04R"
+  },
+  "status": "Local equivalent CAD build, STL, VTK rays, static grid and real render executed; portable CLI and Blender pending",
+  "reference": {
+    "source": "R13_04P_Informe.json / R13_04R_Hombrera_L.npz",
+    "tilt_y_deg": -15,
+    "inner_mouth": [
+      -37,
+      -3.5,
+      62.3
+    ],
+    "top_mouth": [
+      -45.48944400282889,
+      0,
+      73.2666569905216
+    ],
+    "top_normal": [
+      -0.25881904510252074,
+      0,
+      0.9659258262890683
+    ],
+    "original_triangles": 305446
+  },
+  "cad": {
+    "valid": true,
+    "solids": 1,
+    "faces": 106,
+    "volume_mm3": 4446.618603603938
+  },
+  "stl": {
+    "vertices": 2479,
+    "triangles": 4954,
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 4447.329181069775
+  },
+  "seats": {
+    "inner": {
+      "floor_rays": 128,
+      "depth_mm": 2.95,
+      "original_floor_depth_mm": 2.9
+    },
+    "top": {
+      "floor_rays": 128,
+      "depth_range_mm": [
+        2.949996909705377,
+        2.9500021028723546
+      ]
+    },
+    "side_negative": {
+      "mouth": [
+        -31.5,
+        -15,
+        60.8
+      ],
+      "floor_rays": 128,
+      "depth_mm": 2.9499998092651367
+    },
+    "side_positive": {
+      "mouth": [
+        -31.5,
+        14.65,
+        60.8
+      ],
+      "floor_rays": 128,
+      "depth_mm": 2.9500001907348636
+    },
+    "rim_rays_each": 32,
+    "side_nominal_radial_wall_mm": 0.9
+  },
+  "grid": {
+    "origin_mm": [
+      -65,
+      -20,
+      48
+    ],
+    "spacing_mm": 0.2,
+    "dimensions": [
+      201,
+      201,
+      161
+    ],
+    "overlaps": {
+      "CAD07": 0,
+      "CAD08": 0,
+      "Body_upper": 0
+    },
+    "hand_and_glove": "disjoint bounding boxes"
+  },
+  "limitations": [
+    "Lateral seat centers are approximated from original cross sections; original lateral ray depths are much shallower. Converting to 2.95 mm pockets is experimental, not proven compatible with accessories.",
+    "Internal seat mouth retained; floor nominally 0.05 mm deeper than R13.04R.",
+    "Outer contour and relief newly lofted, not exact replica or literal rigid rotation; top and lower seat axes preserve approved pose.",
+    "Side radial wall nominal 0.9 mm, requires reinforcement check before print.",
+    "Static occupancy does not certify continuous insertion, exact collision or minimum wall thickness; no right mirror or print approval.",
+    "Published CLI and Blender preview not executed here."
+  ]
+}

@@ -1,0 +1,80 @@
+"""CAD07 actual body assembly: no artificial shifts, all 13 body parts."""
+from pathlib import Path
+import sys,json
+import numpy as np
+
+def main():
+    import bpy
+    from mathutils import Vector
+    text=bpy.context.space_data.text if bpy.context.space_data and bpy.context.space_data.type=='TEXT_EDITOR' else None
+    path=Path(bpy.path.abspath(text.filepath)).resolve() if text and text.filepath else Path(__file__).resolve()
+    sys.path.insert(0,str(path.parent))
+    from cad07_body_reference import body,armor,npz
+    project=path.parent.parent;folder=project/'generated'/'CAD07'
+    if not (folder/'manifest.json').exists():raise RuntimeError('Ejecutar build_arm_union_CAD07.py en PowerShell primero.')
+    manifest=json.loads((folder/'manifest.json').read_text(encoding='utf-8'))
+    if manifest['revision']!='CAD07' or manifest['wrist_revision']!='CAD05':raise ValueError('Wrong manifest')
+    refs=body(project/'master');originals=armor(project/'master')
+    candidates={n:npz(folder/(n+'.npz'),manifest['assets'][n]['sha256']) for n in ('Muneca_L_CAD05','Union_L_CAD07')}
+    def material(name,color,metal=0):
+        m=bpy.data.materials.new('CAD07 '+name);m.diffuse_color=(*color,1);m.use_nodes=True
+        bs=m.node_tree.nodes.get('Principled BSDF');bs.inputs['Base Color'].default_value=m.diffuse_color;bs.inputs['Metallic'].default_value=metal;bs.inputs['Roughness'].default_value=.43
+        return m
+    skin=material('cuerpo',(.52,.31,.15));nose=material('nariz',(.15,.075,.045));eyes=material('ojos',(.035,.022,.015))
+    red=material('rojo',(.55,.045,.065),.12);gold=material('amarillo',(.78,.42,.055),.25)
+    meshes={}
+    for group in (refs,originals,candidates):
+        for n,(v,f) in group.items():
+            me=bpy.data.meshes.new(n);me.from_pydata(v.tolist(),[],f.tolist());me.update()
+            mat=(eyes if n.startswith('Eye') else nose if n=='Nose_mouth' else skin) if n in refs else gold if 'Union' in n else red
+            me.materials.append(mat)
+            for poly in me.polygons:poly.use_smooth=n not in candidates
+            meshes[n]=me
+    scenes=[]
+    # Absolute world coordinates are preserved, even in detail views.
+    for name,direction,center,scale,mode in [
+        ('Cuerpo_completo',(-1,-1,.15),(-8,0,55),145,'solid'),
+        ('Detalle_exterior',(-1,-.75,.2),(-44,0,48),67,'solid'),
+        ('Acople_interno',(1,0,.45),(-44,0,48),60,'wire'),
+        ('Piezas_solas',(1,0,.45),(-44,0,48),55,'none'),
+        ('Original_montado',(-1,-.75,.2),(-44,0,48),67,'original')]:
+        scene=bpy.data.scenes.new('CAD07_'+name);scene.unit_settings.system='METRIC';scene.unit_settings.scale_length=.001
+        scene.render.engine='BLENDER_EEVEE';scene.render.resolution_x=1400;scene.render.resolution_y=1050;scene.render.resolution_percentage=100
+        scene.world=bpy.data.worlds.new(scene.name+'_World');scene.world.use_nodes=True
+        bg=scene.world.node_tree.nodes.get('Background');bg.inputs[0].default_value=(.12,.12,.12,1);bg.inputs[1].default_value=.6
+        for title in ('CUERPO_ORIGINAL','ARMADURA_ORIGINAL','ARMADURA_CAD'):
+            col=bpy.data.collections.new(scene.name+'_'+title);scene.collection.children.link(col)
+        bcol,ocol,ccol=list(scene.collection.children)
+        def put(n,col,reference):
+            ob=bpy.data.objects.new(n,meshes[n]);col.objects.link(ob)
+            ob['role']='Reference original, nominal pose' if reference else 'CAD candidate'
+            if reference:
+                ob.hide_select=True;ob.lock_location=(True,)*3;ob.lock_rotation=(True,)*3;ob.lock_scale=(True,)*3
+            return ob
+        if mode!='none':
+            for n in refs:
+                ob=put(n,bcol,True)
+                if n=='Waist_key':ob.hide_set(True);ob.hide_render=True
+                if mode=='wire':ob.display_type='WIRE';ob.hide_render=True
+        if mode=='original':
+            for n in originals:put(n,ocol,True)
+        else:
+            for n in candidates:put(n,ccol,False)
+            if mode!='none':
+                for n in ('Original_Hombrera','Original_Guante'):
+                    ob=put(n,ocol,True)
+                    if mode=='wire':ob.display_type='WIRE';ob.hide_render=True
+        center=Vector(center);forward=Vector(direction).normalized();rot=(-forward).to_track_quat('-Z','Y')
+        right=rot@Vector((1,0,0));up=rot@Vector((0,1,0))
+        cd=bpy.data.cameras.new(scene.name+'_Camera');cam=bpy.data.objects.new(scene.name+'_Camera',cd);scene.collection.objects.link(cam)
+        cam.location=center+forward*220;cam.rotation_euler=rot.to_euler();cd.type='ORTHO';cd.ortho_scale=scale;cd.clip_end=700;scene.camera=cam
+        for light,pos,energy,size in [('Key',forward*80+up*65-right*40,450000,80),('Fill',forward*60+right*65,220000,65),('Rim',-forward*45+up*50,280000,55)]:
+            ld=bpy.data.lights.new(light,'AREA');ld.energy=energy;ld.shape='DISK';ld.size=size
+            ob=bpy.data.objects.new(light,ld);scene.collection.objects.link(ob);ob.location=center+pos;ob.rotation_euler=(center-ob.location).to_track_quat('-Z','Y').to_euler()
+        scene['status']='Nominal assembly; CAD05 wrist + CAD07 union; original shoulder/glove; no print approval';scenes.append(scene)
+    if bpy.context.window:
+        bpy.context.window.scene=scenes[0]
+        for area in bpy.context.screen.areas:
+            if area.type=='VIEW_3D':area.spaces.active.region_3d.view_perspective='CAMERA';area.spaces.active.overlay.show_overlays=False
+    print('CAD07: cuerpo completo (13 piezas), brazo en coordenadas reales, referencia original intacta.')
+if __name__=='__main__':main()

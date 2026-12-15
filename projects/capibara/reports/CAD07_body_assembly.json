@@ -1,0 +1,124 @@
+{
+  "revision": "CAD07",
+  "baseline": {
+    "wrist": "CAD05 unchanged",
+    "gold": "CAD06"
+  },
+  "status": "local equivalent CAD construction, 13 original body parts, static occupancy tests and VTK renders executed",
+  "body_parts": 13,
+  "assembly_pose": "nominal OBJ + assembly_origin_mm, no rig or animated posture",
+  "changes": {
+    "gold_lower_shell_start_mm": [
+      40.9,
+      39.1
+    ],
+    "hand_relief": "four-section elliptical subtraction on added shell",
+    "top_closure": "three-section CAD roof, with bore protected",
+    "wrist_unchanged": true
+  },
+  "rejected_trials": [
+    {
+      "start_z_mm": 39.1,
+      "hand_overlap_points": 319
+    },
+    {
+      "start_z_mm": 39.7,
+      "hand_overlap_points": 128
+    },
+    {
+      "start_z_mm": 40.1,
+      "hand_overlap_points": 44
+    }
+  ],
+  "cad": {
+    "valid": true,
+    "solids": 1,
+    "volume_mm3": 4062.629149675261,
+    "intersection_wrist_mm3": 0,
+    "minimum_distance_wrist_mm": 0.20000000000000284
+  },
+  "stl": {
+    "vertices": 2620,
+    "triangles": 5236,
+    "closed": true,
+    "winding_consistent": true,
+    "volume_mm3": 4064.1555311260254
+  },
+  "grid": {
+    "spacing_mm": 0.2,
+    "origin_mm": [
+      -65,
+      -17,
+      18
+    ],
+    "dimensions": [
+      201,
+      176,
+      246
+    ],
+    "pair_order": [
+      "wrist",
+      "union"
+    ],
+    "baseline_overlaps": {
+      "Body_upper": [
+        0,
+        0
+      ],
+      "Hand_L": [
+        0,
+        0
+      ],
+      "Original_Hombrera": [
+        0,
+        0
+      ],
+      "Original_Guante": [
+        0,
+        0
+      ]
+    },
+    "CAD07_overlaps": {
+      "Body_upper": [
+        0,
+        0
+      ],
+      "Hand_L": [
+        0,
+        0
+      ],
+      "Original_Hombrera": [
+        0,
+        0
+      ],
+      "Original_Guante": [
+        0,
+        0
+      ]
+    },
+    "added_occupied_points": 34567
+  },
+  "magnetic_rays": {
+    "body": {
+      "samples": 128,
+      "depth_min_mm": 2.949998334130591,
+      "depth_max_mm": 2.9500023440206125,
+      "max_change_mm": 0
+    },
+    "lower": {
+      "samples": 128,
+      "max_change_mm": 0
+    },
+    "upper": {
+      "samples": 128,
+      "max_change_mm": 0
+    }
+  },
+  "limitations": [
+    "The upper relief is only partly closed; the marked vertical recess is still visible and needs a coordinated shoulder redesign.",
+    "The red wrist opening is not changed in CAD07. It must accommodate the body hand and cannot be filled blindly.",
+    "The gold shell is extended rather than translating the part. All three magnet axes are unchanged.",
+    "Static nominal pose, not a rig evaluation or insertion path; sampled overlaps are not collision certification.",
+    "Original shoulder/glove kept as references; no print approval. Published wrapper and Blender not executed here."
+  ]
+}

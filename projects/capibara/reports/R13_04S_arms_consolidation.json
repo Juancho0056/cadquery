@@ -1,0 +1,32 @@
+{
+  "revision": "R13.04S",
+  "scope": "active arm meshes only",
+  "status": "static candidate; not integrated into full Blender master",
+  "original_active_npz_bytes": 26327835,
+  "asset_bytes": 15170397,
+  "asset_count": 7,
+  "independent_parts": 8,
+  "faces": 2269192,
+  "mirror_exact": true,
+  "closed_edge_topology_parts": 8,
+  "max_coordinate_error_mm": 0.0000027891633890579044,
+  "part_faces": {
+    "Hombrera_L": 305446,
+    "Union_L": 216892,
+    "Antebrazo_L": 286672,
+    "Mano_L": 325584,
+    "Hombrera_R": 305446,
+    "Union_R": 217100,
+    "Antebrazo_R": 286672,
+    "Mano_R": 325380
+  },
+  "not_run": [
+    "Blender preview",
+    "full assembly equivalence",
+    "physical fit",
+    "wall thickness",
+    "decimation",
+    "binary publication"
+  ],
+  "notes": "M-only pieces use baked active local coordinates with original pivots; historical shape keys are not carried into the preview."
+}

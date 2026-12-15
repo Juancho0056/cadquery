@@ -1,0 +1,131 @@
+{
+  "revision": "R13.04W rejected screening",
+  "baseline": "R13.04V",
+  "status": "no geometry promoted; local experiments measured; packaged CLI not rerun",
+  "source_sha256": "518bf062d120dcc9346fc8b3c2c32d5e3305f07a2924cdd7464f375dc94d771c",
+  "region_vertices": 9352,
+  "nominal_guard_mm": 0.6,
+  "clearance": [
+    {
+      "part": "Body_upper",
+      "left_mm": 0.3479970646136357,
+      "right_mm": 0.3479961186374763,
+      "negative_vertices": 0
+    },
+    {
+      "part": "Hand",
+      "left_mm": 0.5687251225228782,
+      "right_mm": 0.5689917493732776,
+      "negative_vertices": 0
+    },
+    {
+      "part": "Union",
+      "left_mm": 0.09735113153564139,
+      "right_mm": 0.09926600884111701,
+      "negative_vertices": 0
+    },
+    {
+      "part": "Mano",
+      "left_mm": 10.660859064000057,
+      "right_mm": 10.665652892833654,
+      "negative_vertices": 0
+    },
+    {
+      "part": "Hombrera",
+      "left_mm": 12.76410841723997,
+      "right_mm": 12.7641084033757,
+      "negative_vertices": 0
+    }
+  ],
+  "baseline_stats": {
+    "global_valid": 34124,
+    "global_p05_mm": 1.0720421419965973,
+    "global_below08_fraction": 0.034521158129175944,
+    "medial_valid": 629,
+    "medial_p05_mm": 0.2864150819106029,
+    "medial_median_mm": 0.790536257419038,
+    "medial_below08_fraction": 0.5039745627980922
+  },
+  "trials": [
+    {
+      "amplitude_mm": 0.5,
+      "max_displacement_mm": 0.5,
+      "moved_vertices": 5584,
+      "global_valid": 33872,
+      "global_p05_mm": 1.1200503320519568,
+      "global_below08_fraction": 0.032327586206896554,
+      "medial_valid": 554,
+      "medial_p05_mm": 0.2751013197379144,
+      "medial_median_mm": 1.110031055070288,
+      "medial_below08_fraction": 0.42418772563176893,
+      "paired_valid": 564,
+      "paired_below08_before": 300,
+      "paired_below08_after": 260,
+      "paired_lost": 65,
+      "paired_gained": 33,
+      "global_new_below08": 7,
+      "global_fixed": 76,
+      "medial_new_below08": 0,
+      "affected_face_orientation_failures": 0,
+      "screen_pass": false
+    },
+    {
+      "amplitude_mm": 0.8,
+      "max_displacement_mm": 0.7703868605843889,
+      "moved_vertices": 5584,
+      "global_valid": 33801,
+      "global_p05_mm": 1.165435732937238,
+      "global_below08_fraction": 0.032750510339930775,
+      "medial_valid": 489,
+      "medial_p05_mm": 0.26685261280559686,
+      "medial_median_mm": 0.8458525712384027,
+      "medial_below08_fraction": 0.47443762781186094,
+      "paired_valid": 542,
+      "paired_below08_before": 300,
+      "paired_below08_after": 260,
+      "paired_lost": 87,
+      "paired_gained": 30,
+      "global_new_below08": 13,
+      "global_fixed": 76,
+      "medial_new_below08": 0,
+      "affected_face_orientation_failures": 0,
+      "screen_pass": false
+    },
+    {
+      "amplitude_mm": 1,
+      "max_displacement_mm": 0.8831594924768584,
+      "moved_vertices": 5584,
+      "global_valid": 33807,
+      "global_p05_mm": 1.1588719043514821,
+      "global_below08_fraction": 0.03292217588073476,
+      "medial_valid": 485,
+      "medial_p05_mm": 0.2818765893947006,
+      "medial_median_mm": 0.8823131064095291,
+      "medial_below08_fraction": 0.47216494845360824,
+      "paired_valid": 532,
+      "paired_below08_before": 299,
+      "paired_below08_after": 260,
+      "paired_lost": 97,
+      "paired_gained": 28,
+      "global_new_below08": 15,
+      "global_fixed": 74,
+      "medial_new_below08": 0,
+      "affected_face_orientation_failures": 0,
+      "screen_pass": false
+    }
+  ],
+  "magnet_nominal_from_setup_body": {
+    "diameter_mm": 6,
+    "thickness_mm": 2.7,
+    "slot_width_mm": 6.2,
+    "slot_gap_mm": 2.8,
+    "not_physical_measurement": true
+  },
+  "limitations": [
+    "signed distances to triangulated body at zero controls and active armor source arrays, not evaluated Blender scene",
+    "per-vertex distance guard is not certified triangle clearance",
+    "directional ray invalidation is not a physical defect proof",
+    "no candidate selected",
+    "no Blender, physical print or binary upload"
+  ]
+}

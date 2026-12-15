@@ -85,5 +85,23 @@
     "Three external mount pads are functional prototypes; aesthetic integration and load capacity pending. Magnet sizes assumed consistent with existing seats. No separate covers.",
     "Only sampled removal against back at offsets 1,3,8 mm; not continuous path or physical holding force.",
     "Full portable builder and Blender not run here. No print approval or minimum wall certification."
-  ]
+  ],
+  "full_body_grid": {
+    "body_parts": 13,
+    "assets": 5,
+    "spacing_mm": 0.25,
+    "all_overlap_points": 0,
+    "method": "disjoint bounds or static occupancy"
+  },
+  "support_grid": {
+    "spacing_mm": 0.25,
+    "minimum_distance_between_occupied_samples_mm": {
+      "CAD21": 0.5,
+      "CAD22": 0.3535533905932738
+    },
+    "occupied_back_points_within_1mm": {
+      "CAD21": 2085,
+      "CAD22": 17458
+    }
+  }
 }

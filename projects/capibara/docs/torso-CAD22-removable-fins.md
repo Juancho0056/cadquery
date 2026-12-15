@@ -6,3 +6,5 @@ Ensayo local equivalente: cinco sólidos válidos, STL cerrados, diez pares CAD 
 
 ## Abrir
 Desde el clon actualizado: `git pull --ff-only`; `py projects/capibara/tools/build_torso_CAD22.py`. Requiere CAD14 generado y maestro hidratado; genera cinco STEP/STL/NPZ en generated/CAD22, no toca las versiones anteriores. Abrir Blender > Scripting > `projects/capibara/tools/preview_torso_CAD22.py` y Alt+P. Vista inicial Aletas_montadas; Cuerpo_posterior sin aletas; Aletas_oblicua, Aletas_aisladas, Anclajes, Pechera_frontal y Espaldar_interior. El visor y CLI publicado no se ejecutaron aquí; construcción equivalente y controles locales sí. No almacenar binarios en Library/Space.
+
+Validación local adicional: los cinco activos se comprobaron contra las 13 piezas originales del cuerpo (cajas disjuntas o cuadrícula de 0,25 mm); cero solapes detectados. Los puntos ocupados del espaldar a menos de 1 mm del cuerpo aumentan de 2.085 (CAD21) a 17.458 (CAD22); distancia mínima entre muestras 0,50 → 0,354 mm. No es distancia exacta de superficies ni certificación de contacto físico.

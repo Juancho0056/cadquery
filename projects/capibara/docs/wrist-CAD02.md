@@ -1,0 +1,8 @@
+# CAD02 — ajuste dimensional de la pestaña inferior
+
+Se conserva CAD01 íntegra. CAD02 cambia únicamente el centro local del corte rectangular de 5,50 a 5,76 mm y su ancho de 3,10 a 2,48 mm, manteniendo 4,10 mm en el otro eje y la profundidad. Las medidas proceden del mapa de primeras intersecciones de S. No se reutiliza ningún triángulo en el sólido.
+
+En 8.505 rayos verticales sobre la región de la pestaña se clasifica como fondo rectangular la altura z+0,175*(x+49) entre 26,3 y 26,85 mm. IoU de la proyección pasa de 68,20 a 80,70 %, discrepancias de 1.623 a 813 puntos, error absoluto medio de 0,307 a 0,169 mm. El percentil 95 sigue en 1,48 mm por discrepancias en límites. No constituye una prueba de acople físico. El máximo del asiento circular inferior sigue en 0,379 mm. Los dos asientos magnéticos laterales/superiores mantienen sus resultados previos. Sólido válido, STL cerrado, 3.322 triángulos y cero solapes detectados con cinco vecinos izquierdos en rejilla de 0,35 mm.
+
+## Revisar
+En PowerShell, desde la raíz: `git pull --ff-only`, `py projects/capibara/tools/build_wrist_CAD02.py`. En Blender abrir `projects/capibara/tools/preview_wrist_CAD02.py` y Alt+P. Genera una carpeta nueva generated/CAD02; no sustituye CAD01 ni el original. No necesita paquetes nuevos. El exterior es deliberadamente igual al CAD01. El ensayo local ejecutó la construcción equivalente; el CLI publicado y Blender no se han ejecutado aquí. Revisión dimensional preliminar, no impresión.

@@ -1,0 +1,80 @@
+{
+  "revision": "CAD02",
+  "baseline": "CAD01",
+  "status": "local CAD solid and STL verified; visual prototype only",
+  "changes": {
+    "key_socket_center_local_mm": [
+      5.5,
+      5.76
+    ],
+    "key_socket_width_mm": [
+      3.1,
+      2.48
+    ],
+    "key_socket_height_mm": 4.1,
+    "depth_unchanged": true,
+    "all_other_geometry_unchanged": true
+  },
+  "cad": {
+    "valid": true,
+    "solids": 1,
+    "faces": 99,
+    "volume_mm3": 4137.515525632417
+  },
+  "stl": {
+    "vertices": 1663,
+    "triangles": 3322,
+    "closed": true,
+    "winding_consistent": true,
+    "volume_mm3": 4137.283403414932
+  },
+  "key_screen": {
+    "grid": {
+      "x": [
+        -45,
+        -41,
+        81
+      ],
+      "y": [
+        -2.6,
+        2.6,
+        105
+      ],
+      "samples": 8505
+    },
+    "classification": "first hit z+.175*(x+49) between 26.3 and 26.85 mm",
+    "CAD01": {
+      "iou": 0.6820141065830722,
+      "mismatches": 1623,
+      "mean_abs_mm": 0.3066046938336842,
+      "p95_mm": 1.4953342086641541
+    },
+    "CAD02": {
+      "iou": 0.8070258723000238,
+      "mismatches": 813,
+      "mean_abs_mm": 0.16883212381946539,
+      "p95_mm": 1.4804075835949106
+    }
+  },
+  "rays_max_mm": {
+    "lateral": 5.645751883776029e-7,
+    "superior": 0.0006468906009473585,
+    "base": 0.3787682770437506,
+    "key": 0.14419968873188438
+  },
+  "neighbor_voxel_screen": {
+    "spacing_mm": 0.35,
+    "side": "L",
+    "Body_upper": 0,
+    "Hand_L": 0,
+    "Union_L": 0,
+    "Mano_L": 0,
+    "Hombrera_L": 0
+  },
+  "limitations": [
+    "Only key socket width and center corrected; lower circular bore maximum difference remains 0.379 mm.",
+    "Key sampling is a projected floor classification, not physical fit certification.",
+    "Exterior and wall thickness not modified; chamfers pending.",
+    "Portable CLI and Blender preview not executed here; local equivalent CAD build tested. No print approval."
+  ]
+}

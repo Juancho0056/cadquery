@@ -1,0 +1,100 @@
+{
+  "revision": "CAD10",
+  "baseline": "CAD09",
+  "status": "Actual local equivalent CadQuery solid, STL, grid and VTK comparison tested; portable CLI and Blender pending",
+  "changes": {
+    "body_side_outer_x_mm": {
+      "z52_3": [
+        -30.5,
+        -29.6
+      ],
+      "z56_5": [
+        -29.3,
+        -27.7
+      ],
+      "z60_5": [
+        -28.6,
+        -27
+      ],
+      "z64_6": [
+        -28.7,
+        -27.5
+      ],
+      "z68_9": [
+        -29.7,
+        -29
+      ]
+    },
+    "inner_cavity_end_x_mm": [
+      -24,
+      -31
+    ],
+    "relief": "asymmetric elliptic loft with lower center y=0.6, upper y=0.3; expanded lower sections",
+    "magnet_centers_and_axes": "unchanged from CAD09"
+  },
+  "cad": {
+    "valid": true,
+    "solids": 1,
+    "faces": 121,
+    "volume_mm3": 5028.464015545452
+  },
+  "stl": {
+    "vertices": 2764,
+    "triangles": 5524,
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 5030.043219851978
+  },
+  "support_grid": {
+    "origin_mm": [
+      -65,
+      -20,
+      48
+    ],
+    "spacing_mm": 0.2,
+    "dimensions": [
+      201,
+      201,
+      161
+    ],
+    "minimum_distance_between_occupied_samples_mm": {
+      "original": 0.4898979485566356,
+      "CAD09": 2.078460969082653,
+      "CAD10": 0.5656854249492381
+    },
+    "occupied_shoulder_points_within_1mm_of_body": {
+      "original": 1229,
+      "CAD09": 0,
+      "CAD10": 539
+    },
+    "CAD10_overlaps": {
+      "Body_upper": 0,
+      "Union_L_CAD07": 0,
+      "Muneca_L_CAD08": 0
+    }
+  },
+  "rejected_trials": {
+    "body_overlap_counts": [
+      4,
+      24,
+      49,
+      52
+    ]
+  },
+  "seats": {
+    "floor_rays_each": 128,
+    "rim_rays_each": 32,
+    "depth_range_mm": [
+      2.949996909705377,
+      2.9500021028723546
+    ],
+    "max_rim_abs_deviation_mm": 0.000003039761537437852
+  },
+  "limitations": [
+    "Support distance is between occupied grid samples, not exact surface clearance or physical support. Body grid clipped to shoulder region.",
+    "New shell is not a rigid translation; body-side geometry is fuller and relief asymmetric. Visual shape needs approval.",
+    "Side seats remain experimental and retain 0.9 mm nominal radial wall; no full thickness or physical insertion validation.",
+    "Only local equivalent construction, ray tests and grid with body/union/wrist executed; published CLI and Blender not executed here.",
+    "No print approval; wrist and gold preserved."
+  ]
+}

@@ -9,6 +9,7 @@ import subprocess
 import tempfile
 import zipfile
 from pathlib import Path, PurePosixPath
+from verify_master import verify
 
 EXPECTED = "518bf062d120dcc9346fc8b3c2c32d5e3305f07a2924cdd7464f375dc94d771c"
 COUNT = 460
@@ -95,6 +96,7 @@ def main():
                 staged = subprocess.check_output(["git", "-C", str(repo), "show", ":" + path])
                 if hashlib.sha256(staged).hexdigest() != records[name]["sha256"]:
                     raise SystemExit("Staged byte verification failed: " + path)
+        verify(target, manifest, repo)
         print("Master staged; exact file bytes and LFS pointers verified.")
         if a.push:
             git(repo, "commit", "-m", "chore(capibara): import verified R13.04S editable master")

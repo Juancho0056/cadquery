@@ -16,6 +16,14 @@
     "mtl": 1,
     "3mf": 1
   },
-  "status": "bootstrap_only; full import pending",
-  "base_commit": "8622e11c70c52be96b2855299bcf9eebf90a5c1b"
+  "status": "partial_bootstrap; full LFS import and clean clone pending",
+  "base_commit": "8622e11c70c52be96b2855299bcf9eebf90a5c1b",
+  "inventory_sha256": "8da9787e9e9f5304d9e5e7e727e97d6165d4baeb7dc5c305ea05abf3e434258d",
+  "lfs_files": 214,
+  "lfs_bytes": 294688098,
+  "local_verifier_tests": [
+    "complete original inventory accepted",
+    "one-byte corruption rejected",
+    "missing file rejected"
+  ]
 }

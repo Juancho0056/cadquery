@@ -22,3 +22,16 @@ Si la rama local ya existe, usar `git switch feature/capibara-blender-master` y 
 - Corregir zonas delgadas y cortes residuales, preservando ajuste y modularidad.
 - R13.04S es revisión visual; no imprimir como definitiva.
 - Los ZIP y 3MF son entregables trazables a commits; el repositorio debe ser la fuente de verdad tras completar y verificar la carga.
+
+## Verificación independiente del ZIP
+
+Después de publicar, ejecutar desde un clon limpio de la rama:
+
+```bash
+git lfs pull
+python projects/capibara/tools/verify_master.py
+```
+
+La verificación exige el inventario exacto de 460 archivos, todos versionados, con sus contenidos reales hidratados (no solo punteros LFS). El inventario tiene una huella SHA-256 fija derivada del ZIP original. La validación local de este control detectó tanto una modificación de un byte como un archivo ausente. No sustituye la prueba en Blender.
+
+**Política de persistencia:** solo GitHub y Git LFS como almacenamiento permanente. No usar la biblioteca ni espacios de ChatGPT para guardar el maestro. El ZIP local se usa únicamente como entrada de migración. Si el push falla después del commit, revisar el error y reintentar `git push origin feature/capibara-blender-master` desde el mismo clon.

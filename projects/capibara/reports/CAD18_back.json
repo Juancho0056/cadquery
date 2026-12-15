@@ -1,0 +1,111 @@
+{
+  "revision": "CAD18",
+  "baseline": "CAD17 chest and eight CAD14 arm components unchanged",
+  "status": "Local equivalent CAD construction, STL, static screening and VTK comparison executed; portable CLI and Blender pending",
+  "source": {
+    "back": "R12C20B_Espalda.npz",
+    "pose": "P03_02 original nominal assembly, as used in CAD16",
+    "original_bounds_mm": [
+      [
+        -32.34500122,
+        22.49334381,
+        28.51091258
+      ],
+      [
+        32.34500122,
+        40.25000898,
+        78.2837004
+      ]
+    ],
+    "original_triangles": 34936
+  },
+  "design": {
+    "profiles": 14,
+    "outline": "Original projected silhouette regularized: central neckline notch, lower twin lobes, upper wings",
+    "raised_panels_mm": {
+      "long_dorsal": 1.25,
+      "lower_lobes": 0.7,
+      "central_spine": 0.85
+    },
+    "accessory_mounts": "Only wing envelope and original hinge reference centers; detailed rectangular supports and hinge interfaces not modeled yet"
+  },
+  "cad": {
+    "valid": true,
+    "solids": 1,
+    "faces": 458,
+    "volume_mm3": 12129.105806422516
+  },
+  "stl": {
+    "triangles": 6986,
+    "watertight": true,
+    "winding_consistent": true,
+    "bounds_mm": [
+      [
+        -31.79999924,
+        24,
+        28.89999962
+      ],
+      [
+        31.79999924,
+        41.04999924,
+        78
+      ]
+    ]
+  },
+  "seats": {
+    "diameter_mm": 6.2,
+    "depth_mm": 2.95,
+    "ray_results": [
+      {
+        "floor_rays": 128,
+        "rim_rays": 32,
+        "depth_range_mm": [
+          2.9499988934973045,
+          2.9500015039161167
+        ],
+        "max_rim_error_mm": 0.000001691018707695343
+      },
+      {
+        "floor_rays": 128,
+        "rim_rays": 32,
+        "depth_range_mm": [
+          2.949998902237377,
+          2.950001491188033
+        ],
+        "max_rim_error_mm": 0.0000010272972923912085
+      }
+    ]
+  },
+  "grid": {
+    "spacing_mm": 0.25,
+    "origin_mm": [
+      -38,
+      18,
+      26
+    ],
+    "dimensions": [
+      305,
+      113,
+      217
+    ],
+    "overlap_points": {
+      "Body_upper": 0,
+      "chest_CAD17": 0,
+      "wrist_L": 0,
+      "wrist_R": 0,
+      "gold_L": 0,
+      "gold_R": 0,
+      "shoulder_L": 0,
+      "shoulder_R": 0,
+      "glove_L": 0,
+      "glove_R": 0,
+      "original_belt": 0
+    }
+  },
+  "limitations": [
+    "Original shape approximated; rectangular accessory mounting ends and functional hinge details remain pending. No accessory mounting approval.",
+    "Back solid volume is 12129 mm3 vs original reported 10905.8 mm3; new reliefs and wall profile affect weight. Not optimized for print.",
+    "Static grid does not certify collision path, wall thickness, retention, or physical fit. Full body controls in portable CLI not run here.",
+    "Blender preview not executed. No fabrication approval."
+  ]
+}

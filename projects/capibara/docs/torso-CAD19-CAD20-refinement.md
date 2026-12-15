@@ -4,7 +4,7 @@ CAD19 conserva la pechera CAD17, el reactor y la envolvente. Los cuatro chevrone
 
 CAD20 reconstruye el espaldar con los perfiles internos medidos de CAD18, nueva silueta continua, yugo superior, alas angulares, placa central con cuatro costillas y cierre inferior. Acentos dorados por material, no piezas sueltas. Mantiene centros/ejes y profundidad de imanes del espaldar, 2,95 mm. No incorpora todavía los encastres de accesorios. La geometría es una interpretación CAD del concepto visual, no una conversión de imagen a malla.
 
-Ensayo local equivalente: pechera 4.208 y espaldar 7.338 triángulos, ambos sólidos válidos y mallas cerradas. Cero solapes muestreados con cuerpo superior y seis piezas principales de brazos; espaldar también con guantes, cinturón y pechera CAD17. Las nuevas carcasas tienen cajas disjuntas en Y. Espaldar 320 rayos de asientos/coronas correctos. CLI completo y Blender pendientes. El espaldar aumenta volumen y necesita optimización antes de imprimir. No se certifica trayectoria, espesores ni retención magnética.
+Ensayo local equivalente: pechera 4.208 y espaldar 7.338 triángulos, ambos sólidos válidos y mallas cerradas. Cero solapes muestreados con cuerpo superior y seis piezas principales de brazos; espaldar también con guantes, cinturón y pechera CAD17. Las nuevas carcasas tienen cajas disjuntas en Y. Pechera y espaldar: 320 rayos de asientos/coronas correctos por pieza, con profundidad nominal conservada. La pechera también pasó la revisión del cinturón y 576 rayos de superficie corporal por asiento hasta radio 4,7 mm. CLI completo y Blender pendientes. El espaldar aumenta volumen y necesita optimización antes de imprimir. No se certifica trayectoria, espesores ni retención magnética.
 
 ## Visualizar
 ```powershell

@@ -18,8 +18,21 @@
     "grid_spacing_mm": 0.25,
     "overlap_points": {
       "body_upper": 0,
-      "arms_main_six": 0
-    }
+      "arms_main_six": 0,
+      "belt": 0
+    },
+    "seat_rays": 320,
+    "depth_ranges_mm": [
+      [
+        2.8499995902243667,
+        2.8500014080752836
+      ],
+      [
+        2.849998865822693,
+        2.850001077420659
+      ]
+    ],
+    "body_rays_per_seat": 576
   },
   "back": {
     "cad_faces": 597,
@@ -60,7 +73,7 @@
   },
   "limitations": [
     "Local back overlap test used CAD17 chest; both new torso parts have disjoint Y bounding boxes.",
-    "Front full CLI body and belt audit, 576 body rays per seat, and Blender remain to run; local body probe used radii through 4.6 mm.",
+    "Full portable CLI and Blender remain to run; local front body ray probe includes collar radius 4.7 mm and 576 rays per seat; local belt check also passed.",
     "Nominal dry magnet gap assumes original magnet datum and fully seated 2.7mm magnet; not magnetic force or physical fit.",
     "Back shape newly designed with original sections, no detailed accessory mounts yet. Volume increased relative to CAD18; no weight optimization. Gold material indices are for visual review/painting, not separate parts.",
     "Static sampling is not continuous collision or minimum thickness certification. No print approval."

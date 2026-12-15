@@ -1,0 +1,92 @@
+{
+  "revision": "CAD05",
+  "baseline": {
+    "wrist": "CAD03",
+    "union": "CAD04"
+  },
+  "status": "local equivalent CAD builds, STL, VTK views and numerical checks executed; portable CLI and Blender not run",
+  "changes": {
+    "wrist_top_mm": [
+      50.6,
+      51.4
+    ],
+    "wrist_upper_loft_transition_mm": [
+      49.9,
+      50.7
+    ],
+    "wrist_internal_relief_unchanged": true,
+    "union": "open original rectangular shoulder relief upward with a tapered lead-in; protect collar cylinder radius 4.45 mm",
+    "rejected": [
+      "separate raised lip",
+      "enlarged relief with residual upper shelf"
+    ]
+  },
+  "cad": {
+    "wrist": {
+      "valid": true,
+      "solids": 1,
+      "faces": 152,
+      "volume_mm3": 4617.437318230668,
+      "triangles": 4502,
+      "stl_closed": true
+    },
+    "union": {
+      "valid": true,
+      "solids": 1,
+      "faces": 94,
+      "volume_mm3": 3828.2384884677563,
+      "triangles": 3352,
+      "stl_closed": true
+    }
+  },
+  "pair": {
+    "intersection_mm3": 0,
+    "minimum_distance_mm": 0.20000000000000284
+  },
+  "magnetic_floor_checks": {
+    "samples_per_seat": 128,
+    "total": 512,
+    "max_difference_mm": 0,
+    "nominal_depth_mm": 2.95,
+    "comparison": "CAD03/CAD04 STL vs CAD05 STL"
+  },
+  "neighbor_screen": {
+    "spacing_mm": 0.2,
+    "grid_origin_mm": [
+      -65,
+      -17,
+      18
+    ],
+    "grid_dimensions": [
+      201,
+      176,
+      246
+    ],
+    "side": "L",
+    "overlap_points": {
+      "body_upper": [
+        0,
+        0
+      ],
+      "original_shoulder": [
+        0,
+        0
+      ],
+      "original_glove": [
+        0,
+        0
+      ]
+    },
+    "pair_order": [
+      "wrist",
+      "union"
+    ]
+  },
+  "limitations": [
+    "Lateral opening and horizontal wrist panel transition remain; no complete closure attempted until shoulder and body assembly review.",
+    "New upper relief still has a visible transition; no overall chamfer pass.",
+    "Original wrist base mismatch unresolved; minimum wall and physical fit not certified.",
+    "Neighbor checks are occupancy samples, not full collision certification. Hand body not included in this increment's grid checks.",
+    "No binary publication; no print approval."
+  ]
+}

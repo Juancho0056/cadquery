@@ -1,0 +1,138 @@
+{
+  "revision": "CAD31",
+  "status": "Locally tested original-derived head geometry and selected static/removal checkpoints; full portable builder and Blender pending",
+  "source": "P01_01/P01_02 original lineage, R13_08B corrected meshes and J1 rigid poses; P01_03/P01_04 original discs and J5 poses",
+  "helmet": {
+    "original_corrected_triangles": 140302,
+    "new_triangles": 120680,
+    "vertices": 60334,
+    "original_corrected_volume_mm3": 9278.8867125965,
+    "new_volume_mm3": 7812.480393540861,
+    "planes": [
+      [
+        [
+          0,
+          0,
+          50
+        ],
+        [
+          -0.92,
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          50
+        ],
+        [
+          0.92,
+          0,
+          1
+        ]
+      ],
+      [
+        [
+          0,
+          0,
+          56
+        ],
+        [
+          0,
+          -0.78,
+          1
+        ]
+      ]
+    ],
+    "before_overlap_points_grid_025": {
+      "shoulder_L": 7113,
+      "shoulder_R": 7108,
+      "back": 11
+    },
+    "after_overlap_points_grid_025": {
+      "shoulder_L": 0,
+      "shoulder_R": 0,
+      "back": 0,
+      "body_upper": 0,
+      "ears": 0,
+      "mask": 0,
+      "discs": 0
+    }
+  },
+  "mask": {
+    "triangles": 59026,
+    "vertices": 29470,
+    "volume_mm3": 4590.416065494725,
+    "geometry": "R13_08B corrected original, no additional scale or deformation"
+  },
+  "discs": {
+    "triangles_each": 11152,
+    "geometry": "Original unchanged, separate parts",
+    "retention": "unverified"
+  },
+  "topology": {
+    "all_four_closed": true,
+    "all_four_winding_consistent": true,
+    "all_four_one_component": true,
+    "stl_roundtrip_triangle_counts": [
+      120680,
+      59026,
+      11152,
+      11152
+    ]
+  },
+  "mask_removal": {
+    "straight_forward_mm": [
+      0.5,
+      1,
+      2
+    ],
+    "helmet_overlap_points": [
+      58,
+      352,
+      379
+    ],
+    "clear_sampled_forward_up_mm": [
+      [
+        0.5,
+        0.5
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        16,
+        0
+      ],
+      [
+        30,
+        0
+      ]
+    ],
+    "method": "Separate static occupancy tests, 0.25 mm, not continuous path; no retention yet"
+  },
+  "limitations": [
+    "The three planar trims remove 15.8% of corrected original helmet volume; visual fit and rim thickness require review.",
+    "No new magnet pockets, pins, latch or disc retention designed. Mask removal samples are not continuous or physical certification. Helmet donning not tested.",
+    "Complete portable CLI adds all CAD30 neighbors, caps and finer review; not run locally, Blender unavailable. No STEP or print approval."
+  ]
+}

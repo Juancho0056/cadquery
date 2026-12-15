@@ -1,0 +1,80 @@
+{
+  "revision": "CAD03",
+  "baseline": "CAD02",
+  "status": "local CadQuery equivalent geometry and VTK views tested; visual candidate only",
+  "design": {
+    "side_panels": "Two asymmetric CAD lofted walls, fused to core, sloping upper edges; original broad relief preserved",
+    "width_in_y_mm": 1.9,
+    "top_slope_dz_dx": -0.6,
+    "bounds_mm": [
+      [
+        -58.45000076,
+        -14.75,
+        23.75371933
+      ],
+      [
+        -36.40000153,
+        13.05000019,
+        50.59999847
+      ]
+    ],
+    "nominal_y_span_mm": 27.8,
+    "previous_y_span_mm": 22.85,
+    "overlap_with_core_mm3": [
+      31.871241459568274,
+      48.231295587589166
+    ]
+  },
+  "cad": {
+    "valid": true,
+    "solids": 1,
+    "faces": 152,
+    "volume_mm3": 4542.308099990825
+  },
+  "stl": {
+    "vertices": 1800,
+    "triangles": 3596,
+    "closed": true,
+    "winding_consistent": true,
+    "volume_mm3": 4542.093552160844
+  },
+  "reference_rays": {
+    "lateral": {
+      "samples": 128,
+      "max_mm": 5.645751883776029e-7
+    },
+    "superior": {
+      "samples": 128,
+      "max_mm": 0.0006468906009473585
+    },
+    "base": {
+      "samples": 128,
+      "max_mm": 0.3787682770437506
+    },
+    "key": {
+      "samples": 128,
+      "max_mm": 0.14419968873188438
+    }
+  },
+  "neighbor_screen": {
+    "side": "L",
+    "grids_mm": [
+      0.35,
+      0.25
+    ],
+    "overlap_counts_each_grid": {
+      "Body_upper": 0,
+      "Hand_L": 0,
+      "Union_L": 0,
+      "Mano_L": 0,
+      "Hombrera_L": 0
+    }
+  },
+  "limitations": [
+    "Width increases 4.95 mm relative to CAD02, chosen to avoid gold union interference; silhouette and panel transitions require visual approval.",
+    "1.9 mm is separation along Y, not a certified normal wall thickness.",
+    "Panel seams and local step at lower junction still visible in VTK; no fine bevel yet.",
+    "Original S bottom connector mismatch unresolved, no full collision or fit certification.",
+    "Blender and published portable CLI not run here; no print approval."
+  ]
+}

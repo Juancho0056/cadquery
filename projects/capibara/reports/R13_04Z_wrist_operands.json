@@ -1,0 +1,59 @@
+{
+  "revision": "R13.04Z",
+  "baseline": "R13.04S",
+  "status": "additive operands validated outside Blender; union and render pending",
+  "outer": {
+    "base_x_mm": -55.5,
+    "y_range_mm": [
+      -5.4,
+      4.6
+    ],
+    "z_range_mm": [
+      40.25,
+      49.6
+    ],
+    "max_sampled_positive_signed_distance_mm": 2.0445392336368893,
+    "base_max_signed_mm": -0.09344294140219403,
+    "perimeter_top_max_signed_mm": -0.09487740968152195,
+    "operand_volume_mm3": 240.87524320519273,
+    "closed": true,
+    "winding_consistent": true
+  },
+  "inner": {
+    "base_z_mm": 28.65,
+    "x_range_mm": [
+      -49.1,
+      -44.7
+    ],
+    "y_range_mm": [
+      -2.1,
+      2.1
+    ],
+    "max_sampled_positive_signed_distance_mm": 1.6032930646004289,
+    "base_max_signed_mm": -0.49328642746191514,
+    "perimeter_top_max_signed_mm": -0.5506293522656687,
+    "operand_volume_mm3": 38.48789120632749,
+    "closed": true,
+    "winding_consistent": true
+  },
+  "neighbor_screen": {
+    "method": "signed distance at operand vertices and triangle centroids, both mirrored sides, source meshes",
+    "min_sampled_mm": 3.4733981079668497,
+    "negative_samples": 0,
+    "neighbors": [
+      "Union",
+      "Mano armor",
+      "Hombrera",
+      "Body_upper",
+      "Hand body"
+    ]
+  },
+  "limitations": [
+    "No boolean union executed outside Blender",
+    "Operand volumes include overlap, not added material volume",
+    "No proof of entire triangle clearance",
+    "Remaining striations outside the two patches and thin rim not modified",
+    "Blender scene and seat validation execute at runtime",
+    "No production approval"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "revision": "R13.04S",
+  "archive": "Capibara_R13_04S_Blender_Completo.zip",
+  "sha256": "518bf062d120dcc9346fc8b3c2c32d5e3305f07a2924cdd7464f375dc94d771c",
+  "entries": 460,
+  "uncompressed_bytes": 296129168,
+  "archive_crc": "passed",
+  "file_types": {
+    "npz": 153,
+    "py": 105,
+    "json": 83,
+    "md": 53,
+    "png": 47,
+    "obj": 13,
+    "scad": 4,
+    "mtl": 1,
+    "3mf": 1
+  },
+  "status": "bootstrap_only; full import pending",
+  "base_commit": "8622e11c70c52be96b2855299bcf9eebf90a5c1b"
+}

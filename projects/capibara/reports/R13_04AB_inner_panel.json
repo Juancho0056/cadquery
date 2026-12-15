@@ -1,0 +1,47 @@
+{
+  "revision": "R13.04AB",
+  "baseline": "R13.04AA",
+  "status": "local VTK experiment; Blender runtime not executed",
+  "input_npz_sha256": "38ed6004e46750634f140ddffb7978e0282d0790d89ba9b42cb5d50fb9ce9caa",
+  "local_candidate_sha256": "8a5f85c8573b24b6c169ce167ec4eb56a1a298d14d30d5eff7aab622d0b688fa",
+  "panel": {
+    "samples": 2501,
+    "plane_coefficients_approx": [
+      -51.1712633,
+      -0.0314212867,
+      0.175317954
+    ],
+    "std_residual_before_mm": 0.04202968530492431,
+    "std_residual_after_mm": 0.004858899229626736,
+    "p95_minus_p05_before_mm": 0.1383156468196134,
+    "p95_minus_p05_after_mm": 0.002854171268431571,
+    "max_displacement_mm": 0.19869875411753668,
+    "actual_moved_vertices": 3664,
+    "affected_faces": 7680,
+    "outer_first_hit_max_change_mm": 0,
+    "directional_span_min_before_mm": 6.34933696,
+    "directional_span_min_after_mm": 6.34933696,
+    "volume_before_mm3": 5220.51627156745,
+    "volume_after_mm3": 5215.8656127484355
+  },
+  "topology": {
+    "vertices": 165692,
+    "faces": 331384,
+    "closed": true,
+    "winding_consistent": true,
+    "components": 1,
+    "nonpositive_face_normal_dot": 0,
+    "affected_nonadjacent_triangle_pairs_before": 0,
+    "affected_nonadjacent_triangle_pairs_after": 0,
+    "triangle_tests_before": 27234,
+    "triangle_tests_after": 14539
+  },
+  "limitations": [
+    "Only upper interior panel is flattened; other interior walls, floor recess and underside remain",
+    "Removal only on local +X-facing panel; no global thickness change or growth toward mating cavity",
+    "AA base deviation of up to 0.231 mm remains unresolved; AB does not alter base",
+    "Directional span is not certified minimum wall thickness",
+    "VTK local prototype tested; Blender BVH runtime gates await execution",
+    "No binary or render persisted in ChatGPT; AB is generated in Blender from existing AA NPZ"
+  ]
+}

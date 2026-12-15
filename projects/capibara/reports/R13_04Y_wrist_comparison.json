@@ -1,0 +1,66 @@
+{
+  "revision": "R13.04Y wrist-only comparison",
+  "baseline": "R13.04S (not U/V; no earlier broad refuerzos applied)",
+  "source_left_sha256": "a843b4bfac3bbfacc8c0b0cfb9a21494ba19e0fb1a4356eb0b90aefb14de38e0",
+  "candidate_vertex_sha256": "6cd6e2de6446f0e71dac88a52942dab26488e7e74b7b9919ab31185cc303bde0",
+  "vertices": 143320,
+  "faces": 286672,
+  "changed_vertices": 12484,
+  "outer_moved_vertices": 9900,
+  "inner_recess_moved_vertices": 2584,
+  "outer_max_displacement_mm": 1.9189525458881151,
+  "inner_max_displacement_mm": 1.7765168556256692,
+  "outer_center_section": {
+    "y": -0.5,
+    "z": 42,
+    "outer_x_before": -56.33511451,
+    "outer_x_after": -58.15425573,
+    "inner_x_before": -51.29461465,
+    "inner_x_after": -51.29461465,
+    "thickness_before_mm": 5.04049986,
+    "thickness_after_mm": 6.85964108
+  },
+  "outer_panel_section": {
+    "y": -0.5,
+    "z": 44,
+    "outward_mm": 0.61749993,
+    "inner_x_unchanged": true
+  },
+  "internal_recess_center": {
+    "x": -47,
+    "y": 0,
+    "top_before_mm": 29.88771419,
+    "top_after_mm": 31.42656571,
+    "bottom_before_mm": 27.82278313,
+    "bottom_after_mm": 27.82278313
+  },
+  "magnetic_lateral_center": {
+    "y": -0.5,
+    "z": 35.5,
+    "first_hit_before_x": -55.49999944,
+    "first_hit_after_x": -55.49999944
+  },
+  "protected_vertices_moved": 0,
+  "watertight": true,
+  "winding_consistent": true,
+  "volume_before_mm3": 4496.685310452605,
+  "volume_after_mm3": 4589.783967270487,
+  "affected_faces": 25733,
+  "nonadjacent_intersection_pairs_before": 0,
+  "nonadjacent_intersection_pairs_after": 0,
+  "triangles_tested_after": 105012,
+  "new_neighbor_triangle_intersections": 0,
+  "neighbor_meshes_checked_each_side": [
+    "Union",
+    "Mano armor",
+    "Body_upper",
+    "Hand body"
+  ],
+  "face_normal_dot_nonpositive_count": 324,
+  "notes": [
+    "The nonpositive dot products indicate large normal rotations on the compressed recess walls, not by themselves proof of flipped winding. Residual contour is visible in VTK preview; needs user review.",
+    "No full assembly or adjacent face intersection certification; no physical test. Inner recess is filled up to a fitted surrounding rim, not a global inward thickening.",
+    "The outer collar transition beyond r=4.55mm is deliberately blended; bore region is fixed.",
+    "Local actual geometry and VTK views rendered; Blender scene code published but not executed here."
+  ]
+}

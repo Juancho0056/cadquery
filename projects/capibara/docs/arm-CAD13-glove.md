@@ -1,0 +1,8 @@
+# CAD13 — guante paramétrico
+
+Se conservan las tres geometrías CAD12, verificadas por hash. El guante izquierdo se reconstruye desde cero mediante perfiles reglados en coordenadas del conector inclinado, palma, dedos semicerrados, pulgar, collar circular y pestaña antirrotación. Las tres ranuras de dedos son de 0,48 mm; su apertura real depende del laminado. No son dedos articulados independientes. Diámetro de cavidad 6,2 mm y profundidad 2,95 mm. La pestaña de 2,08 × 3,7 mm es una elección nominal frente al hueco CAD02 de 2,48 × 4,1 mm. No se cambia la muñeca.
+
+Ensayo local: sólido válido único de 120 caras CAD; STL cerrado de 1.300 triángulos (original 325.584). Intersección CAD exacta con muñeca equivalente 0 mm³, distancia mínima 0,2 mm. Cero puntos de ocupación compartidos con las tres piezas CAD12 en rejilla de 0,2 mm. Las 13 piezas del cuerpo tienen cajas envolventes disjuntas del guante. 128 rayos de fondo y 32 de corona: profundidad 2,95 mm, diferencia máxima del fondo respecto a S 0,056 mm. No constituye certificación de ajuste, resistencia, espesor o montaje físico.
+
+## Revisar
+`git pull --ff-only`; `py projects/capibara/tools/build_arm_CAD13.py`. Reutiliza generated/CAD12 y los originales hidratados. Abrir `projects/capibara/tools/preview_arm_CAD13.py` en Blender y Alt+P. Escenas Guante_exterior, Guante_interior y Guante_original; Cuerpo_completo muestra los cuatro componentes nuevos montados. El original permanece en sus escenas de referencia. Solo se genera STEP/STL/NPZ del guante en generated/CAD13. El modelo equivalente y pruebas se ejecutaron localmente; CLI portable y Blender pendientes. No imprimir todavía. No persistir binarios en Library/Space.

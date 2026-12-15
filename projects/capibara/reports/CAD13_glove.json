@@ -1,0 +1,70 @@
+{
+  "revision": "CAD13",
+  "baseline": "CAD12 wrist, gold and shoulder unchanged",
+  "status": "Local CAD glove build, mesh, equivalent wrist Boolean and VTK comparison executed; portable CLI and Blender pending",
+  "reference": {
+    "file": "R13_04M_Mano_L.npz",
+    "triangles": 325584
+  },
+  "cad": {
+    "valid": true,
+    "solids": 1,
+    "faces": 120,
+    "volume_mm3": 3220.5786989402914
+  },
+  "stl": {
+    "triangles": 1300,
+    "closed": true,
+    "winding_consistent": true,
+    "bounds_mm": [
+      [
+        -61.64532852,
+        -9,
+        5.15141916
+      ],
+      [
+        -42.1294136,
+        9,
+        25.8924675
+      ]
+    ]
+  },
+  "seat": {
+    "nominal_diameter_mm": 6.2,
+    "nominal_depth_mm": 2.95,
+    "floor_rays": 128,
+    "rim_rays": 32,
+    "min_depth_mm": 2.949998970367012,
+    "max_depth_mm": 2.9500005568981194,
+    "max_original_floor_difference_mm": 0.05588086095791885,
+    "max_rim_deviation_mm": 8.906074859498667e-7
+  },
+  "key": {
+    "center_local_mm": 5.76,
+    "width_mm": 2.08,
+    "length_mm": 3.7,
+    "top_offset_mm": 1,
+    "nominal_side_clearance_per_side_mm": 0.2
+  },
+  "finger_slots_mm": 0.48,
+  "exact_wrist_pair": {
+    "intersection_mm3": 0,
+    "distance_mm": 0.19999999999999768
+  },
+  "grid": {
+    "spacing_mm": 0.2,
+    "overlap_points": {
+      "wrist": 0,
+      "gold": 0,
+      "shoulder": 0
+    },
+    "body_parts": 13,
+    "body_method": "disjoint axis-aligned bounds"
+  },
+  "limitations": [
+    "New silhouette: thumb and finger tips simplified; visual approval needed.",
+    "Nominal key clearances do not certify actual fit; narrow slots may close during FDM printing.",
+    "No minimum thickness, insertion path, retention or physical test; no right-side mirror.",
+    "Portable CLI and Blender not executed locally; no print approval."
+  ]
+}

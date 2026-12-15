@@ -1,0 +1,90 @@
+{
+  "revision": "CAD17",
+  "status": "Local equivalent CAD construction, STL and visual VTK comparison executed; portable CLI and Blender pending",
+  "source": {
+    "chest": "R13_02D_Pechera.npz",
+    "original_sha256": "a2021665b9bf2639012e1a99ed982e4ff08426d1a93af1194c7b2cc12197be1c",
+    "original_bounds_mm": [
+      [
+        -31.49288558959961,
+        -37.765892028808594,
+        23.122865676879883
+      ],
+      [
+        30.49911880493164,
+        -18.675079345703125,
+        59.68603515625
+      ]
+    ],
+    "original_triangles": 103224
+  },
+  "design": {
+    "original_projected_outline": "symmetrized and regularized; front and body Y sampled at eleven heights; 4 mm transverse spacing",
+    "panel_projection_mm": {
+      "pectoral": 1.05,
+      "gold": 0.7,
+      "abdomen": 1.1,
+      "arrows": 1.4
+    },
+    "reactor_outer_radius_mm": 8.7,
+    "reactor_core_radius_mm": 5.2,
+    "colors": "per-face visualization / painting only; one solid, not separated inserts"
+  },
+  "cad": {
+    "valid": true,
+    "solids": 1,
+    "faces": 546,
+    "volume_mm3": 7622.927153696076
+  },
+  "stl": {
+    "triangles": 4184,
+    "watertight": true,
+    "winding_consistent": true,
+    "bounds_mm": [
+      [
+        -30,
+        -40.86335373,
+        24
+      ],
+      [
+        30,
+        -18.91500092,
+        59
+      ]
+    ]
+  },
+  "seat": {
+    "floor_rays_per_seat": 128,
+    "rim_rays_per_seat": 32,
+    "depth_ranges_mm": [
+      [
+        2.849999160448555,
+        2.8500011219791372
+      ],
+      [
+        2.8499984405125414,
+        2.850001310945395
+      ]
+    ],
+    "point_checks_bad_per_seat": 0
+  },
+  "grid": {
+    "spacing_mm": 0.25,
+    "overlap_points": {
+      "Body_upper": 0,
+      "left_wrist": 0,
+      "left_gold": 0,
+      "left_shoulder": 0,
+      "right_wrist": 0,
+      "right_gold": 0,
+      "right_shoulder": 0,
+      "original_belt": 0
+    }
+  },
+  "limitations": [
+    "The original silhouette is approximated and symmetrized, not cloned. Decorative features are fused, material assignment for visual review only.",
+    "Original back R12C20B shown as reference; no new rear geometry or accessory interfaces in CAD17.",
+    "Full body and glove checks in CLI not yet executed locally. Static grid not collision certification; no insertion, minimum thickness or physical fit validation.",
+    "Blender not executed here. No print approval."
+  ]
+}

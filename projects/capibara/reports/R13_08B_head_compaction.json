@@ -1,0 +1,61 @@
+{
+  "source_sha256": "518bf062d120dcc9346fc8b3c2c32d5e3305f07a2924cdd7464f375dc94d771c",
+  "status": "measured locally; bit-exact key reconstruction; Blender and binary upload pending",
+  "before_bytes": 2852472,
+  "after_bytes": 144952,
+  "parts": [
+    {
+      "id": "P01_01",
+      "prior": "R12C19J4_Casco.npz",
+      "target": "R13_08B_Casco_candidato.npz",
+      "prior_key": "R12C19J4_Ajuste_lengueta_y_borde",
+      "new_key": "R13_08B_Ajuste_cabeza",
+      "center_mm": [
+        153.3107566833496,
+        136.2411346435547,
+        26.461609840393066
+      ],
+      "vertices": 70145,
+      "faces": 140302,
+      "changed_vertices": 8111,
+      "before_bytes": 1957978,
+      "after_bytes": 90296,
+      "asset": "P01_01_R13_08B_key.npz",
+      "asset_sha256": "52ce813978fb3038053f1ebcb768a63cd0348e7cc62228051d5be0447af13554",
+      "prior_local_sha256": "39cf4e8f5cead338157381f74e045ef77131c8bb7e1911e90e6d5abffbf7c9b7",
+      "target_local_sha256": "c02fcf3020bf0d69a99818c8e558f214f82df0ec5f9b375bf1d92f73f13f538a",
+      "source_target_sha256": "a89207efe8934d002807c1e8901f0ab0738a4dfda553b1db6a8c010a10a35577",
+      "exact": true
+    },
+    {
+      "id": "P01_02",
+      "prior": "R12C19J3_Mascara.npz",
+      "target": "R13_08B_Mascara_candidata.npz",
+      "prior_key": "R12C19J3_Ajuste_borde_mascara",
+      "new_key": "R13_08B_Ajuste_casco",
+      "center_mm": [
+        65.84874725341797,
+        137.78411865234375,
+        20.841607093811035
+      ],
+      "vertices": 29470,
+      "faces": 59026,
+      "changed_vertices": 4485,
+      "before_bytes": 894494,
+      "after_bytes": 54656,
+      "asset": "P01_02_R13_08B_key.npz",
+      "asset_sha256": "c41c583cede863275e7e116fac7aaef39029b6d249f425289032e70abea8b716",
+      "prior_local_sha256": "d3001d5f52f011fc7cbd62be895afc77ad726cddc29d04c8378a9d7a56ce07b2",
+      "target_local_sha256": "8c4c98f625375706e2bab0337985003a24fbd730639f702edc1c283e77871b9a",
+      "source_target_sha256": "2b69941140eeeb207d1e295d151c471498ed08f6d3ff9ff7bd7a22823ed83a8e",
+      "exact": true
+    }
+  ],
+  "not_run": [
+    "Blender loader",
+    "evaluated mesh comparison",
+    "magnetic fit",
+    "wall thickness",
+    "binary upload"
+  ]
+}

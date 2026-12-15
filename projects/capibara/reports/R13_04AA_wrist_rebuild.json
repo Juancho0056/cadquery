@@ -1,0 +1,68 @@
+{
+  "revision": "R13.04AA",
+  "baseline": "R13.04S",
+  "status": "actual local volumetric reconstruction and VTK views; packaged CLI and Blender pending",
+  "method": "0.15 mm grid, 360 radial profiles, regularized outer envelope; preserve original cavity reference, reproject protected seat/base vertices; fresh connectivity, not a fully independent parametric CAD design",
+  "vertices": 165692,
+  "faces": 331384,
+  "volume_mm3": 5220.51627156745,
+  "watertight": true,
+  "winding_consistent": true,
+  "unique_positions": 165692,
+  "minimum_triangle_area_mm2": 1.7166336045353885e-11,
+  "discarded_signed_volumes_mm3": [
+    -0.010984122548252095,
+    -0.025389281900745575,
+    -0.000023089196942933064
+  ],
+  "reference_rays": {
+    "lateral": {
+      "hits": 192,
+      "misses_changed": 0,
+      "max_mm": 0.015023275381594203,
+      "p95_mm": 0.011658760833054416
+    },
+    "superior": {
+      "hits": 192,
+      "misses_changed": 0,
+      "max_mm": 0.011681078301705838,
+      "p95_mm": 0.011250018084325575
+    },
+    "peg": {
+      "hits": 192,
+      "misses_changed": 0,
+      "max_mm": 0.23124490133812614,
+      "p95_mm": 0.030991403788033084
+    }
+  },
+  "added_surface_screen": {
+    "vertices_signed_distance_over_0_18_mm": 48152,
+    "max_outward_distance_mm": 1.9869002863558758,
+    "p95_mm": 1.602987017192059,
+    "min_sampled_neighbor_distance_mm": 0.5222859695364294,
+    "negative_samples": 0,
+    "neighbors_each_side": [
+      "Body_upper",
+      "Hand",
+      "Union",
+      "Mano armor",
+      "Hombrera"
+    ]
+  },
+  "local_npz_sha256": "38ed6004e46750634f140ddffb7978e0282d0790d89ba9b42cb5d50fb9ce9caa",
+  "versions": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "vtk": "9.6.2",
+    "scikit_image": "0.26.0",
+    "trimesh": "4.11.1"
+  },
+  "limitations": [
+    "not full parametric CAD rebuild; reference internal surface retained approximately, not bit-exact",
+    "inner striations and contour remain visible",
+    "peg difference 0.231 mm is unresolved",
+    "very small triangles remain; no self-intersection or minimum thickness certification",
+    "signed distance neighbor screen only on added vertices over 0.18 mm",
+    "local candidate binary not pushed; reproducible algorithm only; no Blender validation"
+  ]
+}

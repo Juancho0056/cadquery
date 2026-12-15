@@ -1,0 +1,137 @@
+{
+  "revision": "R13.04V experimental",
+  "source_sha256": "518bf062d120dcc9346fc8b3c2c32d5e3305f07a2924cdd7464f375dc94d771c",
+  "status": "local screening; exact published CLI not rerun; not manufacturing approved",
+  "method": "40000 area-weighted inward directional rays, accepted opposite normal dot < -0.5, independent samples at each geometry",
+  "global": [
+    {
+      "candidate": "R13.04S",
+      "valid": 34408,
+      "p01_mm": 0.33781835,
+      "p05_mm": 0.78884263,
+      "below_0_8_fraction": 0.0529528016740293
+    },
+    {
+      "candidate": "R13.04U",
+      "valid": 34126,
+      "p01_mm": 0.35685503,
+      "p05_mm": 0.94638474,
+      "below_0_8_fraction": 0.04102443884428295
+    },
+    {
+      "candidate": "V 0.65 mm",
+      "valid": 34119,
+      "p01_mm": 0.36057113,
+      "p05_mm": 1.04192561,
+      "below_0_8_fraction": 0.03616753128755239
+    },
+    {
+      "candidate": "V 1.0 mm",
+      "valid": 34124,
+      "p01_mm": 0.37070228,
+      "p05_mm": 1.07204214,
+      "below_0_8_fraction": 0.034521158129175944
+    },
+    {
+      "candidate": "V 1.4 mm",
+      "valid": 33919,
+      "p01_mm": 0.35172075,
+      "p05_mm": 1.04986183,
+      "below_0_8_fraction": 0.03602700551313423
+    }
+  ],
+  "negative_y_region": [
+    {
+      "candidate": "R13.04S",
+      "valid": 1139,
+      "p05_mm": 0.55482027,
+      "median_mm": 1.79971773,
+      "below_0_8_fraction": 0.07023705004389816
+    },
+    {
+      "candidate": "R13.04U",
+      "valid": 1172,
+      "p05_mm": 0.50712052,
+      "median_mm": 1.79324737,
+      "below_0_8_fraction": 0.08617747440273038
+    },
+    {
+      "candidate": "V 0.65 mm",
+      "valid": 968,
+      "p05_mm": 0.99843054,
+      "median_mm": 1.80074669,
+      "below_0_8_fraction": 0.038223140495867766
+    },
+    {
+      "candidate": "V 1.0 mm",
+      "valid": 866,
+      "p05_mm": 1.22221869,
+      "median_mm": 1.80108466,
+      "below_0_8_fraction": 0.03117782909930716
+    },
+    {
+      "candidate": "V 1.4 mm",
+      "valid": 802,
+      "p05_mm": 1.11769206,
+      "median_mm": 1.80162302,
+      "below_0_8_fraction": 0.034912718204488775
+    }
+  ],
+  "selected": {
+    "amplitude_mm": 1,
+    "additional_vertices_per_forearm": 6657,
+    "total_moved_per_forearm": 16399,
+    "faces_per_forearm": 286672,
+    "max_displacement_mm": 1,
+    "protected_vertices_moved": 0,
+    "affected_face_orientation_failures": 0,
+    "left_vertex_sha256": "38b43ae5efb4ada725a56bab3f66fc031c2884cff69cf06a8531d96d3f89b2ad",
+    "neighbor_screen": [
+      {
+        "name": "Hombrera_L",
+        "min_before_mm": 7.686231989971557,
+        "min_after_mm": 7.68204361264753,
+        "sampled_new_inside": 0
+      },
+      {
+        "name": "Union_L",
+        "min_before_mm": 0.15134584600068707,
+        "min_after_mm": 0.1701442256839506,
+        "sampled_new_inside": 0
+      },
+      {
+        "name": "Mano_L",
+        "min_before_mm": 10.773322478177308,
+        "min_after_mm": 10.77332247818548,
+        "sampled_new_inside": 0
+      },
+      {
+        "name": "Hombrera_R",
+        "min_before_mm": 7.686231968637935,
+        "min_after_mm": 7.682043591710596,
+        "sampled_new_inside": 0
+      },
+      {
+        "name": "Union_R",
+        "min_before_mm": 0.1426008736545479,
+        "min_after_mm": 0.14260182110944547,
+        "sampled_new_inside": 0
+      },
+      {
+        "name": "Mano_R",
+        "min_before_mm": 10.78243222539808,
+        "min_after_mm": 10.782432225406247,
+        "sampled_new_inside": 0
+      }
+    ]
+  },
+  "pending": [
+    "remaining thin medial X+ region near x=-35 mm; body clearance needed",
+    "self-intersection testing",
+    "actual magnetic fit",
+    "full assembly and Blender",
+    "post-reinforcement decimation",
+    "binary upload",
+    "3MF"
+  ]
+}

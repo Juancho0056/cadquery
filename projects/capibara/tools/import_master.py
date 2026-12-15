@@ -56,7 +56,7 @@ def main():
         print(f"Validated {len(records)} files and {TOTAL} bytes; ZIP SHA-256: {EXPECTED}")
         if a.verify_only:
             return
-        if git(repo, "rev-parse", "--show-toplevel") != str(repo):
+        if Path(git(repo, "rev-parse", "--show-toplevel")).resolve() != repo:
             raise SystemExit("Use the repository root in --repo")
         if git(repo, "branch", "--show-current") != BRANCH:
             raise SystemExit("Checkout " + BRANCH + " first")
@@ -90,7 +90,12 @@ def main():
                 pointer = git(repo, "show", ":" + path)
                 if not pointer.startswith("version https://git-lfs.github.com/spec/v1\n") or ("oid sha256:" + records[name]["sha256"]) not in pointer:
                     raise SystemExit("LFS pointer validation failed: " + path)
-        print("Master staged and LFS pointers verified.")
+            else:
+                path = "projects/capibara/master/" + name
+                staged = subprocess.check_output(["git", "-C", str(repo), "show", ":" + path])
+                if hashlib.sha256(staged).hexdigest() != records[name]["sha256"]:
+                    raise SystemExit("Staged byte verification failed: " + path)
+        print("Master staged; exact file bytes and LFS pointers verified.")
         if a.push:
             git(repo, "commit", "-m", "chore(capibara): import verified R13.04S editable master")
             git(repo, "push", "origin", BRANCH)

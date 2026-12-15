@@ -1,3 +1,5 @@
+# Preserve exact original bytes across platforms.
+* -text
 *.npz filter=lfs diff=lfs merge=lfs -text
 *.obj filter=lfs diff=lfs merge=lfs -text
 *.3mf filter=lfs diff=lfs merge=lfs -text
@@ -7,6 +9,3 @@
 *.zip filter=lfs diff=lfs merge=lfs -text
 *.step filter=lfs diff=lfs merge=lfs -text
 *.stp filter=lfs diff=lfs merge=lfs -text
-*.py text eol=lf
-*.json text eol=lf
-*.md text eol=lf

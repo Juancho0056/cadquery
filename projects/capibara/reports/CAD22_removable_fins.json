@@ -1,0 +1,89 @@
+{
+  "revision": "CAD22",
+  "status": "Equivalent local CAD solid, STL and sampled checks executed; portable CLI and Blender pending",
+  "dimensions": {
+    "chest_width_mm": [
+      60,
+      64
+    ],
+    "back_inner_extension_mm": 0.8,
+    "fin_height_mm": 48,
+    "guide_mm": [
+      9,
+      11
+    ],
+    "tongue_mm": [
+      8.5,
+      10.5
+    ],
+    "recess_depth_mm": 1.6,
+    "insert_mm": 1.35,
+    "magnetic_bore_mm": 6.2,
+    "magnetic_depth_mm": 2.95
+  },
+  "solids": {
+    "back": {
+      "volume_mm3": 17020.12048307139,
+      "triangles": 6828
+    },
+    "chest": {
+      "volume_mm3": 7956.218394869096,
+      "triangles": 4284
+    },
+    "L": {
+      "volume_mm3": 1406.7237876622464,
+      "triangles": 620
+    },
+    "C": {
+      "volume_mm3": 1400.6610144053877,
+      "triangles": 620
+    },
+    "R": {
+      "volume_mm3": 1406.721999571205,
+      "triangles": 620
+    }
+  },
+  "all_valid": true,
+  "all_closed": true,
+  "exact_pairs": {
+    "count": 10,
+    "overlap_mm3": 0,
+    "minimum_back_fin_distance_mm": 0.15,
+    "minimum_fin_fin_distance_mm": 4.8
+  },
+  "removal": {
+    "offsets_mm": [
+      1,
+      3,
+      8
+    ],
+    "pairs": 9,
+    "all_intersections_mm3": 0
+  },
+  "magnetic_rays": {
+    "groups": 10,
+    "samples_per_group": 160,
+    "max_floor_depth_error_mm": 0.000002,
+    "max_rim_error_mm": 0.000002
+  },
+  "back_body_seat_probe": {
+    "samples_per_seat": 576,
+    "minimum_axial_clearance_mm": [
+      0.2236413400162569,
+      0.22975983767750718
+    ],
+    "mouth_unchanged_mm": 2.05
+  },
+  "initial_static_grid": {
+    "spacing_mm": 0.25,
+    "body_upper_overlap_points": 0,
+    "chest_belt_overlap_points": 0,
+    "other_arms_and_belt_pairs": "disjoint axis-aligned bounds where skipped"
+  },
+  "limitations": [
+    "Back volume rises substantially due to support layer and mounts; weight optimization pending.",
+    "Three external mount pads are functional prototypes; aesthetic integration and load capacity pending. Magnet sizes assumed consistent with existing seats. No separate covers.",
+    "Only sampled removal against back at offsets 1,3,8 mm; not continuous path or physical holding force.",
+    "Full portable builder and Blender not run here. No print approval or minimum wall certification."
+  ]
+}

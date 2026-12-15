@@ -1,0 +1,108 @@
+{
+  "source_archive_sha256": "518bf062d120dcc9346fc8b3c2c32d5e3305f07a2924cdd7464f375dc94d771c",
+  "status": "local topology experiment; no Blender or solid-validity certification",
+  "parts": [
+    {
+      "file": "R13_02D_Pechera.npz",
+      "source_sha256": "a2021665b9bf2639012e1a99ed982e4ff08426d1a93af1194c7b2cc12197be1c",
+      "before": {
+        "vertices": 51532,
+        "faces": 103224,
+        "euler": -80,
+        "singular_vertices": 82
+      },
+      "after": {
+        "vertices": 51614,
+        "faces": 103224,
+        "euler": 2,
+        "singular_vertices": 0
+      },
+      "exact_triangle_coordinates": true,
+      "protected_groups": [
+        {
+          "name": "front_L",
+          "members": 384,
+          "new_members": 0
+        },
+        {
+          "name": "front_R",
+          "members": 384,
+          "new_members": 0
+        },
+        {
+          "name": "Hexagono_superficie",
+          "members": 882,
+          "new_members": 0
+        },
+        {
+          "name": "Hexagono_union_protegida",
+          "members": 139,
+          "new_members": 0
+        }
+      ],
+      "source_report": {
+        "front_L_min_actual_axial_floor_mm": 1.317507,
+        "front_R_min_actual_axial_floor_mm": 1.303811,
+        "front_L_additional_crossings": 47,
+        "front_R_additional_crossings": 24
+      },
+      "result_vertices_sha256": "d6acf6ae69d4fa6f87807f3a0e295e29dc251ea1955f44a710e843e16d006e8a",
+      "result_faces_sha256": "6bb4b6b469cbf046521256d831cffee899a2979fca785dfd77af49b5021c3c47"
+    },
+    {
+      "file": "R12C20C_Amarilla.npz",
+      "source_sha256": "d369c47509555c3c0ddef4113306d8365b71cd4c3b5393058ba00b9788f0145c",
+      "before": {
+        "vertices": 797,
+        "faces": 1616,
+        "euler": -11,
+        "singular_vertices": 12
+      },
+      "after": {
+        "vertices": 810,
+        "faces": 1616,
+        "euler": 2,
+        "singular_vertices": 0
+      },
+      "exact_triangle_coordinates": true,
+      "magnetic_cavity": "original 4.61 mm bore distorted; unchanged; no validated fit",
+      "result_vertices_sha256": "35e5780af52fc898d4ae5af8306ae0230963c7e361f827ed59cd107c72a20cd6",
+      "result_faces_sha256": "427ea83a1d13784cd585c6d92aa92ea64aa66c72447954118c560e85462640e8"
+    },
+    {
+      "file": "R12C20B_Espalda.npz",
+      "source_sha256": "86d0c2e17f24b6e6c37928c0698e8e320d159845a50e74fe4034caf8f906e2e8",
+      "before": {
+        "vertices": 17402,
+        "faces": 34936,
+        "euler": -66,
+        "singular_vertices": 68
+      },
+      "experimental_after": {
+        "vertices": 17470,
+        "faces": 34936,
+        "euler": 2,
+        "singular_vertices": 0
+      },
+      "status": "reference only; not promoted or included in repair CLI"
+    }
+  ],
+  "back_recovery": {
+    "expected": "R13.03A",
+    "zip": "absent",
+    "checked_git_trees": [
+      "503dad5c4695905f3770a675a0743ff0d879c2d7",
+      "56b298c6240def007311fd52f49614dd449a6010",
+      "8622e11c70c52be96b2855299bcf9eebf90a5c1b"
+    ],
+    "matching_revision_files": 0
+  },
+  "not_run": [
+    "self intersections",
+    "wall thickness",
+    "magnetic fit",
+    "Blender integration",
+    "full CLI rerun",
+    "binary publication"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "revision": "R13.04AE",
+  "baseline": "R13.04AD",
+  "status": "local mesh and VTK render verified; Blender script not executed",
+  "moved_vertices": 9330,
+  "affected_faces": 19598,
+  "max_removal_mm": 0.172265625,
+  "planes": [
+    {
+      "side": -1,
+      "samples": 1919,
+      "std_before_mm": 0.03206017119052683,
+      "std_after_mm": 0.00008185916352443286
+    },
+    {
+      "side": 1,
+      "samples": 1919,
+      "std_before_mm": 0.03451960745071627,
+      "std_after_mm": 0.0001442441437707097
+    }
+  ],
+  "protected_first_hits": {
+    "lateral": 224,
+    "superior": 224,
+    "base": 224,
+    "max_change_mm": 0
+  },
+  "upper_first_hits": {
+    "count": 3838,
+    "max_change_mm": 0,
+    "min_directional_span_before_mm": 5.234466068870255,
+    "min_directional_span_after_mm": 5.180077562579424
+  },
+  "intersections": {
+    "before": 0,
+    "after": 0,
+    "tests_before": 68220,
+    "tests_after": 48266
+  },
+  "mesh": {
+    "vertices": 163481,
+    "faces": 326962,
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 5232.483181128012
+  },
+  "limitations": [
+    "Only broad underside planes refined by removing surface peaks. Circular connector and rectangular key retain striations.",
+    "Original S reference retained in preview, AD asset unchanged.",
+    "No full thickness or fit certification; prior AA/S base deviation not fixed.",
+    "No new hard-surface shell or interior correction; Blender BVH runtime may differ numerically; no print approval."
+  ]
+}

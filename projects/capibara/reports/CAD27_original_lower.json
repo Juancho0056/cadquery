@@ -1,0 +1,80 @@
+{
+  "revision": "CAD27",
+  "status": "Original meshes inspected and adapted locally; portable CLI and Blender not executed",
+  "source": {
+    "belt": "Correa_ensamblaje.npz",
+    "yellow": "R12C20C_Amarilla.npz, P05_04 pose from R12C19F_Poses.json"
+  },
+  "belt": {
+    "vertices": 104976,
+    "triangles": 210026,
+    "unchanged_vertices": 85261,
+    "max_rear_lift_parameter_mm": 4.5,
+    "max_displacement_mm": 4.934635244878796,
+    "volume_mm3": 11908.097644574167,
+    "original_volume_mm3": 10526.364520814637,
+    "closed": true,
+    "winding": true,
+    "components": 1,
+    "degenerate_faces": 0,
+    "reversed_normals": 0,
+    "lower_bridge_unchanged": true
+  },
+  "yellow": {
+    "vertices": 797,
+    "triangles": 1616,
+    "z_scale": 0.8,
+    "original_height_mm": 7.06800865,
+    "new_height_mm": 5.65440692,
+    "volume_mm3": 299.97466966294905,
+    "closed": true,
+    "winding": true,
+    "components": 1,
+    "degenerate_faces": 0,
+    "reversed_normals": 0,
+    "original_back_overlap_grid_points": 1467,
+    "new_back_bounds_disjoint": true,
+    "magnet": "Original distorted cavity retained; no functional magnet approval"
+  },
+  "gap": {
+    "method": "Distance from identical indexed rear upper flank vertices (y>10, 10<abs(x)<25,z>22 in original) to CAD25 STL surface",
+    "samples": 4878,
+    "original_min_mm": 4.80902535,
+    "original_median_mm": 6.7178088,
+    "candidate_min_mm": 0.7126101,
+    "candidate_median_mm": 3.43032419
+  },
+  "local_grid": {
+    "spacing_mm": 0.25,
+    "belt_overlap_points": {
+      "Body_upper": 0,
+      "Body_lower": 0,
+      "Foot_L": 0,
+      "Foot_R": 0,
+      "Waist_key": 0,
+      "CAD25_back": 0,
+      "CAD22_chest": 0,
+      "Original_Bota_L": 0,
+      "Original_Bota_R": 0,
+      "yellow": 0
+    },
+    "yellow_overlap_points": {
+      "Body_upper": 0
+    },
+    "other_reference_pairs": "Disjoint bounding boxes for other tested body/arm references"
+  },
+  "stl_roundtrip": {
+    "both_closed": true,
+    "both_winding_consistent": true,
+    "triangle_counts": [
+      210026,
+      1616
+    ]
+  },
+  "limitations": [
+    "Mesh correction rather than independent analytic CAD; original high triangle count retained deliberately. No STEP generated.",
+    "Yellow scaled in Z by 20% to clear back. Existing deformed magnet cavity not functional; underside magnets not designed.",
+    "Portable CLI adds all fins and caps screening, not run locally. No minimum wall, insertion, self-intersection or physical fit certification.",
+    "Belt displayed red; no original material labels in NPZ. Gold paint pending. Blender not executed."
+  ]
+}

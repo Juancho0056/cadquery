@@ -1,0 +1,64 @@
+{
+  "revision": "R13.04AC",
+  "baseline": "R13.04AA",
+  "status": "local geometry and VTK renders validated; Blender script not executed here; visual candidate",
+  "source_asset_sha256": "38ed6004e46750634f140ddffb7978e0282d0790d89ba9b42cb5d50fb9ce9caa",
+  "local_candidate_sha256": "89baffeadf9c8d257dbfa6a5a5f41ebace7cc51a558d69ac0f7e87d1cd2162b4",
+  "comparison": {
+    "fixed_reference": "AA",
+    "candidate": "AC",
+    "same_side": "L",
+    "AB_interior_change_included": false
+  },
+  "geometry": {
+    "vertices": 165692,
+    "faces": 331384,
+    "moved_vertices": 28680,
+    "affected_faces": 58228,
+    "max_outward_mm": 0.765,
+    "max_external_retraction_mm": 0.54,
+    "volume_before_mm3": 5220.51627156745,
+    "volume_after_mm3": 5181.039591896962,
+    "watertight": true,
+    "winding_consistent": true,
+    "components": 1,
+    "nonpositive_normal_dot": 0,
+    "minimum_triangle_area_mm2": 1.7166336045353885e-11
+  },
+  "panel": {
+    "samples": 1845,
+    "plane_std_before_mm": 0.043225430900061854,
+    "plane_std_after_mm": 0.007649902391828716,
+    "min_directional_span_before_mm": 6.59041058,
+    "min_directional_span_after_mm": 6.44925439,
+    "inner_first_hit_max_change_mm": 0,
+    "outer_first_hit_max_change_mm": 0.2657240876699589
+  },
+  "protected_first_hit_rays": {
+    "lateral": {
+      "count": 224,
+      "max_change_mm": 0
+    },
+    "superior": {
+      "count": 224,
+      "max_change_mm": 0
+    },
+    "base": {
+      "count": 224,
+      "max_change_mm": 0
+    }
+  },
+  "intersections": {
+    "affected_nonadjacent_pairs_before": 0,
+    "affected_nonadjacent_pairs_after": 0,
+    "tests_before": 148239,
+    "tests_after": 143691
+  },
+  "limitations": [
+    "Only exterior reshaped; no inward growth or changes to internal vertices relative to AA. External material is redistributed, not uniformly thickened. AB remains independent.",
+    "Annular face is fixed out to radius 4.65 mm; the surrounding shoulder is shaped; small inherited rim artifacts still visible.",
+    "AA base deviation from S remains unresolved.",
+    "No complete collision check against adjacent parts or print validation; directional span is not certified minimum wall thickness.",
+    "Blender runtime uses BVH instead of local VTK; runtime gates may reject numerical differences. No binary published; generated from AA locally."
+  ]
+}

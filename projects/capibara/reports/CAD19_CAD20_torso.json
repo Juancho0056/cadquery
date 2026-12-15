@@ -1,0 +1,68 @@
+{
+  "revision": "CAD19/CAD20",
+  "status": "Local equivalent solid and STL geometry built; portable CLI and Blender not executed",
+  "front": {
+    "cad_faces": 552,
+    "triangles": 4208,
+    "volume_mm3": 7633.06871260989,
+    "closed": true,
+    "valid": true,
+    "chevron_min_projected_edge_margin_mm": 3.15176375572542,
+    "old_mouth_mm": 2.05,
+    "new_mouth_mm": 1.95,
+    "depth_mm": 2.85,
+    "body_max_sample_projection_mm_approx": 1.7273,
+    "min_sample_axial_clearance_mm_approx": 0.2227,
+    "nominal_dry_face_gap_before_mm": 2.2,
+    "nominal_dry_face_gap_after_mm": 2.1,
+    "grid_spacing_mm": 0.25,
+    "overlap_points": {
+      "body_upper": 0,
+      "arms_main_six": 0
+    }
+  },
+  "back": {
+    "cad_faces": 597,
+    "triangles": 7338,
+    "volume_mm3": 12905.592786442447,
+    "closed": true,
+    "valid": true,
+    "bounds_mm": [
+      [
+        -30,
+        24,
+        30
+      ],
+      [
+        30,
+        42.29999924,
+        76
+      ]
+    ],
+    "depth_mm": 2.95,
+    "seat_rays": 320,
+    "depth_ranges_mm": [
+      [
+        2.9499988934973045,
+        2.9500015039161167
+      ],
+      [
+        2.949998902237377,
+        2.950001491188033
+      ]
+    ],
+    "overlap_points": {
+      "body_upper": 0,
+      "arms_eight": 0,
+      "chest_CAD17": 0,
+      "belt": 0
+    }
+  },
+  "limitations": [
+    "Local back overlap test used CAD17 chest; both new torso parts have disjoint Y bounding boxes.",
+    "Front full CLI body and belt audit, 576 body rays per seat, and Blender remain to run; local body probe used radii through 4.6 mm.",
+    "Nominal dry magnet gap assumes original magnet datum and fully seated 2.7mm magnet; not magnetic force or physical fit.",
+    "Back shape newly designed with original sections, no detailed accessory mounts yet. Volume increased relative to CAD18; no weight optimization. Gold material indices are for visual review/painting, not separate parts.",
+    "Static sampling is not continuous collision or minimum thickness certification. No print approval."
+  ]
+}

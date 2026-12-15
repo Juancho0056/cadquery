@@ -1,0 +1,82 @@
+{
+  "revision": "CAD08",
+  "baseline": {
+    "wrist": "CAD05",
+    "union": "CAD07 unchanged"
+  },
+  "status": "Local equivalent CAD construction and VTK views tested; Blender and portable wrapper pending",
+  "side_panel": {
+    "lower_section_before": {
+      "z": 34.7,
+      "shift_y": -1.8
+    },
+    "lower_section_after": {
+      "z": 30.8,
+      "shift_y": -3
+    },
+    "top_sections_unchanged": true,
+    "transverse_separation_mm": 1.9,
+    "taper_height_before_mm": 3,
+    "taper_height_after_mm": 6.9
+  },
+  "trials": [
+    {
+      "z": 30.8,
+      "shift": -3,
+      "volume_mm3": 4668.1034038430425
+    },
+    {
+      "z": 31.8,
+      "shift": -2.6,
+      "volume_mm3": 4665.837375971002
+    },
+    {
+      "z": 32.8,
+      "shift": -2.3,
+      "volume_mm3": 4655.041745503474
+    }
+  ],
+  "selected": {
+    "z": 30.8,
+    "valid": true,
+    "solids": 1,
+    "vertices": 2292,
+    "triangles": 4580,
+    "stl_closed": true,
+    "winding_consistent": true,
+    "bounds_mm": [
+      [
+        -58.45000076,
+        -14.75,
+        23.75371933
+      ],
+      [
+        -36.40000153,
+        13.05000019,
+        51.40000153
+      ]
+    ],
+    "pair_intersection_mm3": 0,
+    "pair_min_distance_mm": 0.20000000000000284,
+    "grid_spacing_mm": 0.2,
+    "grid_overlap_points": {
+      "Body_upper": 0,
+      "Hand_L": 0,
+      "shoulder": 0,
+      "glove": 0
+    },
+    "wrist_rays": {
+      "lateral": 128,
+      "superior": 128,
+      "base": 128,
+      "key": 128,
+      "max_difference_mm": 0
+    }
+  },
+  "limitations": [
+    "Longer taper reduces visible side shelf but does not eliminate every seam or modify front opening.",
+    "Gold CAD07, shoulder and glove unchanged; no new shoulder design.",
+    "No continuous insertion or minimum thickness certification; lower connector mismatch inherited from CAD05.",
+    "Published wrapper and Blender preview not executed here; no print approval."
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "revision": "CAD12",
+  "baseline": {
+    "wrist": "CAD08",
+    "gold": "CAD07",
+    "shoulder": "CAD11"
+  },
+  "status": "Local equivalent CAD construction, STL, VTK render and static tests executed; portable wrapper and Blender pending",
+  "design": {
+    "method": "Three integrated raised panels, tapered outlines, bevel-like transitions; additive only; no global chamfer",
+    "max_projection_mm": {
+      "wrist": 0.48,
+      "gold": 0.45,
+      "shoulder": 0.55
+    }
+  },
+  "results": {
+    "wrist": {
+      "cad_faces": 169,
+      "triangles": 4980,
+      "added_volume_mm3": 22.10423476188771,
+      "removed_volume_mm3": 0
+    },
+    "gold": {
+      "cad_faces": 181,
+      "triangles": 5650,
+      "added_volume_mm3": 11.876134512022418,
+      "removed_volume_mm3": 0
+    },
+    "shoulder": {
+      "cad_faces": 143,
+      "triangles": 5824,
+      "added_volume_mm3": 26.975324394232302,
+      "removed_volume_mm3": 0
+    }
+  },
+  "mesh": {
+    "valid_solids": 3,
+    "closed": 3,
+    "winding_consistent": 3
+  },
+  "pair": {
+    "all_intersections_mm3": 0,
+    "wrist_gold_distance_mm": 0.20000000000000284,
+    "wrist_shoulder_distance_mm": 7.422048234820361,
+    "gold_shoulder_distance_mm": 0.5608871260463189
+  },
+  "rays": {
+    "groups": 10,
+    "samples_per_group": 160,
+    "total": 1600,
+    "max_difference_mm": 1.1105617903702488e-7
+  },
+  "grid": {
+    "spacing_mm": 0.2,
+    "origin_mm": [
+      -65,
+      -20,
+      18
+    ],
+    "dimensions": [
+      226,
+      201,
+      301
+    ],
+    "overlap_points": {
+      "Body_upper": [
+        0,
+        0,
+        0
+      ],
+      "Hand_L": [
+        0,
+        0,
+        0
+      ],
+      "Original_Guante": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "limitations": [
+    "Panels are deliberately restrained; not a full change to exterior silhouettes or a global chamfer. Existing side step and gold relief remain.",
+    "No material removed in CAD Boolean comparison; no full thickness or insertion certification. Side seats are still experimental. Glove remains original.",
+    "Local equivalent geometry tested; portable CLI and Blender not executed here. No print approval."
+  ]
+}

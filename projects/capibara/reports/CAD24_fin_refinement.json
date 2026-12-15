@@ -1,0 +1,91 @@
+{
+  "revision": "CAD24",
+  "status": "Local equivalent CAD solids and STL tests executed; complete portable wrapper and Blender pending",
+  "design": {
+    "back": "CAD23 integrated sockets retained; eight vents and three raised gold accents",
+    "vent_depth_mm": {
+      "spine": 0.85,
+      "flanks": 0.65
+    },
+    "fin_nominal_projected_width_mm": {
+      "side": 14.2,
+      "central": 11.6
+    },
+    "fin_body_profile_height_mm": {
+      "side": 33,
+      "central": 24
+    },
+    "fin_total_height_mm": {
+      "side": 34,
+      "central": 25
+    },
+    "fin_details": {
+      "circular_recesses": 5,
+      "nominal_depth_mm": 0.6
+    },
+    "unchanged_interfaces": true
+  },
+  "solids": {
+    "back": {
+      "volume_mm3": 13547.177692118605,
+      "triangles": 6446
+    },
+    "L": {
+      "volume_mm3": 1462.0589833084375,
+      "triangles": 2984
+    },
+    "C": {
+      "volume_mm3": 990.4973963811356,
+      "triangles": 1778
+    },
+    "R": {
+      "volume_mm3": 1462.0577207136078,
+      "triangles": 2980
+    }
+  },
+  "new_meshes_closed_and_valid": 4,
+  "exact_pair_tests": {
+    "count": 10,
+    "intersections_mm3": 0,
+    "min_back_fin_distance_mm": 0.15
+  },
+  "removal": {
+    "tests": 9,
+    "offsets_mm": [
+      1,
+      3,
+      8
+    ],
+    "intersections_mm3": 0
+  },
+  "vent_depth_measured_mm": [
+    0.8500003458276666,
+    0.8500007238957537,
+    0.8500011019638265,
+    0.8499995726859311,
+    0.6499983709964994,
+    0.6499983709964994,
+    0.6499989379452984,
+    0.6499989379452984
+  ],
+  "circle_floor_above_ridge_mm": [
+    0.19999847412109517,
+    0.19999847412109517,
+    0.20000000000000284,
+    0.19999847412109517,
+    0.19999847412109517
+  ],
+  "magnetic_ray_groups_new": 8,
+  "magnetic_rays_new": 1280,
+  "max_magnetic_error_mm": 0.000002,
+  "static_grid": {
+    "spacing_mm": 0.25,
+    "body_upper_overlap_points": 0,
+    "other_neighbors": "bounds disjoint where skipped"
+  },
+  "limitations": [
+    "Local checks used equivalent geometry, not the published wrapper. Circular floor locations tested; rim depth check added to CLI and remains to run.",
+    "Caps use same constructor as CAD23; full mixed configuration, all body components and cap checks in CLI pending.",
+    "Gold/red material labels for visual review only. No physical load, insertion, min thickness or print approval. Blender not executed."
+  ]
+}

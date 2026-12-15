@@ -1,0 +1,71 @@
+{
+  "revision": "CAD04",
+  "baseline": "CAD03 wrist unchanged",
+  "reference": "R13_04M_Union_L",
+  "status": "local CAD geometry, tessellation and comparative VTK views executed; Blender preview and published portable CLI pending",
+  "union": {
+    "valid": true,
+    "solids": 1,
+    "cad_faces": 92,
+    "vertices": 1655,
+    "triangles": 3306,
+    "volume_mm3": 3837.2311772962917,
+    "stl_closed": true,
+    "stl_winding_consistent": true
+  },
+  "original_union_triangles": 216892,
+  "exact_cad_pair": {
+    "intersection_mm3": 0,
+    "minimum_distance_mm": 0.20000000000000284
+  },
+  "magnetic": {
+    "diameter_mm": 6.2,
+    "depth_mm": 2.95,
+    "magnet_nominal_mm": [
+      6,
+      2.7
+    ],
+    "wrist_mouth_mm": [
+      -44.5,
+      -7.5,
+      38.5
+    ],
+    "union_lower_mouth_mm": [
+      -44.5,
+      -7.5,
+      38.7
+    ],
+    "union_upper_mouth_mm": [
+      -37,
+      -3.5,
+      60.5
+    ],
+    "original_shoulder_mouth_mm": [
+      -37,
+      -3.5,
+      62.3
+    ],
+    "nominal_lower_face_gap_mm": 0.2,
+    "nominal_upper_face_gap_mm": 1.8,
+    "lower_floor_max_difference_from_original_mm": 0.00004667813472281068,
+    "upper_floor_max_difference_from_original_mm": 0.00009238629749575011,
+    "reference_rays_per_seat": 128,
+    "point_checks_per_seat": 960,
+    "backing_checked_to_depth_mm": 4.15
+  },
+  "neighbor_grid": {
+    "spacing_mm": 0.2,
+    "side": "L",
+    "body_upper_overlap_points": 0,
+    "CAD03_overlap_points": 0,
+    "original_shoulder_overlap_points": 0
+  },
+  "limitations": [
+    "The relief is a new approximation and the shoulder-side corner was trimmed to remove sampled overlap.",
+    "A visible gap near the front upper edge remains to review; CAD03 was deliberately not changed.",
+    "The full shoulder fit and magnetic retention are not physically validated; nominal gap is not magnet pull force.",
+    "Original lower wrist connector differences remain; no print approval.",
+    "No full minimum wall thickness certification; only selected seat points.",
+    "Original assets required only for visual comparison, not CAD construction."
+  ]
+}

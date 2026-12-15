@@ -1,0 +1,117 @@
+{
+  "revision": "R13.04X rejected screening",
+  "baseline": "R13.04V",
+  "status": "local experiments executed; packaged CLI not independently rerun; no candidate promoted",
+  "source_sha256": "518bf062d120dcc9346fc8b3c2c32d5e3305f07a2924cdd7464f375dc94d771c",
+  "critical_opposing_pairs": 317,
+  "baseline_stats": {
+    "global_valid": 34124,
+    "global_p05_mm": 1.0720421419965973,
+    "global_below08": 1178,
+    "medial_valid": 629,
+    "medial_p05_mm": 0.2864150819106029,
+    "medial_below08": 317
+  },
+  "trials": [
+    {
+      "radius_mm": 1.2,
+      "amplitude_mm": 0.4,
+      "orientation_failures": 1,
+      "medial_p05_mm": 0.455257,
+      "medial_below08_fraction": 0.3531353
+    },
+    {
+      "radius_mm": 1.2,
+      "amplitude_mm": 0.8,
+      "orientation_failures": 112,
+      "medial_p05_mm": 0.410566,
+      "medial_below08_fraction": 0.1687697
+    },
+    {
+      "radius_mm": 1.2,
+      "amplitude_mm": 1.2,
+      "orientation_failures": 197,
+      "medial_p05_mm": 0.504713,
+      "medial_below08_fraction": 0.125
+    },
+    {
+      "radius_mm": 2,
+      "amplitude_mm": 0.4,
+      "orientation_failures": 1,
+      "medial_p05_mm": 0.420062,
+      "medial_below08_fraction": 0.3365854
+    },
+    {
+      "radius_mm": 2,
+      "amplitude_mm": 0.8,
+      "orientation_failures": 114,
+      "medial_p05_mm": 0.49551,
+      "medial_below08_fraction": 0.1590909
+    },
+    {
+      "radius_mm": 2,
+      "amplitude_mm": 1.2,
+      "orientation_failures": 210,
+      "medial_p05_mm": 0.513464,
+      "medial_below08_fraction": 0.1273032
+    }
+  ],
+  "adaptive": {
+    "moved_vertices": 2180,
+    "max_displacement_mm": 0.6564119676678455,
+    "orientation_iterations": 17,
+    "final_orientation_failures": 0,
+    "global_valid": 33956,
+    "global_p05_mm": 1.041283840200321,
+    "global_below08": 1195,
+    "medial_valid": 635,
+    "medial_p05_mm": 0.3713241184572229,
+    "medial_below08": 267,
+    "paired_global_fixed": 52,
+    "paired_global_lost": 44,
+    "paired_medial_fixed": 26,
+    "paired_medial_lost": 21,
+    "paired_new_critical": 0,
+    "affected_faces": 5006,
+    "nonadjacent_intersection_pairs_before": 0,
+    "nonadjacent_intersection_pairs_after": 0,
+    "union_left_new_inside_vertices": 175,
+    "union_right_new_inside_vertices": 174,
+    "union_left_min_signed_mm": -0.5090953607399957,
+    "union_right_min_signed_mm": -0.5100190038425635,
+    "vertex_sha256": "5bec7982c111a6f9a138d6a703f178666dd54879705f538b10d774ab9bc0c030",
+    "accepted": false
+  },
+  "guarded": {
+    "guard_mm": 0.12,
+    "moved_vertices": 2166,
+    "max_displacement_mm": 0.4014665251256204,
+    "final_orientation_failures": 0,
+    "global_valid": 33952,
+    "global_p05_mm": 1.0280487470241897,
+    "global_below08": 1235,
+    "medial_valid": 633,
+    "medial_p05_mm": 0.32191063769239764,
+    "medial_below08": 296,
+    "paired_global_fixed": 6,
+    "paired_global_lost": 6,
+    "paired_medial_fixed": 4,
+    "paired_medial_lost": 1,
+    "paired_new_critical": 0,
+    "affected_faces": 5005,
+    "nonadjacent_intersection_pairs_before": 0,
+    "nonadjacent_intersection_pairs_after": 0,
+    "minimum_sampled_union_left_mm": 0.12618284651543302,
+    "minimum_sampled_union_right_mm": 0.12005358089220845,
+    "new_inside_vertices_all_neighbors": 0,
+    "vertex_sha256": "e60d11e92f82dcbe0404d00d5a0b9380a12d3aaf8750cc374fd0747a2f3f9381",
+    "accepted": false
+  },
+  "limitations": [
+    "directional ray screening, not certified wall thickness",
+    "nonadjacent triangle tests exclude shared vertices and only test affected faces",
+    "neighbor signed distance sampling not complete triangle intersection or clearance test",
+    "no changes to magnetic seats, union, posture or wrist",
+    "Blender and binary publication pending"
+  ]
+}

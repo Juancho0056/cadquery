@@ -1,0 +1,9 @@
+# Auditoría visual R13.04AC
+
+Las capturas del usuario muestran AA a la izquierda y AC a la derecha en la vista frontal; al orbitar hacia atrás su orden aparente se invierte. El constructor anterior utilizaba AA como referencia, no S. AC modifica una copia de AA; no cambia el NPZ de AA ni el original. La revisión exterior es parcial: el panel central se aplana y se marcan transiciones laterales, pero alrededor del imán aparecen ondulaciones y un resalte irregular. El código conserva el anillo hasta radio 4,65 mm y deforma su entorno, por lo que no realiza la reconstrucción cilíndrica limpia descrita en el diseño. Las estrías interiores siguen presentes porque AC no incluye AB. No promover AC a definitiva.
+
+## Comparación corregida
+`tools/review_wrist_R13_04AC.py` reconstruye la misma AC mediante su función model, verifica sus controles existentes y carga S directamente del NPZ original con SHA-256 verificado. S es la única referencia, bloqueada para selección y transformaciones en las escenas. Los dos objetos de cada vista comparten solo dos bloques de malla entre escenas; no son cuatro nuevas versiones. Se crea una vista frontal, tres cuartos, interior y base, con rótulos orientados hacia sus cámaras. En cada cámara S está a la izquierda y AC a la derecha. Orbitar manualmente puede invertir el orden, como ocurre con cualquier par de objetos. Usar selector de escenas y F12 o Numpad 0. Requiere AA local y el original hidratado. No sustituye el maestro. Blender no ejecutado en el entorno de desarrollo.
+
+## Próxima corrección geométrica, no incluida
+Rehacer el collar exterior por revolución con un perfil mecánico, mantener diámetro, eje y fondo funcional del alojamiento, unirlo al panel mediante un chaflán corto y regular; eliminar el surco y abultamiento sin invadir la cavidad. Conservar la referencia S y validar el resultado visual y dimensional antes de aplicar el espejo derecho. El comparador de auditoría no modela esa nueva variante.

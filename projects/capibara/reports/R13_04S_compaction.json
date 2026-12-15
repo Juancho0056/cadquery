@@ -1,0 +1,85 @@
+{
+  "revision": "R13.04S compact candidate",
+  "status": "STATIC_VALIDATION_ONLY; NOT PUBLISHED AS BINARY; NOT BLENDER_VALIDATED",
+  "source_sha256": "518bf062d120dcc9346fc8b3c2c32d5e3305f07a2924cdd7464f375dc94d771c",
+  "candidate_zip_sha256": "71f26d6c3de9d07e0d8d2299dc139a4d1768504c402f9bc165f5824ed3362f5a",
+  "original_files": 460,
+  "retained_source_files": 249,
+  "excluded_source_files": 211,
+  "manifest_files_added": 1,
+  "original_uncompressed_bytes": 296129168,
+  "candidate_uncompressed_source_bytes": 168908094,
+  "original_zip_bytes": 261276518,
+  "candidate_zip_bytes": 139462726,
+  "excluded_by_extension": {
+    "py": 72,
+    "png": 47,
+    "md": 41,
+    "json": 25,
+    "npz": 21,
+    "scad": 4,
+    "3mf": 1
+  },
+  "converted": [
+    {
+      "file": "R13_04R_Antebrazo_L.npz",
+      "before_bytes": 3384693,
+      "after_bytes": 2211833,
+      "vertices": 143320,
+      "faces": 286672,
+      "max_vertex_error_mm": 0.000002725295536779607,
+      "volume_delta_mm3": 0.00009824082371778786
+    },
+    {
+      "file": "R13_04R_Antebrazo_R.npz",
+      "before_bytes": 3626058,
+      "after_bytes": 2353572,
+      "vertices": 153106,
+      "faces": 306248,
+      "max_vertex_error_mm": 0.0000027118161209816015,
+      "volume_delta_mm3": 0.000030082661396590993
+    },
+    {
+      "file": "R13_04R_Hombrera_L.npz",
+      "before_bytes": 4465248,
+      "after_bytes": 2767919,
+      "vertices": 152715,
+      "faces": 305446,
+      "max_vertex_error_mm": 0.000004260833269446913,
+      "volume_delta_mm3": 0.00010681421463232255
+    },
+    {
+      "file": "R13_04R_Hombrera_R.npz",
+      "before_bytes": 4462571,
+      "after_bytes": 2759019,
+      "vertices": 152715,
+      "faces": 305446,
+      "max_vertex_error_mm": 0.000004261812973411971,
+      "volume_delta_mm3": 0.00011847330551972846
+    },
+    {
+      "file": "R13_04S_Antebrazo_R.npz",
+      "before_bytes": 3520182,
+      "after_bytes": 2338169,
+      "vertices": 143320,
+      "faces": 286672,
+      "max_vertex_error_mm": 0.000002725295536779607,
+      "volume_delta_mm3": 0.00009824082371778786
+    }
+  ],
+  "validation": {
+    "source_and_output_crc": "PASS",
+    "output_manifest_hashes": "PASS",
+    "protected_source_hashes": 74,
+    "protected_source_hash_result": "PASS",
+    "retained_python_files_compile": 33,
+    "retained_python_compile_result": "PASS",
+    "dynamic_report_M_and_D_reference_presence": "PASS",
+    "converted_face_indices_unchanged": "PASS",
+    "converted_non_degenerate_face_orientation": "PASS",
+    "blender_rebuild": "NOT RUN",
+    "mesh_decimation": "NOT RUN",
+    "magnetic_fit_and_thickness": "NOT RUN",
+    "LFS_binary_upload": "PENDING"
+  }
+}

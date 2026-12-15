@@ -1,0 +1,49 @@
+{
+  "revision": "CAD30",
+  "status": "Original bilateral source verified locally, full published assembly and Blender pending",
+  "decision": "User prefers the original unpainted boot; restore both side-specific originals byte-for-byte, no mirror, no new decoration or CAD approximation.",
+  "boots": {
+    "L": {
+      "vertices": 230656,
+      "triangles": 461308,
+      "volume_mm3": 14764.28748909092,
+      "sha256": "4baf270ffbbed4f1629b0ac07983fb9e0f3f0bd6e886f609b4638957686824fa"
+    },
+    "R": {
+      "vertices": 230670,
+      "triangles": 461336,
+      "volume_mm3": 14766.952587347003,
+      "sha256": "be3cde2c9fbfd9f995edb6e3f538b31edef08eb80241349e86b8f31a884a18bc"
+    }
+  },
+  "local_checks": {
+    "both_one_component": true,
+    "both_watertight": true,
+    "both_winding_consistent": true,
+    "stl_roundtrip_triangle_counts": [
+      461308,
+      461336
+    ],
+    "stl_roundtrip_closed": true,
+    "grid_spacing_mm": 0.25,
+    "overlap_points": {
+      "L": {
+        "Body_lower": 0,
+        "Foot_L": 0,
+        "belt_CAD28_geometry": 0
+      },
+      "R": {
+        "Body_lower": 0,
+        "Foot_R": 0,
+        "belt_CAD28_geometry": 0
+      }
+    },
+    "remaining_tested_neighbors": "Disjoint bounds; complete published CLI includes fins/caps and all body references"
+  },
+  "preserved": "CAD29 belt geometry and paint, yellow, CAD25 torso and CAD14 arms",
+  "limitations": [
+    "Original dense meshes retained, not STEP solids. No geometric smoothing or reduction applied.",
+    "Original cavities preserved but magnetic or mechanical retention and insertion path not established. Underside belt magnet reinforcements and yellow retention remain unresolved.",
+    "Published CLI and Blender not run; no minimum wall, self-intersection or physical print approval."
+  ]
+}

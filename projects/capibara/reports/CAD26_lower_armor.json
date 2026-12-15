@@ -1,0 +1,97 @@
+{
+  "revision": "CAD26",
+  "status": "Two CAD solids executed locally; full published builder, Blender, retention and boots pending",
+  "reference": {
+    "belt": "Correa_ensamblaje.npz (210026 faces)",
+    "yellow": "R12C20C_Amarilla.npz (1616 faces), R12C19F_Poses.json",
+    "boots": "Bota_L/R_ensamblaje.npz only as historical references"
+  },
+  "belt": {
+    "cad_valid": true,
+    "closed": true,
+    "winding": true,
+    "volume_mm3": 6463.882969750063,
+    "faces_cad": 406,
+    "triangles": 1168,
+    "bounds_mm": [
+      [
+        -36.11750031,
+        -36.02571487,
+        11.39999962
+      ],
+      [
+        36.11750031,
+        35.61457062,
+        26.5
+      ]
+    ],
+    "nominal_support_offset_mm": 0.65,
+    "nominal_shell_mm": 2.8,
+    "source_original_volume_mm3": 10526.364520814626,
+    "static_grid": {
+      "Body_upper": 0,
+      "Body_lower": 0,
+      "Waist_key": 0,
+      "chest_CAD22": 0
+    }
+  },
+  "yellow": {
+    "cad_valid": true,
+    "closed": true,
+    "winding": true,
+    "volume_mm3": 203.1635624999999,
+    "faces_cad": 74,
+    "triangles": 196,
+    "bounds_mm": [
+      [
+        -7.5,
+        30.60000038,
+        24.10000038
+      ],
+      [
+        7.5,
+        35.72499847,
+        29.64999962
+      ]
+    ],
+    "static_grid": {
+      "Body_upper": 0,
+      "belt_CAD26": 0
+    },
+    "back_bounds_disjoint": true,
+    "magnet": "NOT MODELED; visual only"
+  },
+  "lower_magnet": {
+    "source": "R12C19F_Magnetico.json and R12C20C_Report.json",
+    "reference_active_face_mm": [
+      0,
+      29.713679044820548,
+      32.26044346034195
+    ],
+    "axis": [
+      0,
+      0.9860774255081443,
+      -0.1662868332226893
+    ],
+    "original_bore_diameter_mm": 4.6101388,
+    "original_bore_distorted": true,
+    "ray_count": 160,
+    "body_hit_count": 160,
+    "body_outer_projection_mm": [
+      1.5778337353545306,
+      2.778436747625433
+    ],
+    "back_hit_count": 135,
+    "back_outer_projection_mm": [
+      3.7324460327876987,
+      8.825447286130492
+    ],
+    "conclusion": "Original body axis points into CAD25 dorsal shell; no yellow seat until interface redesigned."
+  },
+  "limitations": [
+    "Local screening at 0.25 mm; no continuous insertion or minimum wall certification.",
+    "Belt shape is shortened relative to original lower tabs. Retention and installation path not validated.",
+    "Full portable CLI including original boot screening, exact belt/yellow pair check, material labels and Blender pending.",
+    "Boots not rebuilt. Yellow cannot be mounted magnetically yet. No print approval."
+  ]
+}

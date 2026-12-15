@@ -1,0 +1,10 @@
+# CAD26 — cinturón y protección inferior
+
+Cinturón independiente construido desde cero mediante ocho alturas y 24 direcciones de soporte del cuerpo original, con 0,65 mm de offset nominal y pared axial de perfil 2,8 mm; relieves geométricos alrededor de la cintura. La silueta inferior se acorta frente a las pestañas originales para revisar con botas. Se mantiene el torso CAD25, pechera CAD22 y brazos. Ensayo local: sólido válido, STL cerrado de 1.168 triángulos, volumen 6.463,88 mm³ frente a 10.526,36 mm³ del original; rejilla de 0,25 mm sin solapes con cuerpo superior/inferior, llave de cintura ni pechera. El visor incluye etiquetas de color dorado para relieves, no componentes separados.
+
+Protección amarilla: cinco secciones regularizadas del original R12C20C en posición de montaje, sólido válido de 196 triángulos. Cero puntos compartidos con cuerpo superior y cinturón; espaldar con caja disjunta. **Solo visual, sin alojamiento magnético:** el informe histórico describe una cavidad deformada de 4,61 mm y un centro desalineado. Con el eje corporal de R12C19F, 135 de 160 rayos alcanzan el espaldar CAD25, por lo que no se perfora un asiento incorrecto. Debe resolverse la interfaz antes de imprimir. No se modifican ni cuerpo ni espaldar.
+
+Las botas originales se incluyen como referencias en una escena específica, no reconstruidas. El CLI añade comprobaciones de todos los vecinos, par exacto y diagnóstico de botas originales; no ejecutado completo aquí. No se certifica colocación del cinturón, espesores, retención ni impresión.
+
+## Visualizar
+`git pull --ff-only`; `py projects/capibara/tools/build_lower_assembly_CAD26.py`. Requiere CAD25, CAD22, CAD14 y maestro hidratado. Abrir `projects/capibara/tools/preview_torso_CAD26.py` en Blender y Alt+P. Escenas Cinturon_frontal, Cinturon_posterior, Cinturon_aislado, Cinturon_original, Amarilla_aislada y Cinturon_con_botas_originales. Se generan dos STEP/STL/NPZ en generated/CAD26. Blender no ejecutado en el entorno local. No almacenar binarios en Library/Space. No imprimir aún.

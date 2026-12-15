@@ -1,0 +1,71 @@
+{
+  "source_sha256": "caebca602420338e059db84f6de57dc700243b0143c74c24f9fa957e8ab67e35",
+  "status": "local static experiments; published CLI not independently rerun; LFS pending",
+  "vtk_version": "9.6.2",
+  "original": {
+    "vertices": 104976,
+    "faces": 210026,
+    "euler": -37,
+    "singular_vertices": 33,
+    "two_fans": 29,
+    "three_fans": 4,
+    "shells": 1,
+    "inconsistent_edge_directions": 0,
+    "bytes": 3258209
+  },
+  "repaired": {
+    "vertices": 105013,
+    "faces": 210026,
+    "euler": 0,
+    "singular_vertices": 0,
+    "shells": 1,
+    "inconsistent_edge_directions": 0,
+    "triangle_coordinates_exact": true,
+    "added_vertices": 37,
+    "coincident_positions_remain": true
+  },
+  "candidate": {
+    "vertices": 21002,
+    "faces": 42004,
+    "euler": 0,
+    "singular_vertices": 0,
+    "shells": 1,
+    "inconsistent_edge_directions": 0,
+    "unique_positions": 21002,
+    "bytes": 472987,
+    "original_to_candidate": {
+      "samples": 164976,
+      "max_mm": 0.01857177155586362,
+      "p99_mm": 0.0033891664401384546
+    },
+    "candidate_to_original": {
+      "samples": 81002,
+      "max_mm": 0.015167990759591181,
+      "p99_mm": 0.0037275539517542793
+    },
+    "volume_delta_pct": 0.004623797358722349,
+    "min_double_area_mm2": 0.00018670515
+  },
+  "other_attempts": [
+    {
+      "reduction": 0.6,
+      "faces": 84010,
+      "euler": 0,
+      "singular_vertices": 0
+    },
+    {
+      "reduction": 0.4,
+      "faces": 126014,
+      "euler": 0,
+      "singular_vertices": 0
+    }
+  ],
+  "not_run": [
+    "complete triangle self-intersection check",
+    "wall thickness",
+    "magnet fit and assembly",
+    "Blender",
+    "print",
+    "LFS upload"
+  ]
+}

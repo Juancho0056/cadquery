@@ -1,0 +1,129 @@
+{
+  "revision": "CAD16",
+  "baseline": "CAD15 chest and CAD14 arms unchanged",
+  "status": "Local CAD equivalent, STL and static screening executed; published CLI and Blender pending",
+  "reference": "R12C20B_Espalda.npz and R12C19G_Report.json; original local mesh transformed using nominal P03_02 pose",
+  "cad": {
+    "valid": true,
+    "solids": 1,
+    "faces": 244,
+    "volume_mm3": 7527.2075778275475
+  },
+  "stl": {
+    "triangles": 5600,
+    "watertight": true,
+    "winding_consistent": true,
+    "bounds_mm": [
+      [
+        -30,
+        23.5,
+        29
+      ],
+      [
+        30,
+        38.40000153,
+        78
+      ]
+    ]
+  },
+  "seats": {
+    "diameter_mm": 6.2,
+    "depth_mm": 2.95,
+    "outer_diameter_mm": 9.4,
+    "mouth_offset_mm": 2.05,
+    "ray_results": [
+      {
+        "floor_rays": 128,
+        "rim_rays": 32,
+        "depth_range_mm": [
+          2.9499988934973045,
+          2.9500015039161167
+        ],
+        "max_rim_error_mm": 0.000001691018707695343
+      },
+      {
+        "floor_rays": 128,
+        "rim_rays": 32,
+        "depth_range_mm": [
+          2.949998902237377,
+          2.950001491188033
+        ],
+        "max_rim_error_mm": 0.0000010272972923912085
+      }
+    ]
+  },
+  "grid": {
+    "spacing_mm": 0.25,
+    "origin_mm": [
+      -38,
+      18,
+      26
+    ],
+    "dimensions": [
+      305,
+      113,
+      217
+    ],
+    "overlap_points": {
+      "Body_upper": 0,
+      "chest": 0,
+      "wrist_L": 0,
+      "wrist_R": 0,
+      "gold_L": 0,
+      "gold_R": 0,
+      "shoulder_L": 0,
+      "shoulder_R": 0,
+      "glove_L": 0,
+      "glove_R": 0,
+      "original_belt": 0
+    }
+  },
+  "reference_upper_mount_centers_mm": [
+    [
+      -12.016,
+      27.943,
+      75.418
+    ],
+    [
+      -19.817,
+      26.731,
+      72.263
+    ],
+    [
+      12.016,
+      27.943,
+      75.418
+    ],
+    [
+      19.817,
+      26.731,
+      72.263
+    ],
+    [
+      -22.689,
+      26.521,
+      70.269
+    ],
+    [
+      -28.343,
+      27.334,
+      63.264
+    ],
+    [
+      22.689,
+      26.521,
+      70.269
+    ],
+    [
+      28.343,
+      27.334,
+      63.264
+    ]
+  ],
+  "limitations": [
+    "Upper accessory mounts recorded as references only, not modeled. Third rear magnet belongs to lower yellow piece, not back.",
+    "New shell envelope from measured sections, not exact original copy. No decorative panels yet.",
+    "Sampled occupancy does not certify continuous collision, physical fit, minimum wall thickness or print readiness. CLI adds full body checks not executed here.",
+    "No Blender execution."
+  ]
+}

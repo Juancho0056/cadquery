@@ -1,0 +1,11 @@
+# R13.01G — Pechera con superficies analíticas y perímetro nuevo
+
+Extraer el ZIP completo en una carpeta nueva. En Blender ejecutar únicamente `setup_master.py`, guardar como .blend. `ENABLE_R13_01G = False` recupera F. No ejecutar los scripts de reconstrucción offline desde Blender.
+
+- Interior y exterior: polinomios independientes, simétricos en coordenada angular; ajuste interior por envolvente conservadora del cuerpo y exterior con restricciones de pared y reservas magnéticas. Perímetro explícito redondeado, cinco relieves con contornos delimitados. Una sola pieza final con ambos alojamientos de 6,2 × 2,85 mm incorporados por CGAL.
+- Plano de apoyo a -15°: recorte 1,65 mm desde el mínimo de la nueva carcasa, superficie plana 143,44 mm². En Blender el grupo `Plano_apoyo` identifica la cara. No confundir posición de ensamble con posición de impresión.
+- Malla final: 8545 vértices, 17086 triángulos, cerrada, orientada, 1 componente, volumen 7,309 cm³. Holgura axial mediana 0,788 mm; cero penetraciones proyectadas en 44588 muestras. Reserva axial mínima de fondo 2,044 mm por imán, evaluada hasta la primera salida. Dos rayos por imán tienen cruces exteriores adicionales, no equivalen a una certificación global de ausencia de autointersecciones.
+- La carcasa fuente (antes de perforaciones y plano) y las referencias anteriores se mantienen ocultas. La pieza final es editable; cambios a fuentes no actualizan automáticamente la malla fusionada. Los grupos de vértices son ayudas aproximadas de selección, no componentes sólidos separados.
+- El contorno se estrechó y se acortó respecto de referencias previas. La superficie de apoyo crece respecto a F, pero la superficie descendente pronunciada también aumenta (294 a 407 mm² a -15°); se debe comprobar soporte y acabado de los relieves, especialmente chaflanes. No se ejecutó Blender ni Bambu Studio. No es una liberación para producción. No se incluyen nuevos STL ni 3MF.
+
+Archivos de parámetros, auditoría y comparación incluidos. Scripts offline `rebuild_R13_01G.py`, `fuse_G.py`, `finalize_G.py` y `audit_R13_01G.py`. Para regenerar fuera de Blender: Python con NumPy, SciPy, Shapely, trimesh, numba, scikit-image y matplotlib; OpenSCAD/CGAL. Ejecutar rebuild, fuse, `openscad -o G_final2.stl G.scad`, finalize, audit. El empaquetado no incluye STL intermedios. 

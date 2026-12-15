@@ -1,0 +1,9 @@
+# R13.04C — Brazos completos candidatos
+
+Ejecutar setup_master.py en Blender desde una escena nueva. El maestro sustituye solo P06_05/P06_06 por las mallas de brazos con puños fusionados; las referencias R13.04B y P06 originales siguen incluidas. No modificar ni reimprimir el cuerpo, pecho o espalda ya impresos. El espaldar montado del maestro sigue siendo R12C20B de referencia, no R13.03B. La placa impresa V4 se incluye como referencia en coordenadas de impresión, no de ensamblaje.
+
+- Fuente: P06_05/06 R13.04B y P06_07 (puño original), reflejado simétricamente, escala 0.82 aplicada únicamente al puño; las carcasas P06_01/02 y P06_03/04 se mantienen como inventario sin función/pose confirmada. No se afirma que sean componentes consecutivos. No se han añadido armas ni accesorios. Los puños se integran como un solo sólido por brazo para evitar sujeciones pequeñas adicionales.
+- Remallado 0.14 mm, barrido de la mano y cuerpo en dirección magnética para la extensión, holgura de diseño 0.42 mm y reconstrucción nominal del taladro 6.2 mm. No significa que se mantengan exactamente todos los vértices anteriores; los fondos de las cavidades se verificaron con 569 rayos por lado.
+- Prueba de solapamientos por muestreo de ocupación en cuadrícula 0.25 mm; no es una garantía de colisión continua ni fuerza magnética. El espaldar usado en dicha prueba es una referencia anterior.
+- 3MF de revisión: dos piezas, orientación previa R13.04B conservada por selección geométrica; marcas de soporte Bambu en caras de voladizo, excepto entorno del alojamiento. El perfil de impresión no está incorporado. Laminar con árboles automáticos y revisar todas las caras inferiores y cavidades antes de imprimir.
+- Sin ejecución de Blender/Bambu Studio ni prueba física; no se certifica acabado, retención ni montaje definitivo. Mantener imanes bien fijados y lejos del alcance de niños.

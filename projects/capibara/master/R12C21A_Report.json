@@ -1,0 +1,1457 @@
+{
+  "revision": "R12C21A",
+  "source": "R12C20EF",
+  "method": "parallel rays; sampled footprint; neutral controls; no evaluated G booleans; first/last positive crossings not guaranteed contiguous; candidate base parity screening only",
+  "rows": [
+    {
+      "name": "front_L",
+      "part": "P03_01",
+      "center": [
+        -8.886715876866646,
+        -28.186184872024143,
+        43.52931788456913
+      ],
+      "normal": [
+        -0.07297479421910118,
+        -0.9501281242151168,
+        0.30320162760800534
+      ],
+      "samples": 1231,
+      "armor_hits": 1231,
+      "disk_samples": 453,
+      "disk_hits": 453,
+      "armor_inner_mm": [
+        2.057655,
+        2.208283,
+        3.259154
+      ],
+      "armor_outer_mm": [
+        4.74874,
+        6.447901,
+        6.754932
+      ],
+      "body_outer_mm": [
+        1.58843,
+        1.691632,
+        1.727957
+      ],
+      "body_to_armor_mm": [
+        0.44769900000000007,
+        0.5101330000000002,
+        1.576111
+      ],
+      "candidates": [
+        {
+          "radius": 4.3,
+          "gap": 2.0,
+          "mouth": 1.85,
+          "floor": 4.7,
+          "base": 5.2,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.8644251626898047,
+          "mouth_clearance": 0.12204300000000012,
+          "outer_reserve": -0.5540210000000005,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.3,
+          "gap": 2.1,
+          "mouth": 1.9500000000000002,
+          "floor": 4.800000000000001,
+          "base": 5.300000000000001,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.8438177874186551,
+          "mouth_clearance": 0.2220430000000002,
+          "outer_reserve": -0.6540210000000011,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.3,
+          "gap": 2.2,
+          "mouth": 2.0500000000000003,
+          "floor": 4.9,
+          "base": 5.4,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.8112798264642083,
+          "mouth_clearance": 0.3220430000000003,
+          "outer_reserve": -0.7540210000000007,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.3,
+          "gap": 2.3,
+          "mouth": 2.15,
+          "floor": 5.0,
+          "base": 5.5,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.754880694143167,
+          "mouth_clearance": 0.42204299999999995,
+          "outer_reserve": -0.8540210000000004,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.3,
+          "gap": 2.4,
+          "mouth": 2.25,
+          "floor": 5.1,
+          "base": 5.6,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.6973969631236443,
+          "mouth_clearance": 0.522043,
+          "outer_reserve": -0.954021,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.0,
+          "mouth": 1.85,
+          "floor": 4.7,
+          "base": 5.2,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.8645731108930323,
+          "mouth_clearance": 0.12204300000000012,
+          "outer_reserve": -0.5803099999999999,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.1,
+          "mouth": 1.9500000000000002,
+          "floor": 4.800000000000001,
+          "base": 5.300000000000001,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.8420019627085378,
+          "mouth_clearance": 0.2220430000000002,
+          "outer_reserve": -0.6803100000000004,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.2,
+          "mouth": 2.0500000000000003,
+          "floor": 4.9,
+          "base": 5.4,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.8076545632973503,
+          "mouth_clearance": 0.3220430000000003,
+          "outer_reserve": -0.7803100000000001,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.3,
+          "mouth": 2.15,
+          "floor": 5.0,
+          "base": 5.5,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.7526987242394504,
+          "mouth_clearance": 0.42204299999999995,
+          "outer_reserve": -0.8803099999999997,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.4,
+          "mouth": 2.25,
+          "floor": 5.1,
+          "base": 5.6,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.7006869479882237,
+          "mouth_clearance": 0.522043,
+          "outer_reserve": -0.9803099999999993,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.0,
+          "mouth": 1.85,
+          "floor": 4.7,
+          "base": 5.2,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.8602761982128351,
+          "mouth_clearance": 0.12204300000000012,
+          "outer_reserve": -0.6122050000000003,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.1,
+          "mouth": 1.9500000000000002,
+          "floor": 4.800000000000001,
+          "base": 5.300000000000001,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.8375304630381804,
+          "mouth_clearance": 0.2220430000000002,
+          "outer_reserve": -0.7122050000000009,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.2,
+          "mouth": 2.0500000000000003,
+          "floor": 4.9,
+          "base": 5.4,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.8009748172217709,
+          "mouth_clearance": 0.3220430000000003,
+          "outer_reserve": -0.8122050000000005,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.3,
+          "mouth": 2.15,
+          "floor": 5.0,
+          "base": 5.5,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.7473598700243704,
+          "mouth_clearance": 0.42204299999999995,
+          "outer_reserve": -0.9122050000000002,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.4,
+          "mouth": 2.25,
+          "floor": 5.1,
+          "base": 5.6,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.6913078797725426,
+          "mouth_clearance": 0.522043,
+          "outer_reserve": -1.0122049999999998,
+          "pass_screen": false
+        }
+      ]
+    },
+    {
+      "name": "front_R",
+      "part": "P03_01",
+      "center": [
+        8.886715876866646,
+        -28.18618487202415,
+        43.529317884569124
+      ],
+      "normal": [
+        0.07297479421910107,
+        -0.9501281242151154,
+        0.3032016276080097
+      ],
+      "samples": 1231,
+      "armor_hits": 1231,
+      "disk_samples": 453,
+      "disk_hits": 453,
+      "armor_inner_mm": [
+        2.065694,
+        2.214077,
+        3.289327
+      ],
+      "armor_outer_mm": [
+        4.79149,
+        6.439178,
+        6.726072
+      ],
+      "body_outer_mm": [
+        1.59459,
+        1.692129,
+        1.727834
+      ],
+      "body_to_armor_mm": [
+        0.45992900000000003,
+        0.512974,
+        1.5828659999999999
+      ],
+      "candidates": [
+        {
+          "radius": 4.3,
+          "gap": 2.0,
+          "mouth": 1.85,
+          "floor": 4.7,
+          "base": 5.2,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.8947939262472885,
+          "mouth_clearance": 0.122166,
+          "outer_reserve": -0.47397000000000045,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.3,
+          "gap": 2.1,
+          "mouth": 1.9500000000000002,
+          "floor": 4.800000000000001,
+          "base": 5.300000000000001,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.8752711496746204,
+          "mouth_clearance": 0.22216600000000009,
+          "outer_reserve": -0.573970000000001,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.3,
+          "gap": 2.2,
+          "mouth": 2.0500000000000003,
+          "floor": 4.9,
+          "base": 5.4,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.8492407809110629,
+          "mouth_clearance": 0.3221660000000002,
+          "outer_reserve": -0.6739700000000006,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.3,
+          "gap": 2.3,
+          "mouth": 2.15,
+          "floor": 5.0,
+          "base": 5.5,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.8123644251626898,
+          "mouth_clearance": 0.4221659999999998,
+          "outer_reserve": -0.7739700000000003,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.3,
+          "gap": 2.4,
+          "mouth": 2.25,
+          "floor": 5.1,
+          "base": 5.6,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.7494577006507592,
+          "mouth_clearance": 0.5221659999999999,
+          "outer_reserve": -0.8739699999999999,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.0,
+          "mouth": 1.85,
+          "floor": 4.7,
+          "base": 5.2,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.8930323846908734,
+          "mouth_clearance": 0.122166,
+          "outer_reserve": -0.5059500000000003,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.1,
+          "mouth": 1.9500000000000002,
+          "floor": 4.800000000000001,
+          "base": 5.300000000000001,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.8714425907752699,
+          "mouth_clearance": 0.22216600000000009,
+          "outer_reserve": -0.6059500000000009,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.2,
+          "mouth": 2.0500000000000003,
+          "floor": 4.9,
+          "base": 5.4,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.844946025515211,
+          "mouth_clearance": 0.3221660000000002,
+          "outer_reserve": -0.7059500000000005,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.3,
+          "mouth": 2.15,
+          "floor": 5.0,
+          "base": 5.5,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.8066732090284593,
+          "mouth_clearance": 0.4221659999999998,
+          "outer_reserve": -0.8059500000000002,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.4,
+          "mouth": 2.25,
+          "floor": 5.1,
+          "base": 5.6,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.7301275760549558,
+          "mouth_clearance": 0.5221659999999999,
+          "outer_reserve": -0.9059499999999998,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.0,
+          "mouth": 1.85,
+          "floor": 4.7,
+          "base": 5.2,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.8846466287571081,
+          "mouth_clearance": 0.122166,
+          "outer_reserve": -0.5243700000000002,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.1,
+          "mouth": 1.9500000000000002,
+          "floor": 4.800000000000001,
+          "base": 5.300000000000001,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.8627132412672623,
+          "mouth_clearance": 0.22216600000000009,
+          "outer_reserve": -0.6243700000000008,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.2,
+          "mouth": 2.0500000000000003,
+          "floor": 4.9,
+          "base": 5.4,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.8350934199837531,
+          "mouth_clearance": 0.3221660000000002,
+          "outer_reserve": -0.7243700000000004,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.3,
+          "mouth": 2.15,
+          "floor": 5.0,
+          "base": 5.5,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.7831031681559708,
+          "mouth_clearance": 0.4221659999999998,
+          "outer_reserve": -0.82437,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.4,
+          "mouth": 2.25,
+          "floor": 5.1,
+          "base": 5.6,
+          "coverage": 1.0,
+          "base_overlap_fraction": 0.6945572705117791,
+          "mouth_clearance": 0.5221659999999999,
+          "outer_reserve": -0.9243699999999997,
+          "pass_screen": false
+        }
+      ]
+    },
+    {
+      "name": "back_L",
+      "part": "P03_02",
+      "center": [
+        -7.001393535443729,
+        30.329906048572948,
+        44.60992778433336
+      ],
+      "normal": [
+        0.0008510793401707026,
+        0.9712083129474584,
+        0.23823032662889185
+      ],
+      "samples": 1231,
+      "armor_hits": 1231,
+      "disk_samples": 453,
+      "disk_hits": 453,
+      "armor_inner_mm": [
+        2.970001,
+        3.204125,
+        4.443437
+      ],
+      "armor_outer_mm": [
+        6.824551,
+        8.490635,
+        9.346246
+      ],
+      "body_outer_mm": [
+        1.591512,
+        1.761924,
+        1.828398
+      ],
+      "body_to_armor_mm": [
+        1.3018059999999998,
+        1.4366539999999999,
+        2.8331630000000003
+      ],
+      "candidates": [
+        {
+          "radius": 4.3,
+          "gap": 2.0,
+          "mouth": 1.85,
+          "floor": 4.7,
+          "base": 5.2,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.02160200000000012,
+          "outer_reserve": 1.245203,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.3,
+          "gap": 2.1,
+          "mouth": 1.9500000000000002,
+          "floor": 4.800000000000001,
+          "base": 5.300000000000001,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.12160200000000021,
+          "outer_reserve": 1.1452029999999995,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.3,
+          "gap": 2.2,
+          "mouth": 2.0500000000000003,
+          "floor": 4.9,
+          "base": 5.4,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.2216020000000003,
+          "outer_reserve": 1.0452029999999999,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.3,
+          "gap": 2.3,
+          "mouth": 2.15,
+          "floor": 5.0,
+          "base": 5.5,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.32160199999999994,
+          "outer_reserve": 0.9452030000000002,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.3,
+          "gap": 2.4,
+          "mouth": 2.25,
+          "floor": 5.1,
+          "base": 5.6,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.42160200000000003,
+          "outer_reserve": 0.8452030000000006,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.0,
+          "mouth": 1.85,
+          "floor": 4.7,
+          "base": 5.2,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.02160200000000012,
+          "outer_reserve": 1.146033,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.1,
+          "mouth": 1.9500000000000002,
+          "floor": 4.800000000000001,
+          "base": 5.300000000000001,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.12160200000000021,
+          "outer_reserve": 1.0460329999999995,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.2,
+          "mouth": 2.0500000000000003,
+          "floor": 4.9,
+          "base": 5.4,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.2216020000000003,
+          "outer_reserve": 0.9460329999999999,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.3,
+          "mouth": 2.15,
+          "floor": 5.0,
+          "base": 5.5,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.32160199999999994,
+          "outer_reserve": 0.8460330000000003,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.4,
+          "mouth": 2.25,
+          "floor": 5.1,
+          "base": 5.6,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.42160200000000003,
+          "outer_reserve": 0.7460330000000006,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.0,
+          "mouth": 1.85,
+          "floor": 4.7,
+          "base": 5.2,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.02160200000000012,
+          "outer_reserve": 1.014773,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.1,
+          "mouth": 1.9500000000000002,
+          "floor": 4.800000000000001,
+          "base": 5.300000000000001,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.12160200000000021,
+          "outer_reserve": 0.9147729999999994,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.2,
+          "mouth": 2.0500000000000003,
+          "floor": 4.9,
+          "base": 5.4,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.2216020000000003,
+          "outer_reserve": 0.8147729999999997,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.3,
+          "mouth": 2.15,
+          "floor": 5.0,
+          "base": 5.5,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.32160199999999994,
+          "outer_reserve": 0.7147730000000001,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.4,
+          "mouth": 2.25,
+          "floor": 5.1,
+          "base": 5.6,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.42160200000000003,
+          "outer_reserve": 0.6147730000000005,
+          "pass_screen": false
+        }
+      ]
+    },
+    {
+      "name": "back_R",
+      "part": "P03_02",
+      "center": [
+        6.998974659694022,
+        30.334590499268526,
+        44.61057127877218
+      ],
+      "normal": [
+        0.000627962033931248,
+        0.9711416262515883,
+        0.23850271995326247
+      ],
+      "samples": 1231,
+      "armor_hits": 1231,
+      "disk_samples": 453,
+      "disk_hits": 453,
+      "armor_inner_mm": [
+        2.951164,
+        3.200266,
+        4.479608
+      ],
+      "armor_outer_mm": [
+        6.82069,
+        8.479725,
+        9.328375
+      ],
+      "body_outer_mm": [
+        1.590352,
+        1.755421,
+        1.822811
+      ],
+      "body_to_armor_mm": [
+        1.2941289999999999,
+        1.4338300000000002,
+        2.865785
+      ],
+      "candidates": [
+        {
+          "radius": 4.3,
+          "gap": 2.0,
+          "mouth": 1.85,
+          "floor": 4.7,
+          "base": 5.2,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.02718900000000013,
+          "outer_reserve": 1.3140390000000002,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.3,
+          "gap": 2.1,
+          "mouth": 1.9500000000000002,
+          "floor": 4.800000000000001,
+          "base": 5.300000000000001,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.12718900000000022,
+          "outer_reserve": 1.2140389999999996,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.3,
+          "gap": 2.2,
+          "mouth": 2.0500000000000003,
+          "floor": 4.9,
+          "base": 5.4,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.2271890000000003,
+          "outer_reserve": 1.114039,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.3,
+          "gap": 2.3,
+          "mouth": 2.15,
+          "floor": 5.0,
+          "base": 5.5,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.32718899999999995,
+          "outer_reserve": 1.0140390000000004,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.3,
+          "gap": 2.4,
+          "mouth": 2.25,
+          "floor": 5.1,
+          "base": 5.6,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.42718900000000004,
+          "outer_reserve": 0.9140390000000007,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.0,
+          "mouth": 1.85,
+          "floor": 4.7,
+          "base": 5.2,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.02718900000000013,
+          "outer_reserve": 1.1261589999999995,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.1,
+          "mouth": 1.9500000000000002,
+          "floor": 4.800000000000001,
+          "base": 5.300000000000001,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.12718900000000022,
+          "outer_reserve": 1.026158999999999,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.2,
+          "mouth": 2.0500000000000003,
+          "floor": 4.9,
+          "base": 5.4,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.2271890000000003,
+          "outer_reserve": 0.9261589999999993,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.3,
+          "mouth": 2.15,
+          "floor": 5.0,
+          "base": 5.5,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.32718899999999995,
+          "outer_reserve": 0.8261589999999996,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.4,
+          "mouth": 2.25,
+          "floor": 5.1,
+          "base": 5.6,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.42718900000000004,
+          "outer_reserve": 0.726159,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.0,
+          "mouth": 1.85,
+          "floor": 4.7,
+          "base": 5.2,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.02718900000000013,
+          "outer_reserve": 1.0121639999999994,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.1,
+          "mouth": 1.9500000000000002,
+          "floor": 4.800000000000001,
+          "base": 5.300000000000001,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.12718900000000022,
+          "outer_reserve": 0.9121639999999989,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.2,
+          "mouth": 2.0500000000000003,
+          "floor": 4.9,
+          "base": 5.4,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.2271890000000003,
+          "outer_reserve": 0.8121639999999992,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.3,
+          "mouth": 2.15,
+          "floor": 5.0,
+          "base": 5.5,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.32718899999999995,
+          "outer_reserve": 0.7121639999999996,
+          "pass_screen": false
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.4,
+          "mouth": 2.25,
+          "floor": 5.1,
+          "base": 5.6,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.42718900000000004,
+          "outer_reserve": 0.6121639999999999,
+          "pass_screen": false
+        }
+      ]
+    },
+    {
+      "name": "back_lower",
+      "part": "P05_04",
+      "center": [
+        -7.838424487597574e-15,
+        29.713679044820548,
+        32.26044346034195
+      ],
+      "normal": [
+        5.004643939941666e-15,
+        0.9860774255081443,
+        -0.1662868332226893
+      ],
+      "samples": 1231,
+      "armor_hits": 593,
+      "disk_samples": 453,
+      "disk_hits": 218,
+      "armor_inner_mm": [
+        2.045857,
+        2.98746,
+        8.1461
+      ],
+      "armor_outer_mm": [
+        8.165677,
+        8.546196,
+        8.770576
+      ],
+      "body_outer_mm": [
+        1.587519,
+        2.000696,
+        2.722657
+      ],
+      "body_to_armor_mm": [
+        0.17341700000000015,
+        0.5082404999999999,
+        6.1957260000000005
+      ],
+      "candidates": []
+    },
+    {
+      "name": "arm_L",
+      "part": "P06_05",
+      "center": [
+        -36.334519971306364,
+        1.738,
+        46.35675845177934
+      ],
+      "normal": [
+        -0.8200813680147678,
+        0.0,
+        0.57224693082185
+      ],
+      "samples": 1231,
+      "armor_hits": 1231,
+      "disk_samples": 453,
+      "disk_hits": 453,
+      "armor_inner_mm": [
+        1.140798,
+        2.408868,
+        4.300967
+      ],
+      "armor_outer_mm": [
+        11.736791,
+        13.071481,
+        14.336146
+      ],
+      "body_outer_mm": [
+        -2.7,
+        -2.7,
+        -2.7
+      ],
+      "body_to_armor_mm": [
+        3.8407980000000004,
+        5.108868,
+        7.000967
+      ],
+      "candidates": [
+        {
+          "radius": 4.3,
+          "gap": 2.0,
+          "mouth": 1.85,
+          "floor": 4.7,
+          "base": 5.2,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.1652340000000001,
+          "outer_reserve": 6.435478000000001,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.3,
+          "gap": 2.1,
+          "mouth": 1.9500000000000002,
+          "floor": 4.800000000000001,
+          "base": 5.300000000000001,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.2652340000000002,
+          "outer_reserve": 6.335478,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.3,
+          "gap": 2.2,
+          "mouth": 2.0500000000000003,
+          "floor": 4.9,
+          "base": 5.4,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.3652340000000003,
+          "outer_reserve": 6.2354780000000005,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.3,
+          "gap": 2.3,
+          "mouth": 2.15,
+          "floor": 5.0,
+          "base": 5.5,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.4652339999999999,
+          "outer_reserve": 6.135478000000001,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.3,
+          "gap": 2.4,
+          "mouth": 2.25,
+          "floor": 5.1,
+          "base": 5.6,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.565234,
+          "outer_reserve": 6.035478000000001,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.0,
+          "mouth": 1.85,
+          "floor": 4.7,
+          "base": 5.2,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.1652340000000001,
+          "outer_reserve": 6.384913999999999,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.1,
+          "mouth": 1.9500000000000002,
+          "floor": 4.800000000000001,
+          "base": 5.300000000000001,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.2652340000000002,
+          "outer_reserve": 6.284913999999999,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.2,
+          "mouth": 2.0500000000000003,
+          "floor": 4.9,
+          "base": 5.4,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.3652340000000003,
+          "outer_reserve": 6.184913999999999,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.3,
+          "mouth": 2.15,
+          "floor": 5.0,
+          "base": 5.5,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.4652339999999999,
+          "outer_reserve": 6.0849139999999995,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.4,
+          "mouth": 2.25,
+          "floor": 5.1,
+          "base": 5.6,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.565234,
+          "outer_reserve": 5.984914,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.0,
+          "mouth": 1.85,
+          "floor": 4.7,
+          "base": 5.2,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.1652340000000001,
+          "outer_reserve": 6.334943999999999,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.1,
+          "mouth": 1.9500000000000002,
+          "floor": 4.800000000000001,
+          "base": 5.300000000000001,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.2652340000000002,
+          "outer_reserve": 6.234943999999999,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.2,
+          "mouth": 2.0500000000000003,
+          "floor": 4.9,
+          "base": 5.4,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.3652340000000003,
+          "outer_reserve": 6.134943999999999,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.3,
+          "mouth": 2.15,
+          "floor": 5.0,
+          "base": 5.5,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.4652339999999999,
+          "outer_reserve": 6.034943999999999,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.4,
+          "mouth": 2.25,
+          "floor": 5.1,
+          "base": 5.6,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.565234,
+          "outer_reserve": 5.934944,
+          "pass_screen": true
+        }
+      ]
+    },
+    {
+      "name": "arm_R",
+      "part": "P06_06",
+      "center": [
+        36.33317828804247,
+        1.738,
+        46.35582223476497
+      ],
+      "normal": [
+        0.8200813680147678,
+        0.0,
+        0.57224693082185
+      ],
+      "samples": 1231,
+      "armor_hits": 1231,
+      "disk_samples": 453,
+      "disk_hits": 453,
+      "armor_inner_mm": [
+        1.135284,
+        2.400964,
+        4.293811
+      ],
+      "armor_outer_mm": [
+        11.725124,
+        13.064863,
+        14.391269
+      ],
+      "body_outer_mm": [
+        -2.7,
+        -2.7,
+        -2.7
+      ],
+      "body_to_armor_mm": [
+        3.835284,
+        5.100964,
+        6.993811
+      ],
+      "candidates": [
+        {
+          "radius": 4.3,
+          "gap": 2.0,
+          "mouth": 1.85,
+          "floor": 4.7,
+          "base": 5.2,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.171489,
+          "outer_reserve": 6.398122,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.3,
+          "gap": 2.1,
+          "mouth": 1.9500000000000002,
+          "floor": 4.800000000000001,
+          "base": 5.300000000000001,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.2714890000000001,
+          "outer_reserve": 6.298121999999999,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.3,
+          "gap": 2.2,
+          "mouth": 2.0500000000000003,
+          "floor": 4.9,
+          "base": 5.4,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.3714890000000002,
+          "outer_reserve": 6.198122,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.3,
+          "gap": 2.3,
+          "mouth": 2.15,
+          "floor": 5.0,
+          "base": 5.5,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.4714889999999998,
+          "outer_reserve": 6.098122,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.3,
+          "gap": 2.4,
+          "mouth": 2.25,
+          "floor": 5.1,
+          "base": 5.6,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.5714889999999999,
+          "outer_reserve": 5.998122,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.0,
+          "mouth": 1.85,
+          "floor": 4.7,
+          "base": 5.2,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.171489,
+          "outer_reserve": 6.398122,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.1,
+          "mouth": 1.9500000000000002,
+          "floor": 4.800000000000001,
+          "base": 5.300000000000001,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.2714890000000001,
+          "outer_reserve": 6.298121999999999,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.2,
+          "mouth": 2.0500000000000003,
+          "floor": 4.9,
+          "base": 5.4,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.3714890000000002,
+          "outer_reserve": 6.198122,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.3,
+          "mouth": 2.15,
+          "floor": 5.0,
+          "base": 5.5,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.4714889999999998,
+          "outer_reserve": 6.098122,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.5,
+          "gap": 2.4,
+          "mouth": 2.25,
+          "floor": 5.1,
+          "base": 5.6,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.5714889999999999,
+          "outer_reserve": 5.998122,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.0,
+          "mouth": 1.85,
+          "floor": 4.7,
+          "base": 5.2,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.171489,
+          "outer_reserve": 6.363793,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.1,
+          "mouth": 1.9500000000000002,
+          "floor": 4.800000000000001,
+          "base": 5.300000000000001,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.2714890000000001,
+          "outer_reserve": 6.263793,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.2,
+          "mouth": 2.0500000000000003,
+          "floor": 4.9,
+          "base": 5.4,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.3714890000000002,
+          "outer_reserve": 6.163793,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.3,
+          "mouth": 2.15,
+          "floor": 5.0,
+          "base": 5.5,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.4714889999999998,
+          "outer_reserve": 6.063793,
+          "pass_screen": true
+        },
+        {
+          "radius": 4.7,
+          "gap": 2.4,
+          "mouth": 2.25,
+          "floor": 5.1,
+          "base": 5.6,
+          "coverage": 1.0,
+          "base_overlap_fraction": 1.0,
+          "mouth_clearance": 0.5714889999999999,
+          "outer_reserve": 5.963793000000001,
+          "pass_screen": true
+        }
+      ]
+    }
+  ],
+  "unresolved": [
+    "helmet: no verified body seat in current seven-seat reference",
+    "lower body: two channels without confirmed final disk seat/partner",
+    "yellow: separate 4mm or steel candidate needs bench test"
+  ],
+  "manufacturing_release": false,
+  "arm_proposed_seats": [
+    {
+      "name": "arm_L",
+      "part": "P06_05",
+      "center": [
+        -36.334519971306364,
+        1.738,
+        46.35675845177934
+      ],
+      "normal": [
+        -0.8200813680147678,
+        0.0,
+        0.57224693082185
+      ],
+      "mouth_mm": 2.15,
+      "floor_mm": 5.0,
+      "base_mm": 5.5,
+      "diameter_outer_mm": 9.4,
+      "diameter_bore_mm": 6.2,
+      "chamfer_mm": 0.3,
+      "depth_mm": 2.85,
+      "magnet_thickness_mm": 2.7,
+      "dry_face_gap_mm": 2.3,
+      "refined_samples": 3334,
+      "minimum_body_clearance_mm": 0.468839,
+      "minimum_outer_reserve_mm": 6.030668,
+      "base_inside_fraction": 1.0,
+      "neighbor_overlap_rays": {
+        "Hand_L": 0,
+        "Hand_R": 0,
+        "Body_lower": 0,
+        "P03_01": 0,
+        "P03_02": 0,
+        "P05_01": 0,
+        "P05_04": 0,
+        "P03_03": 0,
+        "P03_04": 0
+      },
+      "pass_screen": true
+    },
+    {
+      "name": "arm_R",
+      "part": "P06_06",
+      "center": [
+        36.33317828804247,
+        1.738,
+        46.35582223476497
+      ],
+      "normal": [
+        0.8200813680147678,
+        0.0,
+        0.57224693082185
+      ],
+      "mouth_mm": 2.15,
+      "floor_mm": 5.0,
+      "base_mm": 5.5,
+      "diameter_outer_mm": 9.4,
+      "diameter_bore_mm": 6.2,
+      "chamfer_mm": 0.3,
+      "depth_mm": 2.85,
+      "magnet_thickness_mm": 2.7,
+      "dry_face_gap_mm": 2.3,
+      "refined_samples": 3334,
+      "minimum_body_clearance_mm": 0.46660499999999994,
+      "minimum_outer_reserve_mm": 6.022620999999999,
+      "base_inside_fraction": 1.0,
+      "neighbor_overlap_rays": {
+        "Hand_L": 0,
+        "Hand_R": 0,
+        "Body_lower": 0,
+        "P03_01": 0,
+        "P03_02": 0,
+        "P05_01": 0,
+        "P05_04": 0,
+        "P03_03": 0,
+        "P03_04": 0
+      },
+      "pass_screen": true
+    }
+  ],
+  "runtime_status": "NOT_RUN: Blender unavailable; both arms rollback on failed runtime validation",
+  "selected_seats": 2,
+  "chest_disposition": "No passing candidate for cylindrical 6x2.7 seats, preserve geometry; investigate smaller thickness or localized exterior reserve",
+  "rear_disposition": "G retained, runtime Boolean still pending; screening on raw adapted shell",
+  "yellow_disposition": "Actual axis intersects only 218 of 453 footprint rays; no cut"
+}

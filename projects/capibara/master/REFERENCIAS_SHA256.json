@@ -1,0 +1,47 @@
+{
+  "reference_status": "frozen originals, not manufacturing release",
+  "files": {
+    "Capibara_R12C6_Master.zip": {
+      "sha256": "103c5a106e0cb31b38f2de4f1adc9088bc44b142cc49366a492b9dcdff372871",
+      "bytes": 16295542
+    },
+    "Capibara_R12C8_Experimental.zip": {
+      "sha256": "77dda85b2b7ccda6351c342fcdd03964d6e70f028b05daa867d67534bbbb319a",
+      "bytes": 16610309
+    },
+    "Capibara_R12C7_Auditoria.zip": {
+      "sha256": "243b7d48863d0109cfca16ebd6f089910d441396ec7de3e5f59fdc05bbe2529b",
+      "bytes": 181508
+    },
+    "Probetas_Magneticas_6x2_7.zip": {
+      "sha256": "42b3ab4afce3a9742fc51741718d19e459c21c721285656a229e2018a053d679",
+      "bytes": 133293
+    }
+  },
+  "magnetic_tests": {
+    "magnet_mm": [
+      6,
+      2.7
+    ],
+    "qualitative_user_observations": {
+      "2.0": "muy fuerte",
+      "2.4": "fuerte",
+      "3.2": "aceptable",
+      "4.4": "debil",
+      "5.6": "muy debil"
+    },
+    "tests": [
+      "separacion",
+      "deslizamiento",
+      "palanca"
+    ]
+  },
+  "design_target": {
+    "body_cover_mm": 1.2,
+    "armor_cover_mm": 0.8,
+    "nominal_gap_mm": 2,
+    "max_target_gap_mm": 2.4,
+    "general_shell_target_mm": 2,
+    "status": "preliminary, actual armor alignment and retention unresolved"
+  }
+}

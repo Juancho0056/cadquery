@@ -1,0 +1,7 @@
+# R13.02B — Refinamiento localizado
+
+Extraer el ZIP completo en una carpeta nueva. Abrir Blender, ejecutar exclusivamente setup_master.py desde el editor de texto, y guardar como .blend. Desactivar ENABLE_R13_02B para recuperar R13.02A. No ejecutar los scripts de auditoría fuera de un entorno científico Python con sus dependencias.
+
+Se conserva la topología y el perímetro de R13.02A, sin escalado, cambios de posición, recorte ni rediseño de paneles. Ajuste geométrico del hexágono en su interior mediante mínimos cuadrados sobre rayos de superficie visible; ajuste interior limitado con protección de bordes y asientos magnéticos. Normales personalizadas locales para inspección visual (no cambian la geometría ni el resultado de laminado). Los grupos Hexagono_refinado e Interior_refinado permiten identificar los vértices intervenidos. Referencias A y original ocultas.
+
+Se conservan los asientos de 6,2 x 2,85 mm para imanes de 6 x 2,7 mm. Los fondos y las reservas mínimas muestreadas no cambian; siguen 71 rayos con cruces adicionales. No se reconstruyeron los anillos: ya tenían 96 segmentos, se corrigieron sus normales visuales. Los cruces en el exterior pueden variar ligeramente por el refinamiento del hexágono. No se ha certificado la topología global, el espesor mínimo ni la ausencia de autointersecciones. La superficie de apoyo sigue pendiente; evaluar inclinación +30 grados con brim y/o soporte removible sin cortar la silueta. No se han incorporado chaflanes perimetrales nuevos. Blender/Bambu Studio no ejecutados; NO liberar para impresión definitiva.

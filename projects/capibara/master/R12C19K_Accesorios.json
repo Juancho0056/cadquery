@@ -1,0 +1,1315 @@
+{
+  "base": {
+    "floor_mm": 30.53773232,
+    "nominal_gap_mm": 0.12,
+    "grid_mm": 0.25,
+    "best": {
+      "angle_deg": 10,
+      "count": 67769,
+      "min_gap": 0.1152948599874648,
+      "p01_gap": 0.11573250310546968,
+      "median_gap": 0.11573250310546968,
+      "max_gap": 1.9757331134570322,
+      "penetration_gt_0_05": 0,
+      "penetration_gt_0_2": 0
+    },
+    "rotations": [
+      {
+        "angle_deg": 0,
+        "count": 67878,
+        "min_gap": 0.11524369745900387,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 10,
+        "count": 67769,
+        "min_gap": 0.1152948599874648,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 20,
+        "count": 67830,
+        "min_gap": 0.1152948599874648,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 30,
+        "count": 67745,
+        "min_gap": 0.1152948599874648,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 40,
+        "count": 67804,
+        "min_gap": 0.11516559564787698,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 50,
+        "count": 67810,
+        "min_gap": 0.11510058229069031,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 60,
+        "count": 67742,
+        "min_gap": 0.1152948599874648,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 70,
+        "count": 67834,
+        "min_gap": 0.1152948599874648,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 80,
+        "count": 67769,
+        "min_gap": 0.1152948599874648,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 90,
+        "count": 67878,
+        "min_gap": 0.11524891873635568,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 100,
+        "count": 67769,
+        "min_gap": 0.1152948599874648,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 110,
+        "count": 67830,
+        "min_gap": 0.1152948599874648,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 120,
+        "count": 67745,
+        "min_gap": 0.1152948599874648,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 130,
+        "count": 67804,
+        "min_gap": 0.11522751390432262,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 140,
+        "count": 67810,
+        "min_gap": 0.11516721188410628,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 150,
+        "count": 67742,
+        "min_gap": 0.1152948599874648,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 160,
+        "count": 67834,
+        "min_gap": 0.1152948599874648,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 170,
+        "count": 67769,
+        "min_gap": 0.1152948599874648,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 180,
+        "count": 67878,
+        "min_gap": 0.11524369745900387,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 190,
+        "count": 67769,
+        "min_gap": 0.1152948599874648,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 200,
+        "count": 67830,
+        "min_gap": 0.1152948599874648,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 210,
+        "count": 67745,
+        "min_gap": 0.1152948599874648,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 220,
+        "count": 67804,
+        "min_gap": 0.11516559564787698,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 230,
+        "count": 67810,
+        "min_gap": 0.11510058229069031,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 240,
+        "count": 67742,
+        "min_gap": 0.1152948599874648,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 250,
+        "count": 67834,
+        "min_gap": 0.1152948599874648,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 260,
+        "count": 67769,
+        "min_gap": 0.1152948599874648,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 270,
+        "count": 67878,
+        "min_gap": 0.11524891873635568,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 280,
+        "count": 67769,
+        "min_gap": 0.1152948599874648,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 290,
+        "count": 67830,
+        "min_gap": 0.1152948599874648,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 300,
+        "count": 67745,
+        "min_gap": 0.1152948599874648,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 310,
+        "count": 67804,
+        "min_gap": 0.11522751390432262,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 320,
+        "count": 67810,
+        "min_gap": 0.11516721188410628,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 330,
+        "count": 67742,
+        "min_gap": 0.1152948599874648,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 340,
+        "count": 67834,
+        "min_gap": 0.1152948599874648,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      },
+      {
+        "angle_deg": 350,
+        "count": 67769,
+        "min_gap": 0.1152948599874648,
+        "p01_gap": 0.11573250310546968,
+        "median_gap": 0.11573250310546968,
+        "max_gap": 1.9757331134570322,
+        "penetration_gt_0_05": 0,
+        "penetration_gt_0_2": 0
+      }
+    ],
+    "disc_height_mm": 3.43200016
+  },
+  "pairs": [
+    {
+      "ids": [
+        "P06_01",
+        "P06_02"
+      ],
+      "median_mm": 0.0014269874399065532,
+      "p95_mm": 0.003193129482364374,
+      "reflection": true,
+      "method": "nearest vertex, sampled, centered, axis permutations; not exact symmetry"
+    },
+    {
+      "ids": [
+        "P06_03",
+        "P06_04"
+      ],
+      "median_mm": 0.001007080078125,
+      "p95_mm": 0.0029834747314453104,
+      "reflection": true,
+      "method": "nearest vertex, sampled, centered, axis permutations; not exact symmetry"
+    },
+    {
+      "ids": [
+        "P06_07",
+        "P06_08"
+      ],
+      "median_mm": 0.0014161572303342006,
+      "p95_mm": 0.0031520966076373095,
+      "reflection": true,
+      "method": "nearest vertex, sampled, centered, axis permutations; not exact symmetry"
+    },
+    {
+      "ids": [
+        "P02_05",
+        "P02_06"
+      ],
+      "median_mm": 0.03302740835554437,
+      "p95_mm": 0.0440033557335023,
+      "reflection": true,
+      "method": "nearest vertex, sampled, centered, axis permutations; not exact symmetry"
+    },
+    {
+      "ids": [
+        "P04_06",
+        "P04_07"
+      ],
+      "median_mm": 0.017142684703973732,
+      "p95_mm": 0.07990123073063161,
+      "reflection": false,
+      "method": "nearest vertex, sampled, centered, axis permutations; not exact symmetry"
+    },
+    {
+      "ids": [
+        "P04_06",
+        "P04_08"
+      ],
+      "median_mm": 0.017032694309167727,
+      "p95_mm": 0.05627722849950245,
+      "reflection": false,
+      "method": "nearest vertex, sampled, centered, axis permutations; not exact symmetry"
+    },
+    {
+      "ids": [
+        "P04_10",
+        "P04_11"
+      ],
+      "median_mm": 0.00199127197265625,
+      "p95_mm": 0.001992034912109375,
+      "reflection": false,
+      "method": "nearest vertex, sampled, centered, axis permutations; not exact symmetry"
+    },
+    {
+      "ids": [
+        "P04_12",
+        "P04_13"
+      ],
+      "median_mm": 0.00099945068359375,
+      "p95_mm": 0.00099945068359375,
+      "reflection": false,
+      "method": "nearest vertex, sampled, centered, axis permutations; not exact symmetry"
+    }
+  ],
+  "revision": "R12C19K",
+  "groups": [
+    {
+      "name": "P02_Conjunto_pequeno_por_identificar",
+      "ids": [
+        "P02_01",
+        "P02_02",
+        "P02_03",
+        "P02_04",
+        "P02_05",
+        "P02_06",
+        "P02_07",
+        "P02_08"
+      ]
+    },
+    {
+      "name": "P04_Piezas_mayores_y_union",
+      "ids": [
+        "P04_01",
+        "P04_02",
+        "P04_03",
+        "P04_04",
+        "P04_05"
+      ]
+    },
+    {
+      "name": "P04_Tres_pines_candidatos",
+      "ids": [
+        "P04_06",
+        "P04_07",
+        "P04_08"
+      ]
+    },
+    {
+      "name": "P04_Placas_y_detalles",
+      "ids": [
+        "P04_09",
+        "P04_10",
+        "P04_11",
+        "P04_12",
+        "P04_13",
+        "P04_14"
+      ]
+    },
+    {
+      "name": "P06_Par_carcasa_A",
+      "ids": [
+        "P06_01",
+        "P06_02"
+      ]
+    },
+    {
+      "name": "P06_Par_carcasa_B",
+      "ids": [
+        "P06_03",
+        "P06_04"
+      ]
+    },
+    {
+      "name": "P06_Par_piezas_C",
+      "ids": [
+        "P06_07",
+        "P06_08"
+      ]
+    }
+  ],
+  "inspection_layout": {
+    "P02_01": {
+      "group": "P02_Conjunto_pequeno_por_identificar",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        -22.288467407226562,
+        -125.95782470703125,
+        -2.9205055236816406
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    },
+    "P02_02": {
+      "group": "P02_Conjunto_pequeno_por_identificar",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        30.955535888671875,
+        -92.88482666015625,
+        -2.9205055236816406
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    },
+    "P02_03": {
+      "group": "P02_Conjunto_pequeno_por_identificar",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        74.10752868652344,
+        -128.98482513427734,
+        -2.9205055236816406
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    },
+    "P02_04": {
+      "group": "P02_Conjunto_pequeno_por_identificar",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        112.55352783203125,
+        -94.17782592773438,
+        -2.9205055236816406
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    },
+    "P02_05": {
+      "group": "P02_Conjunto_pequeno_por_identificar",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        146.73952102661133,
+        -123.30282592773438,
+        -2.9205055236816406
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    },
+    "P02_06": {
+      "group": "P02_Conjunto_pequeno_por_identificar",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        131.98952102661133,
+        -65.38682556152344,
+        -2.9205055236816406
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    },
+    "P02_07": {
+      "group": "P02_Conjunto_pequeno_por_identificar",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        118.78552627563477,
+        -62.000823974609375,
+        -2.9205055236816406
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    },
+    "P02_08": {
+      "group": "P02_Conjunto_pequeno_por_identificar",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        113.81352615356445,
+        -80.07782745361328,
+        -2.9205055236816406
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    },
+    "P04_01": {
+      "group": "P04_Piezas_mayores_y_union",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        -26.805404663085938,
+        -66.87446594238281,
+        -28.414833068847656
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    },
+    "P04_02": {
+      "group": "P04_Piezas_mayores_y_union",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        -7.7333984375,
+        -119.86046600341797,
+        -28.414833068847656
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    },
+    "P04_03": {
+      "group": "P04_Piezas_mayores_y_union",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        64.56065368652344,
+        37.283538818359375,
+        -28.414833068847656
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    },
+    "P04_04": {
+      "group": "P04_Piezas_mayores_y_union",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        171.94874572753906,
+        1.3335380554199219,
+        -28.414833068847656
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    },
+    "P04_05": {
+      "group": "P04_Piezas_mayores_y_union",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        117.09074401855469,
+        -67.26646423339844,
+        -33.16283416748047
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    },
+    "P04_06": {
+      "group": "P04_Tres_pines_candidatos",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        -14.973403930664062,
+        15.26553726196289,
+        -28.414833068847656
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    },
+    "P04_07": {
+      "group": "P04_Tres_pines_candidatos",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        -13.469406127929688,
+        16.215538024902344,
+        -28.414833068847656
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    },
+    "P04_08": {
+      "group": "P04_Tres_pines_candidatos",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        -15.24139404296875,
+        14.466537475585938,
+        -28.414833068847656
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    },
+    "P04_09": {
+      "group": "P04_Placas_y_detalles",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        99.54660034179688,
+        20.65753936767578,
+        -28.414833068847656
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    },
+    "P04_10": {
+      "group": "P04_Placas_y_detalles",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        169.52059936523438,
+        -11.884468078613281,
+        -28.414833068847656
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    },
+    "P04_11": {
+      "group": "P04_Placas_y_detalles",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        240.02459716796875,
+        -34.570465087890625,
+        -28.414833068847656
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    },
+    "P04_12": {
+      "group": "P04_Placas_y_detalles",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        302.5285949707031,
+        -8.374458312988281,
+        -28.414833068847656
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    },
+    "P04_13": {
+      "group": "P04_Placas_y_detalles",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        330.74859619140625,
+        -39.151458740234375,
+        -28.414833068847656
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    },
+    "P04_14": {
+      "group": "P04_Placas_y_detalles",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        375.24859619140625,
+        -23.822463989257812,
+        -28.414833068847656
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    },
+    "P06_01": {
+      "group": "P06_Par_carcasa_A",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        10.619529724121094,
+        17.233787536621094,
+        -3.266857385635376
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    },
+    "P06_02": {
+      "group": "P06_Par_carcasa_A",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        8.673530578613281,
+        17.002792358398438,
+        -3.266857385635376
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    },
+    "P06_03": {
+      "group": "P06_Par_carcasa_B",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        -32.13848876953125,
+        165.97580337524414,
+        -3.266857385635376
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    },
+    "P06_04": {
+      "group": "P06_Par_carcasa_B",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        38.977508544921875,
+        165.97580337524414,
+        -3.266857385635376
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    },
+    "P06_07": {
+      "group": "P06_Par_piezas_C",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        9.223526000976562,
+        138.07483291625977,
+        -3.266857385635376
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    },
+    "P06_08": {
+      "group": "P06_Par_piezas_C",
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        0.6675186157226562,
+        138.09582901000977,
+        -3.266857385635376
+      ],
+      "status": "Inventario clasificado; funcion y montaje no confirmados"
+    }
+  },
+  "base_poses": {
+    "P07_01": {
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        -8.088233947753906,
+        -132.69815063476562,
+        9.587732315063477
+      ],
+      "status": "Base independiente; pose candidata, no imprimir"
+    },
+    "P07_02": {
+      "R": [
+        [
+          0.9848077530122081,
+          -0.17364817766693033,
+          0.0
+        ],
+        [
+          0.17364817766693033,
+          0.9848077530122081,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        -92.24202475114834,
+        -80.84557960325144,
+        40.24546463506348
+      ],
+      "status": "Base independiente; pose candidata, no imprimir"
+    }
+  },
+  "limits": [
+    "28 accesorios clasificados, no ensamblados al cuerpo: funcion exacta pendiente.",
+    "La base se ensambla por proyeccion vertical, no se certifica ajuste radial continuo o montaje fisico.",
+    "No se ha ejecutado Blender. No imprimir."
+  ]
+}

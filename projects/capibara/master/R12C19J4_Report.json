@@ -1,0 +1,62 @@
+{
+  "revision": "R12C19J4",
+  "status": "EXPERIMENTAL",
+  "scope": "Solo borde superior y lengueta del casco; mascara J3 y poses intactas",
+  "method": "Extension local suave del borde y elevacion; amplitudes 0.5 y 0.65; rejillas 0.2 y 0.4 mm",
+  "gaps_fixed_original_roi": [
+    {
+      "view": "superior",
+      "before_mm2": 120.68,
+      "after_mm2": 106.08
+    },
+    {
+      "view": "frontal",
+      "before_mm2": 5.08,
+      "after_mm2": 5.08
+    },
+    {
+      "view": "lateral",
+      "before_mm2": 36.32,
+      "after_mm2": 29.2
+    }
+  ],
+  "ear_projection": [
+    {
+      "name": "Ear_L",
+      "samples": 2436,
+      "old_min": 2.5602989733916957,
+      "new_min": 2.5602989733916957,
+      "new_exposed": 0
+    },
+    {
+      "name": "Ear_R",
+      "samples": 2395,
+      "old_min": 2.609310007993116,
+      "new_min": 2.609310007993116,
+      "new_exposed": 0
+    }
+  ],
+  "body_reverse_samples": 25517,
+  "body_reverse_before_over_0_4": 0,
+  "body_reverse_after_over_0_4": 0,
+  "body_reverse_after_max_mm": 0.38446340584755484,
+  "mask_bidirectional_samples": 60000,
+  "mask_before_over_0_4": 0,
+  "mask_after_over_0_4": 0,
+  "mask_before_max_mm": 0.11371354567839809,
+  "mask_after_max_mm": 0.368983013165316,
+  "helmet_to_body_samples": 30000,
+  "helmet_to_body_after_over_0_4": 0,
+  "helmet_to_body_after_max_mm": 0.34121143461136394,
+  "max_vertex_delta_mm": 1.2254145425798635,
+  "normal_dot_nonpositive_vs_J2": 0,
+  "watertight": true,
+  "winding_consistent": true,
+  "faces": 140302,
+  "vertices": 70145,
+  "geometry_sha256": "734d59fbc9a3e97b932530a731bfc00fd5f660a440c6d985ca5d4de873a7a375",
+  "limitations": [
+    "Separacion superior residual; aumenta el maximo solape estimado mascara respecto a J3 aunque permanece bajo 0.4 mm. No se certifica holgura de 0.3-0.5 mm.",
+    "No se verificaron autointersecciones continuas, espesor, montaje ni Blender. No imprimir."
+  ]
+}

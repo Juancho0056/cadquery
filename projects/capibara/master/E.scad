@@ -1,0 +1,1 @@
+difference(){union(){import("E_shell.stl");import("D_boss0.stl");import("D_boss1.stl");import("E_Hexagono.stl");import("E_Panel_L.stl");import("E_Panel_R.stl");import("E_Placa_inferior.stl");import("E_Banda.stl");}import("D_cut0.stl");import("D_cut1.stl");}

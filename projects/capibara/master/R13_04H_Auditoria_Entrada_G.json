@@ -1,0 +1,152 @@
+[
+  {
+    "id": "P06_01",
+    "watertight": true,
+    "winding": true,
+    "extents_mm": [
+      24.03601837158203,
+      30.58001708984375,
+      26.441998958587646
+    ],
+    "volume_mm3": 5503.991530559728,
+    "magnet": "no new socket; original geometry only"
+  },
+  {
+    "id": "P06_02",
+    "watertight": true,
+    "winding": true,
+    "extents_mm": [
+      24.037994384765625,
+      30.577987670898438,
+      26.441998958587646
+    ],
+    "volume_mm3": 5503.377107779049,
+    "magnet": "no new socket; original geometry only"
+  },
+  {
+    "id": "P06_03",
+    "watertight": true,
+    "winding": true,
+    "extents_mm": [
+      24.119963765144348,
+      22.919999480247498,
+      24.03373956680298
+    ],
+    "volume_mm3": 4520.677979415116,
+    "samples": 569,
+    "floor_hits": 569,
+    "max_floor_error_mm": 0.02534,
+    "floor_solid_thickness_mm_min_median_max": [
+      1.901,
+      3.5757,
+      12.943
+    ],
+    "thickness_hits": 569,
+    "cavity_obstruction_samples": 0
+  },
+  {
+    "id": "P06_04",
+    "watertight": true,
+    "winding": true,
+    "extents_mm": [
+      24.11896550655365,
+      22.919999480247498,
+      24.035608768463135
+    ],
+    "volume_mm3": 4520.862105305935,
+    "samples": 569,
+    "floor_hits": 569,
+    "max_floor_error_mm": 0.02544,
+    "floor_solid_thickness_mm_min_median_max": [
+      1.901,
+      3.5773,
+      12.9434
+    ],
+    "thickness_hits": 569,
+    "cavity_obstruction_samples": 0
+  },
+  {
+    "id": "P06_05",
+    "watertight": true,
+    "winding": true,
+    "extents_mm": [
+      18.712818108635826,
+      21.10050678253174,
+      21.69270956419858
+    ],
+    "volume_mm3": 4588.738357286112,
+    "samples": 569,
+    "floor_hits": 569,
+    "max_floor_error_mm": 0.01541,
+    "floor_solid_thickness_mm_min_median_max": [
+      6.7226,
+      8.0691,
+      9.4085
+    ],
+    "thickness_hits": 569,
+    "cavity_obstruction_samples": 0
+  },
+  {
+    "id": "P06_06",
+    "watertight": true,
+    "winding": true,
+    "extents_mm": [
+      18.68028939738017,
+      21.099069595336914,
+      21.691621676260162
+    ],
+    "volume_mm3": 4588.155531368152,
+    "samples": 569,
+    "floor_hits": 569,
+    "max_floor_error_mm": 0.01541,
+    "floor_solid_thickness_mm_min_median_max": [
+      6.7158,
+      8.0647,
+      9.4043
+    ],
+    "thickness_hits": 569,
+    "cavity_obstruction_samples": 0
+  },
+  {
+    "id": "P06_07",
+    "watertight": true,
+    "winding": true,
+    "extents_mm": [
+      18.839999556541443,
+      18.360000014305115,
+      22.426812887191772
+    ],
+    "volume_mm3": 3655.792580853029,
+    "samples": 569,
+    "floor_hits": 569,
+    "max_floor_error_mm": 0.02188,
+    "floor_solid_thickness_mm_min_median_max": [
+      5.3827,
+      5.3827,
+      5.5198
+    ],
+    "thickness_hits": 569,
+    "cavity_obstruction_samples": 0
+  },
+  {
+    "id": "P06_08",
+    "watertight": true,
+    "winding": true,
+    "extents_mm": [
+      18.81008744239807,
+      18.360000014305115,
+      22.409374356269836
+    ],
+    "volume_mm3": 3658.9200015172264,
+    "samples": 569,
+    "floor_hits": 569,
+    "max_floor_error_mm": 0.02232,
+    "floor_solid_thickness_mm_min_median_max": [
+      5.385,
+      5.385,
+      5.5176
+    ],
+    "thickness_hits": 569,
+    "cavity_obstruction_samples": 0
+  }
+]

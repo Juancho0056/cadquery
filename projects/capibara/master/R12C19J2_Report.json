@@ -1,0 +1,144 @@
+{
+  "before": {
+    "metrics": {
+      "Body_upper": {
+        "samples": 21517,
+        "penetration_over_0_4": 2042,
+        "max_penetration_mm": 1.711242347850294,
+        "odd_rays": 0
+      },
+      "Ear_L": {
+        "samples": 24000,
+        "penetration_over_0_4": 512,
+        "max_penetration_mm": 1.6608835308351075,
+        "odd_rays": 0
+      },
+      "Ear_R": {
+        "samples": 24000,
+        "penetration_over_0_4": 479,
+        "max_penetration_mm": 1.7677739072902114,
+        "odd_rays": 0
+      },
+      "Muzzle": {
+        "samples": 24000,
+        "penetration_over_0_4": 0,
+        "max_penetration_mm": 0,
+        "odd_rays": 0
+      },
+      "Nose_mouth": {
+        "samples": 24000,
+        "penetration_over_0_4": 0,
+        "max_penetration_mm": 0,
+        "odd_rays": 0
+      },
+      "Eye_L": {
+        "samples": 24000,
+        "penetration_over_0_4": 366,
+        "max_penetration_mm": 0.667478689691373,
+        "odd_rays": 0
+      },
+      "Eye_R": {
+        "samples": 24000,
+        "penetration_over_0_4": 424,
+        "max_penetration_mm": 0.6606927444602091,
+        "odd_rays": 0
+      },
+      "Mask": {
+        "samples": 28000,
+        "penetration_over_0_4": 21,
+        "max_penetration_mm": 0.7846079660453945,
+        "odd_rays": 0
+      }
+    },
+    "helmet_odd_rays": 0,
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 9049.267546187608
+  },
+  "after": {
+    "metrics": {
+      "Body_upper": {
+        "samples": 21517,
+        "penetration_over_0_4": 2,
+        "max_penetration_mm": 0.4135516949504445,
+        "odd_rays": 0
+      },
+      "Ear_L": {
+        "samples": 24000,
+        "penetration_over_0_4": 0,
+        "max_penetration_mm": 0,
+        "odd_rays": 0
+      },
+      "Ear_R": {
+        "samples": 24000,
+        "penetration_over_0_4": 0,
+        "max_penetration_mm": 0,
+        "odd_rays": 0
+      },
+      "Muzzle": {
+        "samples": 24000,
+        "penetration_over_0_4": 0,
+        "max_penetration_mm": 0,
+        "odd_rays": 0
+      },
+      "Nose_mouth": {
+        "samples": 24000,
+        "penetration_over_0_4": 0,
+        "max_penetration_mm": 0,
+        "odd_rays": 0
+      },
+      "Eye_L": {
+        "samples": 24000,
+        "penetration_over_0_4": 0,
+        "max_penetration_mm": 0,
+        "odd_rays": 0
+      },
+      "Eye_R": {
+        "samples": 24000,
+        "penetration_over_0_4": 0,
+        "max_penetration_mm": 0,
+        "odd_rays": 0
+      },
+      "Mask": {
+        "samples": 28000,
+        "penetration_over_0_4": 9,
+        "max_penetration_mm": 0.5555305463382648,
+        "odd_rays": 0
+      }
+    },
+    "helmet_odd_rays": 0,
+    "watertight": true,
+    "winding_consistent": true,
+    "volume_mm3": 9293.537516004202
+  },
+  "topology": {
+    "vertices": 70145,
+    "faces": 140302,
+    "max_displacement_mm": 4.045427356216705,
+    "normal_dot_nonpositive": 9,
+    "degenerate_after": 0,
+    "degenerate_before": 0,
+    "min_face_area_ratio": 0.2996045246051767,
+    "changed_vertices_vertical_over_1e_5": 46102
+  },
+  "revision": "R12C19J2",
+  "status": "EXPERIMENTAL",
+  "method": "Deformacion localizada continua de la superficie superior, con desplazamiento Z por envolvente suavizada y refuerzo lateral localizado X. No remallado, no escalado global. Cuerpo y mascara intactos.",
+  "ear_projection": {
+    "grid_mm": 0.2,
+    "samples": 2719,
+    "outside_before": 688,
+    "outside_after": 0,
+    "minimum_vertical_clearance_after_mm": 0.8017238855810405
+  },
+  "max_total_vertex_displacement_mm": 4.045427356216706,
+  "vertices_changed_over_0_001_mm": 50227,
+  "limits": [
+    "Holgura vertical no equivale a espesor minimo ni a distancia normal.",
+    "Cribado de ocupacion 0.4 mm, no colision continua.",
+    "9 normales de cara rotan mas de 90 grados respecto a referencia; no se certifica ausencia de autointersecciones.",
+    "Solapes residuales de mascara y cuerpo.",
+    "No Blender ni laminado ni montaje fisico ejecutados."
+  ],
+  "geometry_sha256": "bd7684b8f684fff28f054797821607960b06d288d054e64fdac6e979d012b384"
+}

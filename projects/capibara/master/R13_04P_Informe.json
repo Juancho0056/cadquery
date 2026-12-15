@@ -1,0 +1,111 @@
+[
+  {
+    "side": "R",
+    "source_original": "P06_02",
+    "tilt_y_deg": 15,
+    "pivot": [
+      40.4,
+      0,
+      62
+    ],
+    "internal_mouth": [
+      37.0,
+      -3.5,
+      62.3
+    ],
+    "accessory_mouth": [
+      45.48944400282889,
+      0.0,
+      73.2666569905216
+    ],
+    "accessory_normal": [
+      0.25881904510252074,
+      0.0,
+      0.9659258262890683
+    ],
+    "inner": {
+      "passed": 160,
+      "total": 160,
+      "range": [
+        2.9457122802734403,
+        2.950000000000003
+      ]
+    },
+    "outer": {
+      "passed": 160,
+      "total": 160,
+      "range": [
+        2.9137852982772947,
+        2.950005286941964
+      ]
+    },
+    "overlaps_grid_014mm": {
+      "union": 0,
+      "body": 0,
+      "antebrazo": 0
+    },
+    "closed": true,
+    "winding": true,
+    "components": 1,
+    "projection_max": 0.06990754183704964,
+    "initial_collision_voxels": 135,
+    "vertices": 206730,
+    "faces": 413488
+  },
+  {
+    "side": "L",
+    "source_original": "P06_02 reflejada en X (contraparte sim\u00e9trica de la derecha)",
+    "tilt_y_deg": -15,
+    "pivot": [
+      -40.4,
+      0,
+      62
+    ],
+    "internal_mouth": [
+      -37,
+      -3.5,
+      62.3
+    ],
+    "accessory_mouth": [
+      -45.48944400282889,
+      0,
+      73.2666569905216
+    ],
+    "accessory_normal": [
+      -0.25881904510252074,
+      0,
+      0.9659258262890683
+    ],
+    "inner": {
+      "inherited_by_reflection": {
+        "passed": 160,
+        "total": 160,
+        "range": [
+          2.9457122802734403,
+          2.950000000000003
+        ]
+      }
+    },
+    "outer": {
+      "inherited_by_reflection": {
+        "passed": 160,
+        "total": 160,
+        "range": [
+          2.9137852982772947,
+          2.950005286941964
+        ]
+      }
+    },
+    "closed": true,
+    "winding": true,
+    "components": 1,
+    "projection_max": 0.06990754183704964,
+    "vertices": 206730,
+    "faces": 413488,
+    "overlaps_grid_025mm": {
+      "union": 0,
+      "body": 0,
+      "antebrazo": 0
+    }
+  }
+]

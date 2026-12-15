@@ -1,0 +1,147 @@
+{
+  "revision": "R12C19J1",
+  "ear_prior": {
+    "shell_penetration_max_mm": 1.3279611408725762,
+    "shell_fraction_below_minus_0_4": 0.17833333333333334,
+    "envelope_outside_fraction": 0.6875,
+    "max_envelope_outside_mm": 4.671131384731832,
+    "samples": 2400,
+    "envelope_samples": 1680
+  },
+  "ear_candidate": {
+    "shell_penetration_max_mm": 1.318747876692297,
+    "shell_fraction_below_minus_0_4": 0.10333333333333333,
+    "envelope_outside_fraction": 0.5833333333333334,
+    "max_envelope_outside_mm": 3.136862992400566,
+    "samples": 2400,
+    "envelope_samples": 1680
+  },
+  "poses": {
+    "P01_01": {
+      "R": [
+        [
+          2.2204460492503128e-16,
+          0.9999999999999999,
+          0.0
+        ],
+        [
+          -0.9942222645638125,
+          2.207616899427417e-16,
+          -0.10734099238224089
+        ],
+        [
+          -0.10734099238224089,
+          2.3834488245775473e-17,
+          0.9942222645638125
+        ]
+      ],
+      "t": [
+        -136.2411346435547,
+        146.2723311220109,
+        74.42072379574336
+      ],
+      "status": "R12C19J1: casco original, pose candidata sin escalado",
+      "metrics": {
+        "sample_count": 8735,
+        "fraction_below_minus_0_4_mm": 0.07349742415569548,
+        "max_sample_penetration_mm": 1.7738072179244262
+      }
+    },
+    "P01_02": {
+      "R": [
+        [
+          2.2204460492503128e-16,
+          -0.9999999999999999,
+          0.0
+        ],
+        [
+          0.9688616924947518,
+          2.1513051173699434e-16,
+          -0.24760254606163595
+        ],
+        [
+          0.24760254606163595,
+          5.497880951868782e-17,
+          0.9688616924947518
+        ]
+      ],
+      "t": [
+        137.7841186523437,
+        -83.14292602665303,
+        48.19739612578467
+      ],
+      "status": "R12C19J1: mascara original, pose candidata sin escalado",
+      "metrics": {
+        "body": {
+          "sample_count": 3645,
+          "fraction_below_minus_0_4_mm": 0.0,
+          "max_sample_penetration_mm": 0
+        },
+        "helmet": {
+          "sample_count": 1549,
+          "fraction_below_minus_0_4_mm": 0.001936733376371853,
+          "max_sample_penetration_mm": 0.6804044261898267
+        }
+      }
+    }
+  },
+  "search": {
+    "helmet_evaluations": 744,
+    "mask_evaluations": 135,
+    "helmet_angle_deg": 6.16205799,
+    "mask_angle_deg": 14.33568844094005,
+    "grid_mm": 0.65,
+    "helmet_bounds": [
+      [
+        -26.874008178710938,
+        -42.10913111633173,
+        57.245605380169565
+      ],
+      [
+        26.874008178710934,
+        26.487104712622646,
+        108.63676258237102
+      ]
+    ],
+    "mask_bounds": [
+      [
+        -24.73300170898437,
+        -39.475891227695755,
+        63.05176998485252
+      ],
+      [
+        24.733001708984375,
+        -12.317585861543506,
+        106.64147862582962
+      ]
+    ],
+    "method": "Cribado bidireccional mediante campo de distancia de ocupacion por paridad axial; rayos impares omitidos; no certifica colision continua.",
+    "helmet_search_grid_mm": 0.5,
+    "revalidation_grid_mm": 0.65,
+    "helmet_evaluations_note": "Nominal 24 population *31 generations from constrained search; final helmet candidate revalidated on separate .65 grid. First aggressive candidate rejected."
+  },
+  "odd_rays": {
+    "Body_upper": 0,
+    "Ear_L": 0,
+    "Ear_R": 0,
+    "Muzzle": 0,
+    "Nose_mouth": 0,
+    "Eye_L": 0,
+    "Eye_R": 0,
+    "helmet": 0,
+    "mask": 0
+  },
+  "validation_status": "PARTIAL_NOT_APPROVED",
+  "helmet_body_prior_same_grid": {
+    "sample_count": 8735,
+    "fraction_below_minus_0_4_mm": 0.05987406983400115,
+    "max_sample_penetration_mm": 1.746137714467427
+  },
+  "ear_envelope_note": "Filled axial columns in helmet source orientation, approximate envelope only, not visible surface coverage or exact cavities.",
+  "limits": [
+    "No Blender execution",
+    "No collision certification",
+    "No changes to original meshes",
+    "No printing release"
+  ]
+}

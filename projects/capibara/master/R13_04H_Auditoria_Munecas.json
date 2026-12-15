@@ -1,0 +1,122 @@
+[
+  {
+    "id": 3,
+    "samples": 569,
+    "floor_hits": 569,
+    "max_floor_error_mm": 0.025338000000000083,
+    "min_floor_mm": 1.901001,
+    "obstruction_samples": 0,
+    "diameter_mm": {
+      "0.08": [
+        6.7332,
+        6.7629
+      ],
+      "0.5": [
+        6.1979,
+        6.1999
+      ],
+      "1.5": [
+        6.1979,
+        6.1999
+      ],
+      "2.5": [
+        6.1979,
+        6.1999
+      ]
+    }
+  },
+  {
+    "id": 4,
+    "samples": 569,
+    "floor_hits": 569,
+    "max_floor_error_mm": 0.025436000000000014,
+    "min_floor_mm": 1.901001,
+    "obstruction_samples": 0,
+    "diameter_mm": {
+      "0.08": [
+        6.7333,
+        6.7638
+      ],
+      "0.5": [
+        6.1979,
+        6.2
+      ],
+      "1.5": [
+        6.1979,
+        6.2
+      ],
+      "2.5": [
+        6.1979,
+        6.2
+      ]
+    }
+  },
+  {
+    "id": 7,
+    "samples": 569,
+    "floor_hits": 569,
+    "max_floor_error_mm": 0.021879000000000204,
+    "min_floor_mm": 5.382669,
+    "obstruction_samples": 0,
+    "diameter_mm": {
+      "0.08": [
+        6.7339,
+        6.758
+      ],
+      "0.5": [
+        6.1978,
+        6.1999
+      ],
+      "1.5": [
+        6.1978,
+        6.1999
+      ],
+      "2.5": [
+        6.1978,
+        6.1999
+      ]
+    }
+  },
+  {
+    "id": 8,
+    "samples": 569,
+    "floor_hits": 569,
+    "max_floor_error_mm": 0.022324000000000233,
+    "min_floor_mm": 5.384995999999999,
+    "obstruction_samples": 0,
+    "diameter_mm": {
+      "0.08": [
+        6.7351,
+        6.7568
+      ],
+      "0.5": [
+        6.198,
+        6.2
+      ],
+      "1.5": [
+        6.198,
+        6.2
+      ],
+      "2.5": [
+        6.198,
+        6.2
+      ]
+    }
+  },
+  {
+    "hand": 7,
+    "forearm": 4,
+    "key_sample_count": 782,
+    "overlap_pairs": 0,
+    "odd_rays": 0,
+    "axial_nominal_gap_mm": 0.15
+  },
+  {
+    "hand": 8,
+    "forearm": 3,
+    "key_sample_count": 782,
+    "overlap_pairs": 0,
+    "odd_rays": 0,
+    "axial_nominal_gap_mm": 0.15
+  }
+]

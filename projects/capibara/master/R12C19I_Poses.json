@@ -1,0 +1,128 @@
+{
+  "revision": "R12C19I",
+  "poses": {
+    "P05_02": {
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        -128.2589593599986,
+        -217.7181624199998,
+        -19.92073631
+      ],
+      "status": "R12C19I: bota original, pose rigida candidata; no certificada",
+      "metrics": {
+        "Body_lower": {
+          "penetration_fraction": 0.0,
+          "mean_excess_depth": 0.0,
+          "max_sample_depth": 0.0
+        },
+        "Foot_L": {
+          "penetration_fraction": 0.0,
+          "mean_excess_depth": 0.0,
+          "max_sample_depth": 0.07413191810756814
+        },
+        "Belt": {
+          "penetration_fraction": 0.0,
+          "mean_excess_depth": 0.0,
+          "max_sample_depth": 0.0
+        }
+      }
+    },
+    "P05_03": {
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        -128.14409231999863,
+        -217.7181623399998,
+        -19.92073631
+      ],
+      "status": "R12C19I: bota original, pose rigida candidata; no certificada",
+      "metrics": {
+        "Body_lower": {
+          "penetration_fraction": 0.0,
+          "mean_excess_depth": 0.0,
+          "max_sample_depth": 0.0
+        },
+        "Foot_R": {
+          "penetration_fraction": 0.0,
+          "mean_excess_depth": 0.0,
+          "max_sample_depth": 0.1314638290844528
+        },
+        "Belt": {
+          "penetration_fraction": 0.0,
+          "mean_excess_depth": 0.0,
+          "max_sample_depth": 0.0
+        }
+      }
+    }
+  },
+  "search": {
+    "candidate_pairs": 325,
+    "yaw_left_deg": 0,
+    "y_shift_mm": 0,
+    "floor_z_mm": -1.5,
+    "score": 0.48,
+    "bbox_overlap_x_mm": 0,
+    "bounds": [
+      [
+        -34.19545227992049,
+        -29.428535344804477,
+        -17.311988827700194
+      ],
+      [
+        -0.8314538668345541,
+        27.201469538008023,
+        11.412010195737306
+      ],
+      [
+        0.8334162249232513,
+        -29.428535264804466,
+        -17.311988827700194
+      ],
+      [
+        34.19741463800919,
+        27.201469618008034,
+        11.412010195737306
+      ]
+    ],
+    "method": "Muestreo bidireccional de 5000 puntos por superficie, campo de distancia de paridad axial en rejilla 0.5 mm. Rayos impares omitidos; tolerancia de cribado 0.4 mm. No prueba de colision continua."
+  },
+  "fields_odd": {
+    "Body_lower": 0,
+    "Foot_L": 0,
+    "Foot_R": 0,
+    "Belt": 0,
+    "P05_02": 0,
+    "P05_03": 0
+  }
+}

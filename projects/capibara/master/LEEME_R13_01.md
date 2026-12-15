@@ -1,0 +1,10 @@
+# R13.01 — Pechera reconstruida
+
+Abrir una escena nueva en Blender, abrir `setup_master.py` desde Text Editor y ejecutar Run Script. Guardar como .blend. No es un archivo de impresión. El maestro incluye todas las piezas anteriores, la nueva pechera, el original de referencia y las herramientas booleanas editables. `ENABLE_R13_01=False` recupera el maestro 21B. No ejecutar el setup repetidamente en la misma escena.
+
+- Nueva pechera: `Armor_Chest_R13_01` en `R13_01_Pechera_reconstruida`. Es una malla nueva, editable, no una Shape Key aplicada al original.
+- La colección `R13_01_Referencia_pechera_R12C20A` conserva la anterior. Para compararla, ocultar la nueva y habilitar la referencia en el Outliner.
+- Los imanes propuestos son los existentes de diámetro 6 mm y espesor 2,7 mm, ambos lados. Las dos uniones y dos cortes se mantienen como modificadores booleanos. La validación en tiempo de carga verifica topología, profundidad y reserva axial en el fondo. Consultar `R13_01_Validacion_Blender.json` en el Text Editor. Si falla cualquiera de los dos alojamientos, se retiran ambos conjuntos de modificadores y queda la carcasa sin los alojamientos nuevos: NO imprimir.
+- Separación magnética nominal de caras 2,20 mm; no equivale a un ensayo físico.
+- Diseño con curvatura ajustada al cuerpo neutro, relieves poligonales reconstruidos, refuerzo amplio bajo paneles; no se certifica espesor normal mínimo global ni ausencia completa de colisiones. Queda una interferencia proyectada con la mentonera. El volumen de la carcasa previa a booleanas aumenta respecto a la anterior, compensado en parte por las perforaciones; verificar laminado antes de aceptar. La orientación de fabricación debe verificarse con previsualización de capas, particularmente los alojamientos inclinados y la cara interna. No hay liberación de impresión.
+- Resto de la armadura y cuerpo conservados sin cambios. Base de exhibición queda para último. Referencia de calidad: Universall_Wall_Mount_VCdesign y fotografías impresas del usuario.

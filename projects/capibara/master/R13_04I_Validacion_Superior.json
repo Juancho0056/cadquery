@@ -1,0 +1,120 @@
+[
+  {
+    "file": "R13_04I_Union_R.npz",
+    "closed": true,
+    "winding": true,
+    "discarded_mm3": 0.0,
+    "vertices": 131028,
+    "faces": 262056,
+    "seats": [
+      {
+        "seat": "union_hombrera",
+        "center": [
+          41.0,
+          -4.0,
+          59.4
+        ],
+        "normal_z": 1,
+        "samples": 392,
+        "clear_samples": 392,
+        "bottom_samples": 392,
+        "reserve_samples": 392
+      }
+    ]
+  },
+  {
+    "file": "R13_04I_Hombrera_R.npz",
+    "closed": true,
+    "winding": true,
+    "discarded_mm3": 0.0,
+    "vertices": 203858,
+    "faces": 407712,
+    "seats": [
+      {
+        "seat": "hombrera_union",
+        "center": [
+          41.0,
+          -4.0,
+          59.6
+        ],
+        "normal_z": -1,
+        "samples": 392,
+        "clear_samples": 392,
+        "bottom_samples": 392,
+        "reserve_samples": 392
+      },
+      {
+        "seat": "hombrera_superior",
+        "center": [
+          41.5,
+          0.0,
+          86.7
+        ],
+        "normal_z": 1,
+        "samples": 392,
+        "clear_samples": 392,
+        "bottom_samples": 392,
+        "reserve_samples": 392
+      }
+    ]
+  },
+  {
+    "file": "R13_04I_Union_L.npz",
+    "closed": true,
+    "winding": true,
+    "discarded_mm3": 0.0,
+    "vertices": 131140,
+    "faces": 262280,
+    "seats": [
+      {
+        "seat": "union_hombrera",
+        "center": [
+          -41.0,
+          -4.0,
+          59.4
+        ],
+        "normal_z": 1,
+        "samples": 392,
+        "clear_samples": 392,
+        "bottom_samples": 392,
+        "reserve_samples": 392
+      }
+    ]
+  },
+  {
+    "file": "R13_04I_Hombrera_L.npz",
+    "closed": true,
+    "winding": true,
+    "discarded_mm3": 0.0,
+    "vertices": 203758,
+    "faces": 407512,
+    "seats": [
+      {
+        "seat": "hombrera_union",
+        "center": [
+          -41.0,
+          -4.0,
+          59.6
+        ],
+        "normal_z": -1,
+        "samples": 392,
+        "clear_samples": 392,
+        "bottom_samples": 392,
+        "reserve_samples": 392
+      },
+      {
+        "seat": "hombrera_superior",
+        "center": [
+          -41.5,
+          0.0,
+          86.7
+        ],
+        "normal_z": 1,
+        "samples": 392,
+        "clear_samples": 392,
+        "bottom_samples": 392,
+        "reserve_samples": 392
+      }
+    ]
+  }
+]

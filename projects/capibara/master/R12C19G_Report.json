@@ -1,0 +1,188 @@
+{
+  "revision": "R12C19G",
+  "status": "experimental, no fabrication release; Blender Boolean runtime not tested",
+  "rear_assignment": {
+    "back_L": "P03_02",
+    "back_R": "P03_02",
+    "back_lower": "P05_04"
+  },
+  "back_translation_mm": [
+    0,
+    -2.0,
+    0
+  ],
+  "surface_projection": {
+    "grid_mm": 0.25,
+    "samples": 33261,
+    "before_min_median_max_mm": [
+      2.576026957669953,
+      3.6515841635863957,
+      27.693613901227565
+    ],
+    "after_min_median_max_mm": [
+      0.5760269576699528,
+      1.6515841635863957,
+      25.693613901227565
+    ],
+    "negative_after": 0
+  },
+  "neighbor_projection": {
+    "P05_01": {
+      "overlap_xz_samples": 0,
+      "positive_interval_overlap_samples": 0
+    },
+    "P05_04": {
+      "overlap_xz_samples": 0,
+      "positive_interval_overlap_samples": 0
+    },
+    "P03_01": {
+      "overlap_xz_samples": 18851,
+      "positive_interval_overlap_samples": 0
+    }
+  },
+  "seats": [
+    {
+      "name": "back_L",
+      "center": [
+        -7.001393535443729,
+        30.329906048572948,
+        44.60992778433336
+      ],
+      "normal": [
+        0.0008510793401707026,
+        0.9712083129474584,
+        0.23823032662889185
+      ],
+      "frame": [
+        [
+          0.9999996378319128,
+          0.0,
+          0.0008510793401707026
+        ],
+        [
+          -0.0008265756295109388,
+          0.2382304129083448,
+          0.9712083129474584
+        ],
+        [
+          -0.00020275298262662812,
+          -0.9712086646882427,
+          0.23823032662889185
+        ]
+      ],
+      "mouth_mm": 2.05,
+      "floor_mm": 5.0,
+      "base_mm": 5.5,
+      "diameter_outer_mm": 9.4,
+      "diameter_bore_mm": 6.2,
+      "chamfer_mm": 0.3,
+      "depth_mm": 2.95,
+      "magnet_thickness_mm": 2.7,
+      "dry_face_gap_mm": 2.3,
+      "gap_with_0_1_mm_adhesive": 2.2,
+      "samples": 1257,
+      "disk_samples": 509,
+      "original_air_gap_disk_min_median_max_mm": [
+        3.2984471000000006,
+        3.3932352999999997,
+        4.7976943
+      ],
+      "shifted_air_gap_disk_min_median_max_mm": [
+        1.3034915,
+        1.4351994000000001,
+        2.8108516999999997
+      ],
+      "min_mouth_clearance_mm": 0.22074339999999992,
+      "max_original_inner_mm": 4.488287,
+      "min_original_outer_mm": 6.2181004,
+      "min_outer_reserve_beyond_base_mm": 0.7181004,
+      "min_outer_reserve_beyond_floor_mm": 1.2181004,
+      "minimum_base_overlap_axial_mm": 1.0117130000000003,
+      "min_outer_material_beyond_floor_disk_mm": 1.8184565,
+      "ray_count_distribution": {
+        "2.0": 1127,
+        "4.0": 128,
+        "6.0": 2
+      },
+      "tool_volumes_mm3_offline": {
+        "boss": 239.3262076371002,
+        "cutter": 104.45212477705053
+      }
+    },
+    {
+      "name": "back_R",
+      "center": [
+        6.998974659694022,
+        30.334590499268526,
+        44.61057127877218
+      ],
+      "normal": [
+        0.000627962033931248,
+        0.9711416262515883,
+        0.23850271995326247
+      ],
+      "frame": [
+        [
+          0.9999998028318225,
+          0.0,
+          0.000627962033931248
+        ],
+        [
+          -0.0006098401910973263,
+          0.23850276697841835,
+          0.9711416262515883
+        ],
+        [
+          -0.00014977068264999808,
+          -0.9711418177298505,
+          0.23850271995326247
+        ]
+      ],
+      "mouth_mm": 2.05,
+      "floor_mm": 5.0,
+      "base_mm": 5.5,
+      "diameter_outer_mm": 9.4,
+      "diameter_bore_mm": 6.2,
+      "chamfer_mm": 0.3,
+      "depth_mm": 2.95,
+      "magnet_thickness_mm": 2.7,
+      "dry_face_gap_mm": 2.3,
+      "gap_with_0_1_mm_adhesive": 2.2,
+      "samples": 1257,
+      "disk_samples": 509,
+      "original_air_gap_disk_min_median_max_mm": [
+        3.2894064000000007,
+        3.3932111000000003,
+        4.8199083
+      ],
+      "shifted_air_gap_disk_min_median_max_mm": [
+        1.2936501999999999,
+        1.4345790000000003,
+        2.8283825
+      ],
+      "min_mouth_clearance_mm": 0.22623289999999985,
+      "max_original_inner_mm": 4.4882492,
+      "min_original_outer_mm": 6.2148247,
+      "min_outer_reserve_beyond_base_mm": 0.7148247000000003,
+      "min_outer_reserve_beyond_floor_mm": 1.2148247000000003,
+      "minimum_base_overlap_axial_mm": 1.0117507999999997,
+      "min_outer_material_beyond_floor_disk_mm": 1.8159983999999998,
+      "ray_count_distribution": {
+        "2.0": 1125,
+        "4.0": 131,
+        "6.0": 1
+      },
+      "tool_volumes_mm3_offline": {
+        "boss": 239.3262076371002,
+        "cutter": 104.45212477705053
+      }
+    }
+  ],
+  "limitations": [
+    "Projection and ray samples are not continuous collision or strength certification.",
+    "Original rear armor retained in manifest; old holes not removed independently.",
+    "OpenSCAD CGAL rejected original STL as not closed despite edge audit. No offline fused mesh accepted.",
+    "Blender Exact Boolean candidate, with topology and ray-floor validation, rollback if failed.",
+    "No physical test, no Blender runtime in environment. Only nominal pose; changing body controls requires revalidation."
+  ]
+}

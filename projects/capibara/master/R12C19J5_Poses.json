@@ -1,0 +1,135 @@
+{
+  "revision": "R12C19J5",
+  "poses": {
+    "P01_03": {
+      "R": [
+        [
+          2.2204460492503128e-16,
+          0.0,
+          -0.9999999999999999
+        ],
+        [
+          -0.9942222645638125,
+          -0.10734099238224089,
+          -2.207616899427417e-16
+        ],
+        [
+          -0.10734099238224089,
+          0.9942222645638125,
+          -2.3834488245775473e-17
+        ]
+      ],
+      "t": [
+        -23.066249301829515,
+        187.47753063918728,
+        54.82087809482373
+      ],
+      "status": "J5: disco lateral original; cara ancha hacia casco; pose candidata, NO imprimir"
+    },
+    "P01_04": {
+      "R": [
+        [
+          2.2204460492503128e-16,
+          0.0,
+          0.9999999999999999
+        ],
+        [
+          -0.9942222645638125,
+          0.10734099238224089,
+          2.207616899427417e-16
+        ],
+        [
+          -0.10734099238224089,
+          -0.9942222645638125,
+          2.3834488245775473e-17
+        ]
+      ],
+      "t": [
+        23.064755217016568,
+        143.03443686750165,
+        150.576532195925
+      ],
+      "status": "J5: disco lateral original; cara ancha hacia casco; pose candidata, NO imprimir"
+    }
+  },
+  "measurements": {
+    "P01_03": {
+      "center_helmet_source_mm": [
+        143.40000000000003,
+        108.2136045189713,
+        21.05
+      ],
+      "center_world_mm": [
+        -28.02753012458338,
+        1.4413304939140232,
+        79.95640415719826
+      ],
+      "diameter_envelope_mm": [
+        12.893646240234375,
+        12.858551025390625
+      ],
+      "height_mm": 3.0300636291503906,
+      "sample_count": 13066,
+      "min_projected_gap_mm": 0.1,
+      "median_projected_gap_mm": 0.13157128005988739,
+      "p95_projected_gap_mm": 0.13258379616720717,
+      "max_projected_gap_mm": 0.3089552656725516,
+      "fraction_gap_under_0_4": 1.0,
+      "watertight": true,
+      "orientation_candidates": [
+        {
+          "boss_outward": true,
+          "median_gap_mm": 0.13157128005988739,
+          "p95_gap_mm": 0.13258379616720717
+        },
+        {
+          "boss_outward": false,
+          "median_gap_mm": 0.1071244516663512,
+          "p95_gap_mm": 2.0191470527337323
+        }
+      ],
+      "poses_evaluated": 162
+    },
+    "P01_04": {
+      "center_helmet_source_mm": [
+        143.40000000000003,
+        164.268158689917,
+        21.05
+      ],
+      "center_world_mm": [
+        28.027024046362303,
+        1.4413304939140517,
+        79.95640415719826
+      ],
+      "diameter_envelope_mm": [
+        12.927032470703125,
+        12.898269653320312
+      ],
+      "height_mm": 3.0320396423339844,
+      "sample_count": 13062,
+      "min_projected_gap_mm": 0.1,
+      "median_projected_gap_mm": 0.13358233385216067,
+      "p95_projected_gap_mm": 0.1349971110051115,
+      "max_projected_gap_mm": 0.30956368787499855,
+      "fraction_gap_under_0_4": 1.0,
+      "watertight": true,
+      "orientation_candidates": [
+        {
+          "boss_outward": true,
+          "median_gap_mm": 0.13358233385216067,
+          "p95_gap_mm": 0.1349971110051115
+        },
+        {
+          "boss_outward": false,
+          "median_gap_mm": 0.10950051964547924,
+          "p95_gap_mm": 2.0232280261162017
+        }
+      ],
+      "poses_evaluated": 162
+    }
+  },
+  "limits": [
+    "Projected exterior gap along helmet side axis only, on grid 0.1 mm; not continuous collision or physical retention verification.",
+    "Original wide face against recessed side, narrow step outward, provisional."
+  ]
+}

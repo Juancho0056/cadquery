@@ -1,0 +1,406 @@
+{
+  "before": {
+    "gap": {
+      "n": 52001,
+      "min": 0.5776045159415517,
+      "median": 1.6520914592956686,
+      "p90": 9.725450485085439,
+      "max": 24.93223952313622,
+      "neg": 0,
+      "near": 5681
+    }
+  },
+  "candidates": [
+    {
+      "sigma": 10,
+      "cap": 1.5,
+      "gap": {
+        "n": 52001,
+        "min": 0.23969417323509035,
+        "median": 1.4403674208167594,
+        "p90": 9.64693813258732,
+        "max": 24.93223952313622,
+        "neg": 0,
+        "near": 12719
+      },
+      "max_move": 1.4999330920946221,
+      "flips": 13,
+      "degenerate": 0
+    },
+    {
+      "sigma": 10,
+      "cap": 2.5,
+      "gap": {
+        "n": 52001,
+        "min": 0.22244898933224988,
+        "median": 1.4335436739995941,
+        "p90": 9.60549388728445,
+        "max": 24.93223952313622,
+        "neg": 0,
+        "near": 14040
+      },
+      "max_move": 2.301607724020542,
+      "flips": 19,
+      "degenerate": 0
+    },
+    {
+      "sigma": 10,
+      "cap": 3.5,
+      "gap": {
+        "n": 52001,
+        "min": 0.21800782239346717,
+        "median": 1.43206024074183,
+        "p90": 9.571318873895772,
+        "max": 24.93223952313622,
+        "neg": 0,
+        "near": 14119
+      },
+      "max_move": 2.9464688774755956,
+      "flips": 32,
+      "degenerate": 0
+    },
+    {
+      "sigma": 15,
+      "cap": 1.5,
+      "gap": {
+        "n": 52001,
+        "min": 0.22940534676098423,
+        "median": 1.440876499214074,
+        "p90": 9.648868425967574,
+        "max": 24.93223952313622,
+        "neg": 0,
+        "near": 12605
+      },
+      "max_move": 1.4970097543913816,
+      "flips": 12,
+      "degenerate": 0
+    },
+    {
+      "sigma": 15,
+      "cap": 2.5,
+      "gap": {
+        "n": 52001,
+        "min": 0.2255407658855333,
+        "median": 1.4336302257377689,
+        "p90": 9.60754388145861,
+        "max": 24.93223952313622,
+        "neg": 0,
+        "near": 14062
+      },
+      "max_move": 2.227899712666268,
+      "flips": 15,
+      "degenerate": 0
+    },
+    {
+      "sigma": 15,
+      "cap": 3.5,
+      "gap": {
+        "n": 52001,
+        "min": 0.22208118649322017,
+        "median": 1.431728007785484,
+        "p90": 9.576727410788532,
+        "max": 24.93223952313622,
+        "neg": 0,
+        "near": 14195
+      },
+      "max_move": 2.9049453447937523,
+      "flips": 24,
+      "degenerate": 0
+    }
+  ],
+  "selected": {
+    "sigma": 15,
+    "cap": 1.5,
+    "gap": {
+      "n": 52001,
+      "min": 0.22940534676098423,
+      "median": 1.440876499214074,
+      "p90": 9.648868425967574,
+      "max": 24.93223952313622,
+      "neg": 0,
+      "near": 12605
+    },
+    "max_move": 1.4970097543913816,
+    "flips": 12,
+    "degenerate": 0
+  },
+  "final": {
+    "gap": {
+      "n": 52001,
+      "min": 0.22940520123029984,
+      "median": 1.4408681837035928,
+      "p90": 9.648868425967574,
+      "max": 24.93223952313622,
+      "neg": 0,
+      "near": 12605
+    },
+    "thickness_before": {
+      "n": 52001,
+      "min": 0.00018389689043374347,
+      "median": 5.380001886823429,
+      "p90": 7.343599429818063,
+      "max": 9.270906078673505,
+      "neg": 0,
+      "near": 927
+    },
+    "thickness_after": {
+      "n": 52001,
+      "min": 0.00018389689043374347,
+      "median": 5.513381464447118,
+      "p90": 7.5560239694820055,
+      "max": 9.357271574535119,
+      "neg": 0,
+      "near": 927
+    },
+    "fixed_vertices": 11620,
+    "free_vertices": 1910,
+    "fixed_max_displacement_mm": 0.0,
+    "max_displacement_mm": 1.6332626591412587,
+    "max_normal_repair_mm": 0.1773951832746974,
+    "normal_changes_ge_90": 0,
+    "degenerate": 0,
+    "vertices": 17402,
+    "triangles": 34936,
+    "before_mesh": {
+      "closed": true,
+      "winding": true,
+      "volume_mm3": 10566.22375214813
+    },
+    "after_mesh": {
+      "closed": true,
+      "winding": true,
+      "volume_mm3": 10905.785305130328
+    }
+  },
+  "fixed_hinge_centers": [
+    [
+      -12.016,
+      27.943,
+      75.418
+    ],
+    [
+      -19.817,
+      26.731,
+      72.263
+    ],
+    [
+      12.016,
+      27.943,
+      75.418
+    ],
+    [
+      19.817,
+      26.731,
+      72.263
+    ],
+    [
+      -22.689,
+      26.521,
+      70.269
+    ],
+    [
+      -28.343,
+      27.334,
+      63.264
+    ],
+    [
+      22.689,
+      26.521,
+      70.269
+    ],
+    [
+      28.343,
+      27.334,
+      63.264
+    ]
+  ],
+  "neighbor_projection": {
+    "P05_01": {
+      "before": {
+        "overlap_projection_samples": 0,
+        "positive_interval_overlap": 0,
+        "over_0_4": 0,
+        "max_overlap_mm": 0
+      },
+      "after": {
+        "overlap_projection_samples": 0,
+        "positive_interval_overlap": 0,
+        "over_0_4": 0,
+        "max_overlap_mm": 0
+      }
+    },
+    "P05_04": {
+      "before": {
+        "overlap_projection_samples": 0,
+        "positive_interval_overlap": 0,
+        "over_0_4": 0,
+        "max_overlap_mm": 0
+      },
+      "after": {
+        "overlap_projection_samples": 0,
+        "positive_interval_overlap": 0,
+        "over_0_4": 0,
+        "max_overlap_mm": 0
+      }
+    },
+    "P03_01": {
+      "before": {
+        "overlap_projection_samples": 29449,
+        "positive_interval_overlap": 0,
+        "over_0_4": 0,
+        "max_overlap_mm": 0
+      },
+      "after": {
+        "overlap_projection_samples": 29449,
+        "positive_interval_overlap": 0,
+        "over_0_4": 0,
+        "max_overlap_mm": 0
+      }
+    },
+    "P03_03": {
+      "before": {
+        "overlap_projection_samples": 771,
+        "positive_interval_overlap": 764,
+        "over_0_4": 711,
+        "max_overlap_mm": 3.164087821614732
+      },
+      "after": {
+        "overlap_projection_samples": 771,
+        "positive_interval_overlap": 764,
+        "over_0_4": 711,
+        "max_overlap_mm": 3.164087821614732
+      }
+    },
+    "P03_04": {
+      "before": {
+        "overlap_projection_samples": 771,
+        "positive_interval_overlap": 764,
+        "over_0_4": 710,
+        "max_overlap_mm": 3.163586543389666
+      },
+      "after": {
+        "overlap_projection_samples": 771,
+        "positive_interval_overlap": 764,
+        "over_0_4": 710,
+        "max_overlap_mm": 3.163586543389666
+      }
+    },
+    "P06_05": {
+      "before": {
+        "overlap_projection_samples": 12,
+        "positive_interval_overlap": 0,
+        "over_0_4": 0,
+        "max_overlap_mm": 0
+      },
+      "after": {
+        "overlap_projection_samples": 12,
+        "positive_interval_overlap": 0,
+        "over_0_4": 0,
+        "max_overlap_mm": 0
+      }
+    },
+    "P06_06": {
+      "before": {
+        "overlap_projection_samples": 12,
+        "positive_interval_overlap": 0,
+        "over_0_4": 0,
+        "max_overlap_mm": 0
+      },
+      "after": {
+        "overlap_projection_samples": 12,
+        "positive_interval_overlap": 0,
+        "over_0_4": 0,
+        "max_overlap_mm": 0
+      }
+    },
+    "P01_01": {
+      "before": {
+        "overlap_projection_samples": 13882,
+        "positive_interval_overlap": 0,
+        "over_0_4": 0,
+        "max_overlap_mm": 0
+      },
+      "after": {
+        "overlap_projection_samples": 13882,
+        "positive_interval_overlap": 0,
+        "over_0_4": 0,
+        "max_overlap_mm": 0
+      }
+    },
+    "P01_02": {
+      "before": {
+        "overlap_projection_samples": 8710,
+        "positive_interval_overlap": 0,
+        "over_0_4": 0,
+        "max_overlap_mm": 0
+      },
+      "after": {
+        "overlap_projection_samples": 8710,
+        "positive_interval_overlap": 0,
+        "over_0_4": 0,
+        "max_overlap_mm": 0
+      }
+    },
+    "P01_03": {
+      "before": {
+        "overlap_projection_samples": 0,
+        "positive_interval_overlap": 0,
+        "over_0_4": 0,
+        "max_overlap_mm": 0
+      },
+      "after": {
+        "overlap_projection_samples": 0,
+        "positive_interval_overlap": 0,
+        "over_0_4": 0,
+        "max_overlap_mm": 0
+      }
+    },
+    "P01_04": {
+      "before": {
+        "overlap_projection_samples": 0,
+        "positive_interval_overlap": 0,
+        "over_0_4": 0,
+        "max_overlap_mm": 0
+      },
+      "after": {
+        "overlap_projection_samples": 0,
+        "positive_interval_overlap": 0,
+        "over_0_4": 0,
+        "max_overlap_mm": 0
+      }
+    }
+  },
+  "magnetic_footprint": [
+    {
+      "name": "back_L",
+      "samples": 1257,
+      "missing": 0,
+      "max_surface_change_mm": 0.0,
+      "min_outer_reserve_beyond_base_mm": 0.7181004,
+      "minimum_base_overlap_axial_mm": 1.0117130000000003,
+      "nominal_face_gap_mm": 2.3
+    },
+    {
+      "name": "back_R",
+      "samples": 1257,
+      "missing": 0,
+      "max_surface_change_mm": 0.0,
+      "min_outer_reserve_beyond_base_mm": 0.7148247000000003,
+      "minimum_base_overlap_axial_mm": 1.0117507999999997,
+      "nominal_face_gap_mm": 2.3
+    }
+  ],
+  "revision": "R12C20B",
+  "status": "EXPERIMENTAL — NO IMPRIMIR",
+  "scope": "P03_02: deformacion axial reversible en ambas superficies; pose G sin cambios, proteccion de triangulos completos en las huellas magneticas y Z>=60 mm. No altera el cuerpo ni cambia posiciones magneticas.",
+  "limits": [
+    "Proyecciones de envolventes XZ con rejilla 0.2 mm: no certifican colision continua, espesor 3D ni montaje.",
+    "Los solapes proyectados de las aletas preexistentes se conservan; pueden incluir vacios de la envolvente.",
+    "La variante inicial de mediana 0.943 mm se descarto: nuevos solapes proyectados con casco y cambios de superficie en las huellas magneticas.",
+    "Las dos herramientas booleanas de G conservan posicion y dimensiones, validacion en Blender pendiente. La geometria evaluada aqui es la carcasa sin booleanas.",
+    "La separacion magnetica 2.30 mm es nominal de G, no un resultado fisico. El tercer iman corresponde exclusivamente a P05_04.",
+    "Los huecos perifericos y zonas protegidas permanecen; ambas superficies cambian en profundidad donde hay correccion.",
+    "El volumen geometrico aumenta aproximadamente 3.2%; no equivale a filamento."
+  ],
+  "geometry_sha256": "86d0c2e17f24b6e6c37928c0698e8e320d159845a50e74fe4034caf8f906e2e8"
+}

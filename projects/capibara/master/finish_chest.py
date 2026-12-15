@@ -1,0 +1,13 @@
+from pathlib import Path
+exec(open(Path(__file__).with_name('audit_magnets.py')).read().split('B=body')[0])
+old=read('R12C21A_Report.json');allc=read('chest_screen.json');neighbors={i:armor(i,f) for i,f in [('P01_01','R12C19J4_Casco.npz'),('P01_02','R12C19J3_Mascara.npz'),('P05_01','R12C20D_Correa.npz'),('P06_05','R12C20EF_P06_05.npz'),('P06_06','R12C20EF_P06_06.npz')]};seats=[]
+for row in old['rows']:
+ if not row['name'].startswith('front'):continue
+ name=row['name'];s=next(x for x in allc if x['name']==name and x['radius']==4.7 and x['gap']==2.2 and x['thickness']==1. and x['base']==3.8);d=np.load(D/(name+'_rays.npz'),allow_pickle=True);q=d['q'];h=d['hits'];r=np.linalg.norm(q,axis=1);bore=r<=3.4+1e-8;c=np.array(row['center']);n=np.array(row['normal']);collisions={}
+ for ident,mesh in neighbors.items():
+  hh=rays(mesh,c,n,q);collisions[ident]=sum(bool(len(a) and (np.any((a>=s['mouth'])&(a<=s['base'])) or np.count_nonzero(a>s['mouth'])%2==1)) for a in hh)
+ contiguous=min(min(a[a>s['base']])-s['floor'] for a in h[bore]);seat=dict(name=name,part='P03_01',center=row['center'],normal=row['normal'],mouth_mm=s['mouth'],floor_mm=s['floor'],base_mm=s['base'],diameter_outer_mm=9.4,diameter_bore_mm=6.2,chamfer_mm=.3,depth_mm=s['floor']-s['mouth'],magnet_thickness_mm=1.,dry_face_gap_mm=2.2,refined_samples=s['samples'],minimum_body_clearance_mm=s['clearance'],minimum_outer_reserve_mm=s['bore_outer_reserve'],minimum_contiguous_floor_mm=float(contiguous),minimum_base_outer_reserve_mm=s['base_outer_reserve'],base_inside_fraction=s['overlap'],neighbor_overlap_rays=collisions)
+ seat['pass_screen']=bool(contiguous>=1.2 and not any(collisions.values()));seats.append(seat);print(seat,flush=True)
+keys=lambda name:{(x['radius'],x['gap'],x['thickness'],x['base']) for x in allc if x['name']==name};both=keys('front_L')&keys('front_R')
+report=dict(revision='R12C21B',source='R12C21A',method='Neutral pose. Parallel rays, 0.15 mm lattice plus concentric rings; even/odd base parity, 0.15 mm distance to crossings, first exit after base for contiguous axial floor thickness; not 3D collision, wall thickness or force certification.',common_passing_parameter_sets=len(both),passing_thicknesses_mm=sorted(set(k[2] for k in both)),chest_proposed_seats=seats,alternative='6x1 mm ferromagnetic steel disk only after separate strength test; not validated.',body_magnet_mm=[6,2.7],chest_candidate_magnet_mm=[6,1],physical_force='NOT_RUN: prior equal-thickness magnet tests do not establish force for asymmetric pair',blender_runtime='NOT_RUN',manufacturing_release=False)
+(D/'R12C21B_Report.json').write_text(json.dumps(report,indent=2,allow_nan=False))

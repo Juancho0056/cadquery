@@ -1,0 +1,12 @@
+# R12C.19G — Espalda morada, ajuste magnético experimental
+
+Ejecutar solamente `setup_master.py` desde una escena nueva de Blender. Guardar como .blend.
+
+- Por defecto la espalda P03_02 se aproxima 2 mm al cuerpo (Y -2 mm), sin rotación, escala o deformación. La pechera, correa, pieza amarilla y las 13 mallas corporales se conservan. El inventario original de 56 componentes sigue intacto.
+- back_L y back_R sujetan la espalda morada; back_lower corresponde exclusivamente a P05_04 amarilla. No se modifica el tercer imán.
+- Dos soportes nuevos: diámetro exterior 9,4 mm; alojamiento Ø6,2 mm; profundidad 2,95 mm; chaflán 0,3 mm; fondo plano. El imán de la armadura se instala desde el lado del cuerpo y se fija con adhesivo, sin retenedor. Separación nominal de caras 2,30 mm en seco o 2,20 mm suponiendo 0,10 mm de adhesivo bajo el imán. No confundir distancia nominal con fuerza verificada.
+- Se intenta una unión y diferencia Boolean Exact por asiento, con herramientas ocultas y editables. Se comprueba conectividad, aristas, volumen, 97 rayos de fondo y 73 rayos exteriores por alojamiento. Si falla, se retiran los modificadores y se conserva la espalda original aproximada 2 mm. No se aplica destructivamente ningún modificador.
+- En las propiedades personalizadas de `Body_master_R12C18`, `rear_seat_validation` muestra `PASS_PRELIMINARY`, `FAILED` o `DISABLED_REFERENCE`. En el editor de texto de Blender puede abrir `R12C19G_Validacion_Blender.json` para ver el resultado. PASS es únicamente una validación preliminar local, no autorización de impresión.
+- `USE_R12C19F_POSES = True` recupera el conjunto anterior exacto sin los nuevos soportes. `ENABLE_REAR_SEATS = False` mantiene únicamente el acercamiento de 2 mm. `SHOW_MAGNET_GUIDES = True` muestra los planos de referencia (no exportar).
+- OpenSCAD rechazó la malla de origen al intentar la unión; no se aceptó el resultado incompleto. No hay malla fusionada validada fuera de Blender. Los alojamientos antiguos no han sido eliminados individualmente; se revisarán una vez validado el resultado de la fusión. No se han ejecutado las booleanas en Blender en este entorno.
+- La holgura y el solape se evaluaron por proyección y rayos en la pose nominal. No se ha certificado la ausencia de autointersecciones, el espesor tridimensional, la resistencia, la impresión, la polaridad ni la fuerza física. No imprimir. Cambiar los controles corporales obliga a repetir las comprobaciones magnéticas.

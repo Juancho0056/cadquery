@@ -1,0 +1,1044 @@
+{
+  "revision": "R13.01E",
+  "source": "R13.01D",
+  "geometry_sha256": "2d53c68ee72926816dce60f363bc5ab5805b681a98ccfda330d946072644874d",
+  "mesh": {
+    "vertices": 13314,
+    "triangles": 26624,
+    "watertight": true,
+    "winding_consistent": true,
+    "components": 1,
+    "volume_mm3": 7632.940593273667,
+    "min_triangle_area_mm2": 1.3148412376541238e-10
+  },
+  "shell": {
+    "volume_mm3": 6686.668833520848,
+    "previous_final_volume_mm3": 7592.274485052646,
+    "paired_normal_offset_min_mm": 2.0499983271442996,
+    "rim_paired_min_mm": 2.399993332549169,
+    "rim_perpendicular_edge_tangent_min_mm": 2.3705125307320056,
+    "upper_rim_perpendicular_edge_tangent_min_mm": 2.3991823241818846,
+    "rim_segments": 354,
+    "note": "Pre-Boolean shell paired vertex distances, not certified global minimum wall thickness."
+  },
+  "body_gap": {
+    "samples": 46712,
+    "median_mm": 0.7325727250541654,
+    "min_mm": 0.379083832136363,
+    "negative": 0,
+    "method": "y-axis projection; side gaps are not normal distance"
+  },
+  "seats": [
+    {
+      "name": "front_L",
+      "part": "P03_01",
+      "center": [
+        -8.886715876866646,
+        -28.186184872024143,
+        43.52931788456913
+      ],
+      "normal": [
+        -0.07297479421910118,
+        -0.9501281242151168,
+        0.30320162760800534
+      ],
+      "mouth_mm": 2.05,
+      "floor_mm": 4.9,
+      "base_mm": 5.25,
+      "diameter_outer_mm": 9.4,
+      "diameter_bore_mm": 6.2,
+      "chamfer_mm": 0.3,
+      "depth_mm": 2.85,
+      "magnet_thickness_mm": 2.7,
+      "dry_face_gap_mm": 2.2,
+      "minimum_body_clearance_mm": 0.32204299999999986,
+      "minimum_outer_reserve_mm": 1.445938,
+      "minimum_base_outer_reserve_mm": 0.7402949999999997,
+      "max_inner_mm": 2.399175,
+      "samples": 1231,
+      "all_rays_two": true,
+      "pass_screen": true,
+      "floor_max_error_mm": 2.000000000279556e-06,
+      "minimum_actual_axial_floor_mm": 1.8394579999999996,
+      "outer_change_max_mm": 1.101528,
+      "ray_count": 569,
+      "body_clearance_at_boss_mouth_mm": 0.32204299999999986,
+      "pass_integrated": true
+    },
+    {
+      "name": "front_R",
+      "part": "P03_01",
+      "center": [
+        8.886715876866646,
+        -28.18618487202415,
+        43.529317884569124
+      ],
+      "normal": [
+        0.07297479421910107,
+        -0.9501281242151154,
+        0.3032016276080097
+      ],
+      "mouth_mm": 2.05,
+      "floor_mm": 4.9,
+      "base_mm": 5.25,
+      "diameter_outer_mm": 9.4,
+      "diameter_bore_mm": 6.2,
+      "chamfer_mm": 0.3,
+      "depth_mm": 2.85,
+      "magnet_thickness_mm": 2.7,
+      "dry_face_gap_mm": 2.2,
+      "minimum_body_clearance_mm": 0.32216599999999973,
+      "minimum_outer_reserve_mm": 1.4436519999999993,
+      "minimum_base_outer_reserve_mm": 0.7402949999999997,
+      "max_inner_mm": 2.399338,
+      "samples": 1231,
+      "all_rays_two": true,
+      "pass_screen": true,
+      "floor_max_error_mm": 2.000000000279556e-06,
+      "minimum_actual_axial_floor_mm": 1.842549,
+      "outer_change_max_mm": 1.1015420000000002,
+      "ray_count": 569,
+      "body_clearance_at_boss_mouth_mm": 0.32216599999999973,
+      "pass_integrated": true
+    }
+  ],
+  "neighbors": {
+    "P01_01": {
+      "overlap_samples": 0,
+      "max_projected_overlap_mm": 0.0
+    },
+    "P01_02": {
+      "overlap_samples": 0,
+      "max_projected_overlap_mm": 0.0
+    },
+    "P05_01": {
+      "overlap_samples": 0,
+      "max_projected_overlap_mm": 0.0
+    },
+    "P06_05": {
+      "overlap_samples": 0,
+      "max_projected_overlap_mm": 0.0
+    },
+    "P06_06": {
+      "overlap_samples": 0,
+      "max_projected_overlap_mm": 0.0
+    }
+  },
+  "orientation_screen": [
+    {
+      "tilt_x_deg": -90,
+      "downward_area_mm2": 1678.4028051043315,
+      "near_bed_area_mm2": 0.0,
+      "height_mm": 24.624361038208004
+    },
+    {
+      "tilt_x_deg": -75,
+      "downward_area_mm2": 1739.09999405173,
+      "near_bed_area_mm2": 0.0,
+      "height_mm": 20.920517492783546
+    },
+    {
+      "tilt_x_deg": -60,
+      "downward_area_mm2": 1705.9016611934037,
+      "near_bed_area_mm2": 0.0,
+      "height_mm": 18.591857647343645
+    },
+    {
+      "tilt_x_deg": -45,
+      "downward_area_mm2": 1330.556255000582,
+      "near_bed_area_mm2": 0.016951385365280767,
+      "height_mm": 22.833958134859337
+    },
+    {
+      "tilt_x_deg": -30,
+      "downward_area_mm2": 878.7704060698654,
+      "near_bed_area_mm2": 0.016951385365280767,
+      "height_mm": 26.89970292335643
+    },
+    {
+      "tilt_x_deg": -15,
+      "downward_area_mm2": 261.93984047531234,
+      "near_bed_area_mm2": 7.363281807967328,
+      "height_mm": 31.478982375455622
+    },
+    {
+      "tilt_x_deg": 0,
+      "downward_area_mm2": 287.4367896323113,
+      "near_bed_area_mm2": 0.0,
+      "height_mm": 35.5089111328125
+    },
+    {
+      "tilt_x_deg": 15,
+      "downward_area_mm2": 341.97604286289203,
+      "near_bed_area_mm2": 0.0,
+      "height_mm": 39.24390104069356
+    },
+    {
+      "tilt_x_deg": 30,
+      "downward_area_mm2": 362.83308507468894,
+      "near_bed_area_mm2": 0.0,
+      "height_mm": 40.47794360315453
+    },
+    {
+      "tilt_x_deg": 45,
+      "downward_area_mm2": 631.877489697436,
+      "near_bed_area_mm2": 0.0,
+      "height_mm": 39.326565505979296
+    },
+    {
+      "tilt_x_deg": 60,
+      "downward_area_mm2": 930.4044094495894,
+      "near_bed_area_mm2": 0.0,
+      "height_mm": 35.64395587167169
+    },
+    {
+      "tilt_x_deg": 75,
+      "downward_area_mm2": 1318.3052192704517,
+      "near_bed_area_mm2": 5.0207278351397475,
+      "height_mm": 30.327483283111114
+    },
+    {
+      "tilt_x_deg": 90,
+      "downward_area_mm2": 1495.1841596619768,
+      "near_bed_area_mm2": 3.1985745248863853,
+      "height_mm": 24.62436103820801
+    },
+    {
+      "tilt_x_deg": 105,
+      "downward_area_mm2": 1595.8671485676734,
+      "near_bed_area_mm2": 30.721483894206568,
+      "height_mm": 20.92051749278354
+    },
+    {
+      "tilt_x_deg": 120,
+      "downward_area_mm2": 1410.3396490598125,
+      "near_bed_area_mm2": 26.811073401866004,
+      "height_mm": 18.591857647343645
+    },
+    {
+      "tilt_x_deg": 135,
+      "downward_area_mm2": 1023.149367601676,
+      "near_bed_area_mm2": 11.051144096856456,
+      "height_mm": 22.833958134859337
+    },
+    {
+      "tilt_x_deg": 150,
+      "downward_area_mm2": 783.5121852059295,
+      "near_bed_area_mm2": 0.11875091609832958,
+      "height_mm": 26.89970292335643
+    },
+    {
+      "tilt_x_deg": 165,
+      "downward_area_mm2": 556.8569703780303,
+      "near_bed_area_mm2": 0.0,
+      "height_mm": 31.478982375455626
+    },
+    {
+      "tilt_x_deg": 180,
+      "downward_area_mm2": 427.4254900302957,
+      "near_bed_area_mm2": 0.004418214750900384,
+      "height_mm": 35.5089111328125
+    }
+  ],
+  "boolean_engine": "OpenSCAD 2021.01 CGAL; simple solid; imported mesh independently checked",
+  "manufacturing_release": false,
+  "blender_runtime": "NOT_RUN; final seats integrated offline, no runtime Boolean for chest",
+  "limitations": [
+    "No global wall thickness or exact collision / mounting trajectory certification",
+    "No Bambu Studio or physical print",
+    "Small interior indentation from D clearance envelope retained; independent panel sources do not auto-update fused output",
+    "No global self-intersection test; narrow triangles remain; visual lower base transition remains visible in flat-shaded preview.",
+    "No physical strength or print support validation."
+  ],
+  "panels": [
+    {
+      "name": "Hexagono",
+      "contour": [
+        [
+          -4.2,
+          51.8
+        ],
+        [
+          4.2,
+          51.8
+        ],
+        [
+          7.65,
+          47.0
+        ],
+        [
+          4.3,
+          40.1
+        ],
+        [
+          -4.3,
+          40.1
+        ],
+        [
+          -7.65,
+          47.0
+        ],
+        [
+          -4.2,
+          51.8
+        ]
+      ],
+      "inset": [
+        [
+          -3.918,
+          51.25
+        ],
+        [
+          3.918,
+          51.25
+        ],
+        [
+          7.012,
+          46.9453
+        ],
+        [
+          3.9556,
+          40.65
+        ],
+        [
+          -3.9556,
+          40.65
+        ],
+        [
+          -7.012,
+          46.9453
+        ],
+        [
+          -3.918,
+          51.25
+        ]
+      ],
+      "height_mm": 1.25,
+      "bevel_parameter_mm": 0.55,
+      "volume_mm3": 254.97259773308622,
+      "triangles": 1988
+    },
+    {
+      "name": "Panel_L",
+      "contour": [
+        [
+          -30.6081,
+          49.0102
+        ],
+        [
+          -30.6209,
+          49.0718
+        ],
+        [
+          -30.6455,
+          49.1506
+        ],
+        [
+          -30.6776,
+          49.2267
+        ],
+        [
+          -30.7169,
+          49.2994
+        ],
+        [
+          -30.7631,
+          49.3679
+        ],
+        [
+          -30.8157,
+          49.4315
+        ],
+        [
+          -30.8743,
+          49.4898
+        ],
+        [
+          -30.9382,
+          49.5421
+        ],
+        [
+          -31.007,
+          49.588
+        ],
+        [
+          -31.0798,
+          49.6269
+        ],
+        [
+          -31.1124,
+          49.6405
+        ],
+        [
+          -32.2,
+          51.0
+        ],
+        [
+          -32.2,
+          54.0
+        ],
+        [
+          -29.6,
+          56.7
+        ],
+        [
+          -21.0,
+          56.0
+        ],
+        [
+          -13.9,
+          53.9
+        ],
+        [
+          -10.9,
+          53.9
+        ],
+        [
+          -8.9,
+          46.1
+        ],
+        [
+          -14.7,
+          40.0
+        ],
+        [
+          -29.8,
+          48.0
+        ],
+        [
+          -30.6081,
+          49.0102
+        ]
+      ],
+      "inset": [
+        [
+          -30.7588,
+          50.0789
+        ],
+        [
+          -31.65,
+          51.1929
+        ],
+        [
+          -31.65,
+          53.7782
+        ],
+        [
+          -29.3847,
+          56.1307
+        ],
+        [
+          -21.1014,
+          55.4564
+        ],
+        [
+          -13.9796,
+          53.35
+        ],
+        [
+          -11.3268,
+          53.35
+        ],
+        [
+          -9.5084,
+          46.2583
+        ],
+        [
+          -14.8111,
+          40.6813
+        ],
+        [
+          -29.4417,
+          48.4326
+        ],
+        [
+          -30.1034,
+          49.2598
+        ],
+        [
+          -30.1284,
+          49.3399
+        ],
+        [
+          -30.1812,
+          49.4649
+        ],
+        [
+          -30.2459,
+          49.5846
+        ],
+        [
+          -30.3221,
+          49.6977
+        ],
+        [
+          -30.4089,
+          49.8026
+        ],
+        [
+          -30.5053,
+          49.8985
+        ],
+        [
+          -30.6106,
+          49.9847
+        ],
+        [
+          -30.7241,
+          50.0604
+        ],
+        [
+          -30.7588,
+          50.0789
+        ]
+      ],
+      "height_mm": 1.1,
+      "bevel_parameter_mm": 0.55,
+      "volume_mm3": 513.153194192535,
+      "triangles": 3448
+    },
+    {
+      "name": "Panel_R",
+      "contour": [
+        [
+          10.9,
+          53.9
+        ],
+        [
+          13.9,
+          53.9
+        ],
+        [
+          21.0,
+          56.0
+        ],
+        [
+          29.6,
+          56.7
+        ],
+        [
+          32.2,
+          54.0
+        ],
+        [
+          32.2,
+          51.0
+        ],
+        [
+          31.1124,
+          49.6405
+        ],
+        [
+          31.0798,
+          49.6269
+        ],
+        [
+          31.007,
+          49.588
+        ],
+        [
+          30.9382,
+          49.5421
+        ],
+        [
+          30.8743,
+          49.4898
+        ],
+        [
+          30.8157,
+          49.4315
+        ],
+        [
+          30.7631,
+          49.3679
+        ],
+        [
+          30.7169,
+          49.2994
+        ],
+        [
+          30.6776,
+          49.2267
+        ],
+        [
+          30.6455,
+          49.1506
+        ],
+        [
+          30.6209,
+          49.0718
+        ],
+        [
+          30.6081,
+          49.0102
+        ],
+        [
+          29.8,
+          48.0
+        ],
+        [
+          14.7,
+          40.0
+        ],
+        [
+          8.9,
+          46.1
+        ],
+        [
+          10.9,
+          53.9
+        ]
+      ],
+      "inset": [
+        [
+          11.3268,
+          53.35
+        ],
+        [
+          13.9796,
+          53.35
+        ],
+        [
+          21.1014,
+          55.4564
+        ],
+        [
+          29.3847,
+          56.1307
+        ],
+        [
+          31.65,
+          53.7782
+        ],
+        [
+          31.65,
+          51.1929
+        ],
+        [
+          30.7588,
+          50.0789
+        ],
+        [
+          30.7241,
+          50.0604
+        ],
+        [
+          30.6106,
+          49.9847
+        ],
+        [
+          30.5053,
+          49.8985
+        ],
+        [
+          30.4089,
+          49.8026
+        ],
+        [
+          30.3221,
+          49.6977
+        ],
+        [
+          30.2459,
+          49.5846
+        ],
+        [
+          30.1812,
+          49.4649
+        ],
+        [
+          30.1284,
+          49.3399
+        ],
+        [
+          30.1034,
+          49.2598
+        ],
+        [
+          29.4417,
+          48.4326
+        ],
+        [
+          14.8111,
+          40.6813
+        ],
+        [
+          9.5084,
+          46.2583
+        ],
+        [
+          11.3268,
+          53.35
+        ]
+      ],
+      "height_mm": 1.1,
+      "bevel_parameter_mm": 0.55,
+      "volume_mm3": 513.2214394735535,
+      "triangles": 3448
+    },
+    {
+      "name": "Placa_inferior",
+      "contour": [
+        [
+          -12.3,
+          34.1
+        ],
+        [
+          12.3,
+          34.1
+        ],
+        [
+          14.5,
+          32.0
+        ],
+        [
+          11.6,
+          29.8
+        ],
+        [
+          -11.6,
+          29.8
+        ],
+        [
+          -14.5,
+          32.0
+        ],
+        [
+          -12.3,
+          34.1
+        ]
+      ],
+      "inset": [
+        [
+          -12.0997,
+          33.6
+        ],
+        [
+          12.0997,
+          33.6
+        ],
+        [
+          13.7302,
+          32.0436
+        ],
+        [
+          11.4318,
+          30.3
+        ],
+        [
+          -11.4318,
+          30.3
+        ],
+        [
+          -13.7302,
+          32.0436
+        ],
+        [
+          -12.0997,
+          33.6
+        ]
+      ],
+      "height_mm": 0.85,
+      "bevel_parameter_mm": 0.5,
+      "volume_mm3": 169.33455205635212,
+      "triangles": 1984
+    },
+    {
+      "name": "Banda",
+      "contour": [
+        [
+          -15.3,
+          37.2
+        ],
+        [
+          -10.8,
+          36.6
+        ],
+        [
+          10.8,
+          36.6
+        ],
+        [
+          15.3,
+          37.2
+        ],
+        [
+          23.1,
+          41.6
+        ],
+        [
+          29.5,
+          45.0
+        ],
+        [
+          28.6496,
+          43.5493
+        ],
+        [
+          28.6385,
+          43.5417
+        ],
+        [
+          28.5755,
+          43.4892
+        ],
+        [
+          28.5179,
+          43.4309
+        ],
+        [
+          28.4662,
+          43.3673
+        ],
+        [
+          28.4208,
+          43.2991
+        ],
+        [
+          28.3822,
+          43.2268
+        ],
+        [
+          28.3508,
+          43.1511
+        ],
+        [
+          28.3268,
+          43.0727
+        ],
+        [
+          28.3105,
+          42.9924
+        ],
+        [
+          28.3077,
+          42.9661
+        ],
+        [
+          27.8,
+          42.1
+        ],
+        [
+          21.1,
+          38.0
+        ],
+        [
+          13.9,
+          35.1
+        ],
+        [
+          -13.9,
+          35.1
+        ],
+        [
+          -21.1,
+          38.0
+        ],
+        [
+          -27.8,
+          42.1
+        ],
+        [
+          -28.3077,
+          42.9661
+        ],
+        [
+          -28.3105,
+          42.9924
+        ],
+        [
+          -28.3268,
+          43.0727
+        ],
+        [
+          -28.3508,
+          43.1511
+        ],
+        [
+          -28.3822,
+          43.2268
+        ],
+        [
+          -28.4208,
+          43.2991
+        ],
+        [
+          -28.4662,
+          43.3673
+        ],
+        [
+          -28.5179,
+          43.4309
+        ],
+        [
+          -28.5755,
+          43.4892
+        ],
+        [
+          -28.6385,
+          43.5417
+        ],
+        [
+          -28.6496,
+          43.5493
+        ],
+        [
+          -29.5,
+          45.0
+        ],
+        [
+          -23.1,
+          41.6
+        ],
+        [
+          -15.3,
+          37.2
+        ]
+      ],
+      "inset": [
+        [
+          -28.3184,
+          43.8347
+        ],
+        [
+          -28.3616,
+          43.9083
+        ],
+        [
+          -23.3065,
+          41.2228
+        ],
+        [
+          -15.439,
+          36.7847
+        ],
+        [
+          -10.8285,
+          36.17
+        ],
+        [
+          10.8285,
+          36.17
+        ],
+        [
+          15.439,
+          36.7847
+        ],
+        [
+          23.3065,
+          41.2228
+        ],
+        [
+          28.3616,
+          43.9083
+        ],
+        [
+          28.3184,
+          43.8347
+        ],
+        [
+          28.2842,
+          43.8062
+        ],
+        [
+          28.1974,
+          43.7183
+        ],
+        [
+          28.1196,
+          43.6226
+        ],
+        [
+          28.0513,
+          43.52
+        ],
+        [
+          27.993,
+          43.4109
+        ],
+        [
+          27.9457,
+          43.2967
+        ],
+        [
+          27.9095,
+          43.1787
+        ],
+        [
+          27.8967,
+          43.1153
+        ],
+        [
+          27.4836,
+          42.4105
+        ],
+        [
+          20.9061,
+          38.3855
+        ],
+        [
+          13.8167,
+          35.53
+        ],
+        [
+          -13.8167,
+          35.53
+        ],
+        [
+          -20.9061,
+          38.3855
+        ],
+        [
+          -27.4836,
+          42.4105
+        ],
+        [
+          -27.8967,
+          43.1153
+        ],
+        [
+          -27.9095,
+          43.1787
+        ],
+        [
+          -27.9457,
+          43.2967
+        ],
+        [
+          -27.993,
+          43.4109
+        ],
+        [
+          -28.0513,
+          43.52
+        ],
+        [
+          -28.1196,
+          43.6226
+        ],
+        [
+          -28.1974,
+          43.7183
+        ],
+        [
+          -28.2842,
+          43.8062
+        ],
+        [
+          -28.3184,
+          43.8347
+        ]
+      ],
+      "height_mm": 0.65,
+      "bevel_parameter_mm": 0.43,
+      "volume_mm3": 142.78449011385374,
+      "triangles": 3036
+    }
+  ],
+  "minimum_panel_gap_parameter_mm": 1.0,
+  "old_band_plate_overlap_parameter_mm2": 37.20797483107885,
+  "interior_source_vertices_exactly_preserved": 3825,
+  "rim_source_segments_preserved": 354,
+  "cleanup_merge_tolerance_mm": 2e-05,
+  "lower_exterior_max_radial_addition_mm": 1.058084
+}

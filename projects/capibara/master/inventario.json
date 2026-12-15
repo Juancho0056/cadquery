@@ -1,0 +1,1704 @@
+{
+  "source": "iron-capybara20260522-1-cunrxw(1).zip",
+  "plates": [
+    {
+      "plate": 1,
+      "source": "zizu132/iron-capybara/1.stl.stl",
+      "triangles": 221632,
+      "components": 4,
+      "sha256": "68b45354f76e06ffcee2253fe022710b0fe6b096ebbc2d0a848fafbc9f9e8004"
+    },
+    {
+      "plate": 2,
+      "source": "zizu132/iron-capybara/2 .stl(1).stl",
+      "triangles": 1133844,
+      "components": 8,
+      "sha256": "9738c660a6aef98d3421b5836dda9702bdb16c639c86ff83a67eee46b7c9647f"
+    },
+    {
+      "plate": 3,
+      "source": "zizu132/iron-capybara/3.stl.stl",
+      "triangles": 145610,
+      "components": 4,
+      "sha256": "39b32db092ee57026ee9afb2c26767c77c5019a48d42dab5ee6c46a45ad61a23"
+    },
+    {
+      "plate": 4,
+      "source": "zizu132/iron-capybara/4.stl(1).stl",
+      "triangles": 74398,
+      "components": 14,
+      "sha256": "b8b9826fc3543f3dff1b5eebb5bdebac1707a834e881731e9abc81c77238003c"
+    },
+    {
+      "plate": 5,
+      "source": "zizu132/iron-capybara/5.stl.stl",
+      "triangles": 242722,
+      "components": 4,
+      "sha256": "a3f573df110cc92044a700ffc29666858206c5ce33907197f9133178540cc553"
+    },
+    {
+      "plate": 6,
+      "source": "zizu132/iron-capybara/6.stl(1).stl",
+      "triangles": 177692,
+      "components": 8,
+      "sha256": "97da27707b36411ca9af74db5c7469e657a36b94f80625d75d7be32d387f20fd"
+    },
+    {
+      "plate": 7,
+      "source": "zizu132/iron-capybara/7.stl.stl",
+      "triangles": 511628,
+      "components": 2,
+      "sha256": "3328ed16d27d52138eb4ed0c19a36e03935e0d498f08356d296ef1dfe24dee3a"
+    },
+    {
+      "plate": 8,
+      "source": "zizu132/iron-capybara/8.stl.stl",
+      "triangles": 485740,
+      "components": 12,
+      "sha256": "c0c3878c530a0234614b0bfb3672cea86756b5622b423432eea5f6901bab1ac3"
+    }
+  ],
+  "components": [
+    {
+      "id": "P01_01",
+      "plate": 1,
+      "component": 1,
+      "source": "zizu132/iron-capybara/1.stl.stl",
+      "vertices": 70145,
+      "triangles": 140302,
+      "min_mm": [
+        117.74576568603516,
+        109.36712646484375,
+        2.589609146118164
+      ],
+      "max_mm": [
+        188.87574768066406,
+        163.11514282226562,
+        50.33361053466797
+      ],
+      "dimensions_mm": [
+        71.1299819946289,
+        53.748016357421875,
+        47.74400329589844
+      ],
+      "file": "P01_01.npz",
+      "sha256": "b64c4f6a450b0ec0f651cbefd7ee7a3b1e543072e26a3663243caf1e70c153ac",
+      "geometry_exact": true,
+      "name": "P01_01_Casco_principal",
+      "identification": "provisional",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P01_02",
+      "plate": 1,
+      "component": 2,
+      "source": "zizu132/iron-capybara/1.stl.stl",
+      "vertices": 29470,
+      "triangles": 59026,
+      "min_mm": [
+        48.62974548339844,
+        113.05111694335938,
+        2.589609146118164
+      ],
+      "max_mm": [
+        83.0677490234375,
+        162.51712036132812,
+        39.093605041503906
+      ],
+      "dimensions_mm": [
+        34.43800354003906,
+        49.46600341796875,
+        36.503997802734375
+      ],
+      "file": "P01_02.npz",
+      "sha256": "0e52d185aad9b299b6ccd494f2e99d8ab6c51fca98341de8b6ef9f94ee29e351",
+      "geometry_exact": true,
+      "name": "P01_02_Mascara_casco",
+      "identification": "provisional",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P01_03",
+      "plate": 1,
+      "component": 3,
+      "source": "zizu132/iron-capybara/1.stl.stl",
+      "vertices": 5578,
+      "triangles": 11152,
+      "min_mm": [
+        175.81643676757812,
+        38.53033447265625,
+        3.446249008178711
+      ],
+      "max_mm": [
+        188.7100830078125,
+        51.388885498046875,
+        6.476312637329102
+      ],
+      "dimensions_mm": [
+        12.893646240234375,
+        12.858551025390625,
+        3.0300636291503906
+      ],
+      "file": "P01_03.npz",
+      "sha256": "aa8c2809a3ca2d42f91518c19049ab1af294448f6268ec77528a5ff8585c5a44",
+      "geometry_exact": true,
+      "name": "P01_03_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P01_04",
+      "plate": 1,
+      "component": 4,
+      "source": "zizu132/iron-capybara/1.stl.stl",
+      "vertices": 5578,
+      "triangles": 11152,
+      "min_mm": [
+        141.89193725585938,
+        48.56422424316406,
+        3.446249008178711
+      ],
+      "max_mm": [
+        154.8189697265625,
+        61.462493896484375,
+        6.478288650512695
+      ],
+      "dimensions_mm": [
+        12.927032470703125,
+        12.898269653320312,
+        3.0320396423339844
+      ],
+      "file": "P01_04.npz",
+      "sha256": "9144567ed3346f2e07cf6c84884922bf4f37a25cb49aba9238bb62207f3ce341",
+      "geometry_exact": true,
+      "name": "P01_04_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P02_01",
+      "plate": 2,
+      "component": 1,
+      "source": "zizu132/iron-capybara/2 .stl(1).stl",
+      "vertices": 383170,
+      "triangles": 768604,
+      "min_mm": [
+        127.28846740722656,
+        125.95782470703125,
+        2.9205055236816406
+      ],
+      "max_mm": [
+        147.64047241210938,
+        148.5838165283203,
+        24.862504959106445
+      ],
+      "dimensions_mm": [
+        20.352005004882812,
+        22.625991821289062,
+        21.941999435424805
+      ],
+      "file": "P02_01.npz",
+      "sha256": "37a82bc935f68d9322e6784a12d9b018ed0d20b366b698de1e98bb62b325c650",
+      "geometry_exact": true,
+      "name": "P02_01_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P02_02",
+      "plate": 2,
+      "component": 2,
+      "source": "zizu132/iron-capybara/2 .stl(1).stl",
+      "vertices": 132851,
+      "triangles": 265786,
+      "min_mm": [
+        106.39646911621094,
+        97.82582092285156,
+        2.9205055236816406
+      ],
+      "max_mm": [
+        120.90646362304688,
+        110.56982421875,
+        16.230504989624023
+      ],
+      "dimensions_mm": [
+        14.509994506835938,
+        12.744003295898438,
+        13.309999465942383
+      ],
+      "file": "P02_02.npz",
+      "sha256": "9895a051dae8bd89233df0574b40be1e267274fc70084c420d84787d0beb627c",
+      "geometry_exact": true,
+      "name": "P02_02_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P02_03",
+      "plate": 2,
+      "component": 3,
+      "source": "zizu132/iron-capybara/2 .stl(1).stl",
+      "vertices": 26459,
+      "triangles": 52964,
+      "min_mm": [
+        89.75447082519531,
+        131.9898223876953,
+        2.9205055236816406
+      ],
+      "max_mm": [
+        101.02847290039062,
+        148.60581970214844,
+        16.51050567626953
+      ],
+      "dimensions_mm": [
+        11.274002075195312,
+        16.615997314453125,
+        13.59000015258789
+      ],
+      "file": "P02_03.npz",
+      "sha256": "76715c185cb5f5f4d307218d8c57a52fab67e80b97d3d0376839341e0701106a",
+      "geometry_exact": true,
+      "name": "P02_03_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P02_04",
+      "plate": 2,
+      "component": 4,
+      "source": "zizu132/iron-capybara/2 .stl(1).stl",
+      "vertices": 8216,
+      "triangles": 16438,
+      "min_mm": [
+        74.58247375488281,
+        98.84982299804688,
+        2.9205055236816406
+      ],
+      "max_mm": [
+        84.46246337890625,
+        112.13182067871094,
+        7.994505405426025
+      ],
+      "dimensions_mm": [
+        9.879989624023438,
+        13.281997680664062,
+        5.073999881744385
+      ],
+      "file": "P02_04.npz",
+      "sha256": "6f59bce19b355f2c846717dd3fa0e29e222ed53a3b68559aef026ea6c997f155",
+      "geometry_exact": true,
+      "name": "P02_04_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P02_05",
+      "plate": 2,
+      "component": 5,
+      "source": "zizu132/iron-capybara/2 .stl(1).stl",
+      "vertices": 4354,
+      "triangles": 8704,
+      "min_mm": [
+        62.27647018432617,
+        132.60182189941406,
+        2.9205055236816406
+      ],
+      "max_mm": [
+        66.30447387695312,
+        136.62982177734375,
+        4.31850528717041
+      ],
+      "dimensions_mm": [
+        4.028003692626953,
+        4.0279998779296875,
+        1.3979997634887695
+      ],
+      "file": "P02_05.npz",
+      "sha256": "6413250f059ac77a7fc27d4432ea804e636050c8017b061afe66f1b57567a1f3",
+      "geometry_exact": true,
+      "name": "P02_05_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P02_06",
+      "plate": 2,
+      "component": 6,
+      "source": "zizu132/iron-capybara/2 .stl(1).stl",
+      "vertices": 4354,
+      "triangles": 8704,
+      "min_mm": [
+        93.05447387695312,
+        74.68382263183594,
+        2.9205055236816406
+      ],
+      "max_mm": [
+        97.08447265625,
+        78.7158203125,
+        4.31850528717041
+      ],
+      "dimensions_mm": [
+        4.029998779296875,
+        4.0319976806640625,
+        1.3979997634887695
+      ],
+      "file": "P02_06.npz",
+      "sha256": "845db4530eaaa70803a6dcf2710974c8bbdd080726f4e3d34260bef96fd23c3b",
+      "geometry_exact": true,
+      "name": "P02_06_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P02_07",
+      "plate": 2,
+      "component": 7,
+      "source": "zizu132/iron-capybara/2 .stl(1).stl",
+      "vertices": 3112,
+      "triangles": 6422,
+      "min_mm": [
+        122.28846740722656,
+        71.77781677246094,
+        2.9205055236816406
+      ],
+      "max_mm": [
+        125.70046997070312,
+        74.84982299804688,
+        5.142505645751953
+      ],
+      "dimensions_mm": [
+        3.4120025634765625,
+        3.0720062255859375,
+        2.2220001220703125
+      ],
+      "file": "P02_07.npz",
+      "sha256": "493004fc2f459a02db111a0d0201bbc80bc77eee2ec7d0a46ee81f6b9711d72d",
+      "geometry_exact": true,
+      "name": "P02_07_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P02_08",
+      "plate": 2,
+      "component": 8,
+      "source": "zizu132/iron-capybara/2 .stl(1).stl",
+      "vertices": 3032,
+      "triangles": 6222,
+      "min_mm": [
+        142.67247009277344,
+        89.48182678222656,
+        2.9205055236816406
+      ],
+      "max_mm": [
+        147.08047485351562,
+        93.29981994628906,
+        5.140504837036133
+      ],
+      "dimensions_mm": [
+        4.4080047607421875,
+        3.8179931640625,
+        2.219999313354492
+      ],
+      "file": "P02_08.npz",
+      "sha256": "2a96999990a6e53cc8d6566914a9e75c05daab479612de76c6f3fd9b103acc4b",
+      "geometry_exact": true,
+      "name": "P02_08_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P03_01",
+      "plate": 3,
+      "component": 1,
+      "source": "zizu132/iron-capybara/3.stl.stl",
+      "vertices": 51152,
+      "triangles": 102468,
+      "min_mm": [
+        98.30281066894531,
+        99.20844268798828,
+        3.971311569213867
+      ],
+      "max_mm": [
+        160.29481506347656,
+        121.46644592285156,
+        37.441314697265625
+      ],
+      "dimensions_mm": [
+        61.99200439453125,
+        22.25800323486328,
+        33.470001220703125
+      ],
+      "file": "P03_01.npz",
+      "sha256": "18fbfb46d3a75ede19e00c2ef572ea151355eb3c49f35be96cb81d4285fbb28b",
+      "geometry_exact": true,
+      "name": "P03_01_Pechera_original",
+      "identification": "provisional",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P03_02",
+      "plate": 3,
+      "component": 2,
+      "source": "zizu132/iron-capybara/3.stl.stl",
+      "vertices": 17402,
+      "triangles": 34936,
+      "min_mm": [
+        92.60881042480469,
+        159.82249450683594,
+        3.971311569213867
+      ],
+      "max_mm": [
+        157.29881286621094,
+        209.9445343017578,
+        19.1113224029541
+      ],
+      "dimensions_mm": [
+        64.69000244140625,
+        50.122039794921875,
+        15.140010833740234
+      ],
+      "file": "P03_02.npz",
+      "sha256": "235ff36c512b63fc7710d5d9decbad5d8bceda5a1e39489f26bae54eff65a373",
+      "geometry_exact": true,
+      "name": "P03_02_Espalda_original",
+      "identification": "provisional",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P03_03",
+      "plate": 3,
+      "component": 3,
+      "source": "zizu132/iron-capybara/3.stl.stl",
+      "vertices": 2054,
+      "triangles": 4106,
+      "min_mm": [
+        140.4588165283203,
+        166.6504364013672,
+        6.355312347412109
+      ],
+      "max_mm": [
+        154.26881408691406,
+        195.03244018554688,
+        15.929322242736816
+      ],
+      "dimensions_mm": [
+        13.80999755859375,
+        28.382003784179688,
+        9.574009895324707
+      ],
+      "file": "P03_03.npz",
+      "sha256": "63ac5c16ef845406b1d4db0705b08469b4df7b352f0cc1e43fa4871ce8f1eb06",
+      "geometry_exact": true,
+      "name": "P03_03_Lateral_torso_A",
+      "identification": "provisional",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P03_04",
+      "plate": 3,
+      "component": 4,
+      "source": "zizu132/iron-capybara/3.stl.stl",
+      "vertices": 2052,
+      "triangles": 4100,
+      "min_mm": [
+        95.63880920410156,
+        166.6504364013672,
+        6.355312347412109
+      ],
+      "max_mm": [
+        109.44880676269531,
+        195.03244018554688,
+        15.929322242736816
+      ],
+      "dimensions_mm": [
+        13.80999755859375,
+        28.382003784179688,
+        9.574009895324707
+      ],
+      "file": "P03_04.npz",
+      "sha256": "954bfb8346393e556065e2b43673dd588545935e47ddeb30220ee2ccb4c47431",
+      "geometry_exact": true,
+      "name": "P03_04_Lateral_torso_B",
+      "identification": "provisional",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P04_01",
+      "plate": 4,
+      "component": 1,
+      "source": "zizu132/iron-capybara/4.stl(1).stl",
+      "vertices": 16126,
+      "triangles": 32262,
+      "min_mm": [
+        131.80540466308594,
+        122.75845336914062,
+        28.414833068847656
+      ],
+      "max_mm": [
+        143.26339721679688,
+        134.16445922851562,
+        39.5428352355957
+      ],
+      "dimensions_mm": [
+        11.457992553710938,
+        11.406005859375,
+        11.128002166748047
+      ],
+      "file": "P04_01.npz",
+      "sha256": "698b55685aaa20764a8771417e3b52d98928580c95bc7158293ee5665bc8b95e",
+      "geometry_exact": true,
+      "name": "P04_01_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P04_02",
+      "plate": 4,
+      "component": 2,
+      "source": "zizu132/iron-capybara/4.stl(1).stl",
+      "vertices": 11446,
+      "triangles": 22916,
+      "min_mm": [
+        136.19139099121094,
+        173.92245483398438,
+        28.414833068847656
+      ],
+      "max_mm": [
+        151.01939392089844,
+        188.9724578857422,
+        51.48683547973633
+      ],
+      "dimensions_mm": [
+        14.8280029296875,
+        15.050003051757812,
+        23.072002410888672
+      ],
+      "file": "P04_02.npz",
+      "sha256": "85f445bf936b1ccbf5e5fd01fd9618c575792a4e757f6147fe131a99ca1053a0",
+      "geometry_exact": true,
+      "name": "P04_02_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P04_03",
+      "plate": 4,
+      "component": 3,
+      "source": "zizu132/iron-capybara/4.stl(1).stl",
+      "vertices": 3420,
+      "triangles": 6836,
+      "min_mm": [
+        90.725341796875,
+        3.3424530029296875,
+        28.414833068847656
+      ],
+      "max_mm": [
+        105.63539123535156,
+        45.26445007324219,
+        102.96283721923828
+      ],
+      "dimensions_mm": [
+        14.910049438476562,
+        41.9219970703125,
+        74.54800415039062
+      ],
+      "file": "P04_03.npz",
+      "sha256": "2ff07c2ff9932652595788b9165b0e4ee4d2d5192ae4bdeedf51090aefb1d8fc",
+      "geometry_exact": true,
+      "name": "P04_03_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P04_04",
+      "plate": 4,
+      "component": 4,
+      "source": "zizu132/iron-capybara/4.stl(1).stl",
+      "vertices": 2606,
+      "triangles": 5222,
+      "min_mm": [
+        10.247299194335938,
+        43.87644958496094,
+        28.414833068847656
+      ],
+      "max_mm": [
+        67.22740173339844,
+        76.63045501708984,
+        57.860862731933594
+      ],
+      "dimensions_mm": [
+        56.9801025390625,
+        32.754005432128906,
+        29.446029663085938
+      ],
+      "file": "P04_04.npz",
+      "sha256": "ccc87d8901030fb7af3cfdac0d331851e4739cb93d03a610c3fa67c560fb22cf",
+      "geometry_exact": true,
+      "name": "P04_04_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P04_05",
+      "plate": 4,
+      "component": 5,
+      "source": "zizu132/iron-capybara/4.stl(1).stl",
+      "vertices": 890,
+      "triangles": 1776,
+      "min_mm": [
+        134.0854034423828,
+        120.57044982910156,
+        33.16283416748047
+      ],
+      "max_mm": [
+        156.5614013671875,
+        137.13645935058594,
+        57.368865966796875
+      ],
+      "dimensions_mm": [
+        22.475997924804688,
+        16.566009521484375,
+        24.206031799316406
+      ],
+      "file": "P04_05.npz",
+      "sha256": "0931f971e944221a368dc8dbec378b166d3f8ed601072a4af78db7016d59e8f8",
+      "geometry_exact": true,
+      "name": "P04_05_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P04_06",
+      "plate": 4,
+      "component": 6,
+      "source": "zizu132/iron-capybara/4.stl(1).stl",
+      "vertices": 725,
+      "triangles": 1648,
+      "min_mm": [
+        119.97340393066406,
+        85.28245544433594,
+        28.414833068847656
+      ],
+      "max_mm": [
+        126.181396484375,
+        91.44844055175781,
+        46.52883529663086
+      ],
+      "dimensions_mm": [
+        6.2079925537109375,
+        6.165985107421875,
+        18.114002227783203
+      ],
+      "file": "P04_06.npz",
+      "sha256": "7faa4420d84a2719aba8d393b0993d4abacd1e8255bde38a4d74df12b69af426",
+      "geometry_exact": true,
+      "name": "P04_06_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P04_07",
+      "plate": 4,
+      "component": 7,
+      "source": "zizu132/iron-capybara/4.stl(1).stl",
+      "vertices": 609,
+      "triangles": 1314,
+      "min_mm": [
+        136.67739868164062,
+        84.33245086669922,
+        28.414833068847656
+      ],
+      "max_mm": [
+        142.8874053955078,
+        90.49844360351562,
+        46.494834899902344
+      ],
+      "dimensions_mm": [
+        6.2100067138671875,
+        6.165992736816406,
+        18.080001831054688
+      ],
+      "file": "P04_07.npz",
+      "sha256": "a83a5aa5cb4ab31c20021568642e3d262e628d0daa8481659e667bbc7313f026",
+      "geometry_exact": true,
+      "name": "P04_07_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P04_08",
+      "plate": 4,
+      "component": 8,
+      "source": "zizu132/iron-capybara/4.stl(1).stl",
+      "vertices": 609,
+      "triangles": 1312,
+      "min_mm": [
+        156.65939331054688,
+        86.08245086669922,
+        28.414833068847656
+      ],
+      "max_mm": [
+        162.87139892578125,
+        92.24644470214844,
+        46.494834899902344
+      ],
+      "dimensions_mm": [
+        6.212005615234375,
+        6.163993835449219,
+        18.080001831054688
+      ],
+      "file": "P04_08.npz",
+      "sha256": "0b5be6ef46c98e9a40af5fe1a560ae0197b17bcd3bcd2656a53fd5431540a7be",
+      "geometry_exact": true,
+      "name": "P04_08_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P04_09",
+      "plate": 4,
+      "component": 9,
+      "source": "zizu132/iron-capybara/4.stl(1).stl",
+      "vertices": 464,
+      "triangles": 924,
+      "min_mm": [
+        5.453399658203125,
+        104.05644226074219,
+        28.414833068847656
+      ],
+      "max_mm": [
+        73.08940124511719,
+        141.9464569091797,
+        31.304832458496094
+      ],
+      "dimensions_mm": [
+        67.63600158691406,
+        37.8900146484375,
+        2.8899993896484375
+      ],
+      "file": "P04_09.npz",
+      "sha256": "4e2160cf884d5b24e8fc77af60a82de9074a2157c3a1cbee8b8672f1e960abd9",
+      "geometry_exact": true,
+      "name": "P04_09_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P04_10",
+      "plate": 4,
+      "component": 10,
+      "source": "zizu132/iron-capybara/4.stl(1).stl",
+      "vertices": 40,
+      "triangles": 76,
+      "min_mm": [
+        15.115402221679688,
+        150.42445373535156,
+        28.414833068847656
+      ],
+      "max_mm": [
+        73.61940002441406,
+        160.66246032714844,
+        29.302833557128906
+      ],
+      "dimensions_mm": [
+        58.503997802734375,
+        10.238006591796875,
+        0.88800048828125
+      ],
+      "file": "P04_10.npz",
+      "sha256": "082ed633b710217b4d4fc8abd8888b706e1ff11cd0cd5fd7341bc295ae257490",
+      "geometry_exact": true,
+      "name": "P04_10_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P04_11",
+      "plate": 4,
+      "component": 11,
+      "source": "zizu132/iron-capybara/4.stl(1).stl",
+      "vertices": 40,
+      "triangles": 76,
+      "min_mm": [
+        15.115402221679688,
+        173.11045837402344,
+        28.414833068847656
+      ],
+      "max_mm": [
+        73.61940002441406,
+        183.34844970703125,
+        29.302833557128906
+      ],
+      "dimensions_mm": [
+        58.503997802734375,
+        10.237991333007812,
+        0.88800048828125
+      ],
+      "file": "P04_11.npz",
+      "sha256": "0506f9846e511bafb34d45e4a8881e012846a342c3346125d8bd7ada9ddb353f",
+      "geometry_exact": true,
+      "name": "P04_11_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P04_12",
+      "plate": 4,
+      "component": 12,
+      "source": "zizu132/iron-capybara/4.stl(1).stl",
+      "vertices": 8,
+      "triangles": 12,
+      "min_mm": [
+        23.115402221679688,
+        149.6604461669922,
+        28.414833068847656
+      ],
+      "max_mm": [
+        39.33540344238281,
+        154.4064483642578,
+        30.132835388183594
+      ],
+      "dimensions_mm": [
+        16.220001220703125,
+        4.746002197265625,
+        1.7180023193359375
+      ],
+      "file": "P04_12.npz",
+      "sha256": "e07c41a979028553bf4978fbb84c30feae67c2a8d2439e85200862ecb0539475",
+      "geometry_exact": true,
+      "name": "P04_12_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P04_13",
+      "plate": 4,
+      "component": 13,
+      "source": "zizu132/iron-capybara/4.stl(1).stl",
+      "vertices": 8,
+      "triangles": 12,
+      "min_mm": [
+        23.115402221679688,
+        180.43844604492188,
+        28.414833068847656
+      ],
+      "max_mm": [
+        39.33540344238281,
+        185.1824493408203,
+        30.132835388183594
+      ],
+      "dimensions_mm": [
+        16.220001220703125,
+        4.7440032958984375,
+        1.7180023193359375
+      ],
+      "file": "P04_13.npz",
+      "sha256": "356bb6ccff7f9cee3e921ffbc0775ef0376d21c30698a0088cecc54294ddfd44",
+      "geometry_exact": true,
+      "name": "P04_13_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P04_14",
+      "plate": 4,
+      "component": 14,
+      "source": "zizu132/iron-capybara/4.stl(1).stl",
+      "vertices": 8,
+      "triangles": 12,
+      "min_mm": [
+        6.8354034423828125,
+        161.3684539794922,
+        28.414833068847656
+      ],
+      "max_mm": [
+        12.137298583984375,
+        173.59445190429688,
+        30.132835388183594
+      ],
+      "dimensions_mm": [
+        5.3018951416015625,
+        12.225997924804688,
+        1.7180023193359375
+      ],
+      "file": "P04_14.npz",
+      "sha256": "db7dd5b9a493ccff40b432e7a63680fe0f1d5b85d7594b8e3775398b0bd3a223",
+      "geometry_exact": true,
+      "name": "P04_14_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P05_01",
+      "plate": 5,
+      "component": 1,
+      "source": "zizu132/iron-capybara/5.stl.stl",
+      "vertices": 104976,
+      "triangles": 210026,
+      "min_mm": [
+        92.5715103149414,
+        84.20161437988281,
+        2.6087474822998047
+      ],
+      "max_mm": [
+        162.34750366210938,
+        153.94761657714844,
+        22.860736846923828
+      ],
+      "dimensions_mm": [
+        69.77599334716797,
+        69.74600219726562,
+        20.251989364624023
+      ],
+      "file": "P05_01.npz",
+      "sha256": "cf4019fe13c06fe45617dce9e3cfb8a9ab932ae2ea0b19bedce5fcbd23010e6a",
+      "geometry_exact": true,
+      "name": "P05_01_Correa_armadura_inferior",
+      "identification": "provisional",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P05_02",
+      "plate": 5,
+      "component": 2,
+      "source": "zizu132/iron-capybara/5.stl.stl",
+      "vertices": 7745,
+      "triangles": 15580,
+      "min_mm": [
+        94.06350708007812,
+        188.2896270751953,
+        2.6087474822998047
+      ],
+      "max_mm": [
+        127.42750549316406,
+        244.9196319580078,
+        31.332746505737305
+      ],
+      "dimensions_mm": [
+        33.36399841308594,
+        56.6300048828125,
+        28.7239990234375
+      ],
+      "file": "P05_02.npz",
+      "sha256": "b0ea5f6c8c16b9dc997e696c2b5bdb66315c589bebb7f608fd518cc0bd725b94",
+      "geometry_exact": true,
+      "name": "P05_02_Armadura_inferior_A",
+      "identification": "provisional",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P05_03",
+      "plate": 5,
+      "component": 3,
+      "source": "zizu132/iron-capybara/5.stl.stl",
+      "vertices": 7709,
+      "triangles": 15500,
+      "min_mm": [
+        128.97750854492188,
+        188.2896270751953,
+        2.6087474822998047
+      ],
+      "max_mm": [
+        162.3415069580078,
+        244.9196319580078,
+        31.332746505737305
+      ],
+      "dimensions_mm": [
+        33.36399841308594,
+        56.6300048828125,
+        28.7239990234375
+      ],
+      "file": "P05_03.npz",
+      "sha256": "16ac7bb4c01efac79b053d3ed742f525c03995bf1ba4d2e0f2c2348e50feeca6",
+      "geometry_exact": true,
+      "name": "P05_03_Armadura_inferior_B",
+      "identification": "provisional",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P05_04",
+      "plate": 5,
+      "component": 4,
+      "source": "zizu132/iron-capybara/5.stl.stl",
+      "vertices": 797,
+      "triangles": 1616,
+      "min_mm": [
+        189.58151245117188,
+        165.76763916015625,
+        2.6087474822998047
+      ],
+      "max_mm": [
+        205.77151489257812,
+        172.8356475830078,
+        9.282736778259277
+      ],
+      "dimensions_mm": [
+        16.19000244140625,
+        7.0680084228515625,
+        6.673989295959473
+      ],
+      "file": "P05_04.npz",
+      "sha256": "a3867136d61319aaf879cd7d55af5193a39be67ba2808f3e2949ca73ef92b698",
+      "geometry_exact": true,
+      "name": "P05_04_Pieza_trasera_pequena_CANDIDATA",
+      "identification": "provisional",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P06_01",
+      "plate": 6,
+      "component": 1,
+      "source": "zizu132/iron-capybara/6.stl(1).stl",
+      "vertices": 19159,
+      "triangles": 38422,
+      "min_mm": [
+        94.3804702758789,
+        163.37020874023438,
+        3.266857624053955
+      ],
+      "max_mm": [
+        118.41648864746094,
+        193.95022583007812,
+        29.7088565826416
+      ],
+      "dimensions_mm": [
+        24.03601837158203,
+        30.58001708984375,
+        26.441999435424805
+      ],
+      "file": "P06_01.npz",
+      "sha256": "5472a856a37cf201f95d51bd2a53b5d12c4c4773a96c5ce19d85c532ab39e89a",
+      "geometry_exact": true,
+      "name": "P06_01_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P06_02",
+      "plate": 6,
+      "component": 2,
+      "source": "zizu132/iron-capybara/6.stl(1).stl",
+      "vertices": 19143,
+      "triangles": 38372,
+      "min_mm": [
+        132.36248779296875,
+        163.6022186279297,
+        3.266857624053955
+      ],
+      "max_mm": [
+        156.40048217773438,
+        194.18020629882812,
+        29.7088565826416
+      ],
+      "dimensions_mm": [
+        24.037994384765625,
+        30.577987670898438,
+        26.441999435424805
+      ],
+      "file": "P06_02.npz",
+      "sha256": "398c3f846ebbbc1fc8937eb727b2fe14fefb72f2fdff74f397ade5ecb38649d5",
+      "geometry_exact": true,
+      "name": "P06_02_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P06_03",
+      "plate": 6,
+      "component": 3,
+      "source": "zizu132/iron-capybara/6.stl(1).stl",
+      "vertices": 15118,
+      "triangles": 30292,
+      "min_mm": [
+        137.13848876953125,
+        63.20820999145508,
+        3.266857624053955
+      ],
+      "max_mm": [
+        161.178466796875,
+        86.13821411132812,
+        23.764877319335938
+      ],
+      "dimensions_mm": [
+        24.03997802734375,
+        22.930004119873047,
+        20.49802017211914
+      ],
+      "file": "P06_03.npz",
+      "sha256": "3c0a33ba6e62c8d758510e2933f568a84c0188bc85ef1fe525e279955489f395",
+      "geometry_exact": true,
+      "name": "P06_03_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P06_04",
+      "plate": 6,
+      "component": 4,
+      "source": "zizu132/iron-capybara/6.stl(1).stl",
+      "vertices": 15111,
+      "triangles": 30270,
+      "min_mm": [
+        102.06246948242188,
+        63.20820999145508,
+        3.266857624053955
+      ],
+      "max_mm": [
+        126.10049438476562,
+        86.13821411132812,
+        23.764877319335938
+      ],
+      "dimensions_mm": [
+        24.03802490234375,
+        22.930004119873047,
+        20.49802017211914
+      ],
+      "file": "P06_04.npz",
+      "sha256": "ac1c15b1ca3b9a04fb8ac377c52f999de8e223fce6753030e4dcef61e44ca4a7",
+      "geometry_exact": true,
+      "name": "P06_04_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P06_05",
+      "plate": 6,
+      "component": 5,
+      "source": "zizu132/iron-capybara/6.stl(1).stl",
+      "vertices": 9787,
+      "triangles": 19600,
+      "min_mm": [
+        102.11846923828125,
+        101.77421569824219,
+        3.266857624053955
+      ],
+      "max_mm": [
+        121.46249389648438,
+        122.90419006347656,
+        24.564876556396484
+      ],
+      "dimensions_mm": [
+        19.344024658203125,
+        21.129974365234375,
+        21.298019409179688
+      ],
+      "file": "P06_05.npz",
+      "sha256": "6d592116a0180321a313f4b6823dcdc7476f4b9f7feda5827dd3d2529153a088",
+      "geometry_exact": true,
+      "name": "P06_05_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P06_06",
+      "plate": 6,
+      "component": 6,
+      "source": "zizu132/iron-capybara/6.stl(1).stl",
+      "vertices": 9786,
+      "triangles": 19598,
+      "min_mm": [
+        135.26849365234375,
+        99.60221862792969,
+        3.266857624053955
+      ],
+      "max_mm": [
+        154.60845947265625,
+        120.73219299316406,
+        24.564876556396484
+      ],
+      "dimensions_mm": [
+        19.3399658203125,
+        21.129974365234375,
+        21.298019409179688
+      ],
+      "file": "P06_06.npz",
+      "sha256": "8f44ff1fa69623683017a76f5111c535c76b97f29ea1e173e137100f1c866452",
+      "geometry_exact": true,
+      "name": "P06_06_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P06_07",
+      "plate": 6,
+      "component": 7,
+      "source": "zizu132/iron-capybara/6.stl(1).stl",
+      "vertices": 287,
+      "triangles": 572,
+      "min_mm": [
+        95.77647399902344,
+        132.04019165039062,
+        3.266857624053955
+      ],
+      "max_mm": [
+        114.79647064208984,
+        152.314208984375,
+        21.562877655029297
+      ],
+      "dimensions_mm": [
+        19.019996643066406,
+        20.274017333984375,
+        18.2960205078125
+      ],
+      "file": "P06_07.npz",
+      "sha256": "b5ae058b0c2b2f849202ede2334c48a38bba33a1e847f9f847ecca9622fd325a",
+      "geometry_exact": true,
+      "name": "P06_07_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P06_08",
+      "plate": 6,
+      "component": 8,
+      "source": "zizu132/iron-capybara/6.stl(1).stl",
+      "vertices": 285,
+      "triangles": 566,
+      "min_mm": [
+        135.35247802734375,
+        132.0181884765625,
+        3.266857624053955
+      ],
+      "max_mm": [
+        154.37448120117188,
+        152.29421997070312,
+        21.562877655029297
+      ],
+      "dimensions_mm": [
+        19.022003173828125,
+        20.276031494140625,
+        18.2960205078125
+      ],
+      "file": "P06_08.npz",
+      "sha256": "2a2645f3ad14c4b13b571f6c9baf65caf93fc60552e6d3a9db6702edb0071190",
+      "geometry_exact": true,
+      "name": "P06_08_Original",
+      "identification": "sin clasificar",
+      "collection": "Armadura_original"
+    },
+    {
+      "id": "P07_01",
+      "plate": 7,
+      "component": 1,
+      "source": "zizu132/iron-capybara/7.stl.stl",
+      "vertices": 239650,
+      "triangles": 479332,
+      "min_mm": [
+        65.35023498535156,
+        74.95915222167969,
+        -9.587732315063477
+      ],
+      "max_mm": [
+        180.82623291015625,
+        190.43714904785156,
+        25.95026969909668
+      ],
+      "dimensions_mm": [
+        115.47599792480469,
+        115.47799682617188,
+        35.538002014160156
+      ],
+      "file": "P07_01.npz",
+      "sha256": "eb8d8b09f22a7bf92a3ab38885141a83ea5273738934ea0e25e15d4b6c58fe2e",
+      "geometry_exact": true,
+      "name": "P07_01_Base_original_A",
+      "identification": "provisional",
+      "collection": "Referencia_original"
+    },
+    {
+      "id": "P07_02",
+      "plate": 7,
+      "component": 2,
+      "source": "zizu132/iron-capybara/7.stl.stl",
+      "vertices": 16064,
+      "triangles": 32296,
+      "min_mm": [
+        176.60023498535156,
+        2.1751556396484375,
+        -9.587732315063477
+      ],
+      "max_mm": [
+        259.66424560546875,
+        85.08515167236328,
+        -6.155732154846191
+      ],
+      "dimensions_mm": [
+        83.06401062011719,
+        82.90999603271484,
+        3.432000160217285
+      ],
+      "file": "P07_02.npz",
+      "sha256": "eb52c001c819dc000ccaf821d1210fe61631690391564e38169374ddd558075b",
+      "geometry_exact": true,
+      "name": "P07_02_Base_original_B",
+      "identification": "provisional",
+      "collection": "Referencia_original"
+    },
+    {
+      "id": "P08_01",
+      "plate": 8,
+      "component": 1,
+      "source": "zizu132/iron-capybara/8.stl.stl",
+      "vertices": 141496,
+      "triangles": 283152,
+      "min_mm": [
+        53.1611328125,
+        110.08158874511719,
+        12.020425796508789
+      ],
+      "max_mm": [
+        135.44314575195312,
+        176.8875732421875,
+        94.55242156982422
+      ],
+      "dimensions_mm": [
+        82.28201293945312,
+        66.80598449707031,
+        82.53199768066406
+      ],
+      "file": "P08_01.npz",
+      "sha256": "4ec3280267ee9f98d4ca7737b23fbc242ff4bbdc3a3cab3f0aeff286983c2cde",
+      "geometry_exact": true,
+      "name": "P08_01_Cuerpo_superior_original",
+      "identification": "provisional",
+      "collection": "Referencia_original"
+    },
+    {
+      "id": "P08_02",
+      "plate": 8,
+      "component": 2,
+      "source": "zizu132/iron-capybara/8.stl.stl",
+      "vertices": 59235,
+      "triangles": 118472,
+      "min_mm": [
+        169.4651336669922,
+        111.069580078125,
+        12.020425796508789
+      ],
+      "max_mm": [
+        232.40513610839844,
+        174.79356384277344,
+        32.302425384521484
+      ],
+      "dimensions_mm": [
+        62.94000244140625,
+        63.72398376464844,
+        20.281999588012695
+      ],
+      "file": "P08_02.npz",
+      "sha256": "ed160c499f8d3c6b76cacc7d47a25d30cff73ff5a723c3e5153f6115e49d3601",
+      "geometry_exact": true,
+      "name": "P08_02_Cuerpo_inferior_original",
+      "identification": "provisional",
+      "collection": "Referencia_original"
+    },
+    {
+      "id": "P08_03",
+      "plate": 8,
+      "component": 3,
+      "source": "zizu132/iron-capybara/8.stl.stl",
+      "vertices": 10091,
+      "triangles": 20230,
+      "min_mm": [
+        131.43113708496094,
+        50.503570556640625,
+        12.020425796508789
+      ],
+      "max_mm": [
+        138.67713928222656,
+        61.019569396972656,
+        20.93442726135254
+      ],
+      "dimensions_mm": [
+        7.246002197265625,
+        10.515998840332031,
+        8.91400146484375
+      ],
+      "file": "P08_03.npz",
+      "sha256": "2ad97d668f7a55db18334bfc72e42e45621d4d68b2e5311b7ec267c9108b4026",
+      "geometry_exact": true,
+      "name": "P08_03_Original",
+      "identification": "sin clasificar",
+      "collection": "Referencia_original"
+    },
+    {
+      "id": "P08_04",
+      "plate": 8,
+      "component": 4,
+      "source": "zizu132/iron-capybara/8.stl.stl",
+      "vertices": 10086,
+      "triangles": 20216,
+      "min_mm": [
+        131.79513549804688,
+        35.38957214355469,
+        12.020425796508789
+      ],
+      "max_mm": [
+        139.0391387939453,
+        45.907569885253906,
+        20.93442726135254
+      ],
+      "dimensions_mm": [
+        7.2440032958984375,
+        10.517997741699219,
+        8.91400146484375
+      ],
+      "file": "P08_04.npz",
+      "sha256": "7ba73bd454dfc4e58b6aa1292239aae004f5e4b84bcdf4070440189dfd46e06c",
+      "geometry_exact": true,
+      "name": "P08_04_Original",
+      "identification": "sin clasificar",
+      "collection": "Referencia_original"
+    },
+    {
+      "id": "P08_05",
+      "plate": 8,
+      "component": 5,
+      "source": "zizu132/iron-capybara/8.stl.stl",
+      "vertices": 4959,
+      "triangles": 9978,
+      "min_mm": [
+        193.3711395263672,
+        63.11756896972656,
+        12.018426895141602
+      ],
+      "max_mm": [
+        220.37913513183594,
+        91.69158172607422,
+        28.212425231933594
+      ],
+      "dimensions_mm": [
+        27.00799560546875,
+        28.574012756347656,
+        16.193998336791992
+      ],
+      "file": "P08_05.npz",
+      "sha256": "0e0e11a159dd304085a9787613e291bd5e34ede2b92cd4f25dd23c208ae48cb9",
+      "geometry_exact": true,
+      "name": "P08_05_Original",
+      "identification": "sin clasificar",
+      "collection": "Referencia_original"
+    },
+    {
+      "id": "P08_06",
+      "plate": 8,
+      "component": 6,
+      "source": "zizu132/iron-capybara/8.stl.stl",
+      "vertices": 4267,
+      "triangles": 8530,
+      "min_mm": [
+        76.11114501953125,
+        76.74957275390625,
+        12.020425796508789
+      ],
+      "max_mm": [
+        89.4891357421875,
+        90.1335678100586,
+        17.722421646118164
+      ],
+      "dimensions_mm": [
+        13.37799072265625,
+        13.383995056152344,
+        5.701995849609375
+      ],
+      "file": "P08_06.npz",
+      "sha256": "5a26a9726fb167088a5266a91afaf99ad5dde7312b3c80284955c49af2f51e90",
+      "geometry_exact": true,
+      "name": "P08_06_Original",
+      "identification": "sin clasificar",
+      "collection": "Referencia_original"
+    },
+    {
+      "id": "P08_07",
+      "plate": 8,
+      "component": 7,
+      "source": "zizu132/iron-capybara/8.stl.stl",
+      "vertices": 4238,
+      "triangles": 8494,
+      "min_mm": [
+        94.98713684082031,
+        75.92556762695312,
+        12.020425796508789
+      ],
+      "max_mm": [
+        108.36714172363281,
+        89.30757141113281,
+        17.722421646118164
+      ],
+      "dimensions_mm": [
+        13.3800048828125,
+        13.382003784179688,
+        5.701995849609375
+      ],
+      "file": "P08_07.npz",
+      "sha256": "82da247ca32ade6af38f1a77080cfc8dde5360d0a109e96b35acdec62f6a9bac",
+      "geometry_exact": true,
+      "name": "P08_07_Original",
+      "identification": "sin clasificar",
+      "collection": "Referencia_original"
+    },
+    {
+      "id": "P08_08",
+      "plate": 8,
+      "component": 8,
+      "source": "zizu132/iron-capybara/8.stl.stl",
+      "vertices": 3864,
+      "triangles": 7724,
+      "min_mm": [
+        234.23313903808594,
+        72.03756713867188,
+        12.020425796508789
+      ],
+      "max_mm": [
+        246.1971435546875,
+        93.69757843017578,
+        15.644426345825195
+      ],
+      "dimensions_mm": [
+        11.964004516601562,
+        21.660011291503906,
+        3.6240005493164062
+      ],
+      "file": "P08_08.npz",
+      "sha256": "97b524dbbabeafdcda686e8cff5b023b4bbff346d0706e4483b90302012319de",
+      "geometry_exact": true,
+      "name": "P08_08_Original",
+      "identification": "sin clasificar",
+      "collection": "Referencia_original"
+    },
+    {
+      "id": "P08_09",
+      "plate": 8,
+      "component": 9,
+      "source": "zizu132/iron-capybara/8.stl.stl",
+      "vertices": 1976,
+      "triangles": 3962,
+      "min_mm": [
+        164.13714599609375,
+        25.985565185546875,
+        12.020425796508789
+      ],
+      "max_mm": [
+        173.25514221191406,
+        35.271575927734375,
+        21.642425537109375
+      ],
+      "dimensions_mm": [
+        9.117996215820312,
+        9.2860107421875,
+        9.621999740600586
+      ],
+      "file": "P08_09.npz",
+      "sha256": "1a9c7019611ccac4e56fc66e0bdbf1ec3115fbd57f4e401d77238a8dce348892",
+      "geometry_exact": true,
+      "name": "P08_09_Original",
+      "identification": "sin clasificar",
+      "collection": "Referencia_original"
+    },
+    {
+      "id": "P08_10",
+      "plate": 8,
+      "component": 10,
+      "source": "zizu132/iron-capybara/8.stl.stl",
+      "vertices": 1960,
+      "triangles": 3918,
+      "min_mm": [
+        163.1351318359375,
+        40.46757507324219,
+        12.020425796508789
+      ],
+      "max_mm": [
+        172.25514221191406,
+        49.753570556640625,
+        21.642425537109375
+      ],
+      "dimensions_mm": [
+        9.120010375976562,
+        9.285995483398438,
+        9.621999740600586
+      ],
+      "file": "P08_10.npz",
+      "sha256": "82ecb2903ee9b8afa60790f4605a1950e0081bb36fa68e9823cb7ab7abcf8892",
+      "geometry_exact": true,
+      "name": "P08_10_Original",
+      "identification": "sin clasificar",
+      "collection": "Referencia_original"
+    },
+    {
+      "id": "P08_11",
+      "plate": 8,
+      "component": 11,
+      "source": "zizu132/iron-capybara/8.stl.stl",
+      "vertices": 268,
+      "triangles": 540,
+      "min_mm": [
+        155.80517578125,
+        85.17356872558594,
+        12.020425796508789
+      ],
+      "max_mm": [
+        164.5431365966797,
+        90.7895736694336,
+        16.686426162719727
+      ],
+      "dimensions_mm": [
+        8.737960815429688,
+        5.616004943847656,
+        4.6660003662109375
+      ],
+      "file": "P08_11.npz",
+      "sha256": "2d3c65df9e9f73a9a8c94cf39a80ee04cb23674ada08de60b5be3c79c4939dc2",
+      "geometry_exact": true,
+      "name": "P08_11_Original",
+      "identification": "sin clasificar",
+      "collection": "Referencia_original"
+    },
+    {
+      "id": "P08_12",
+      "plate": 8,
+      "component": 12,
+      "source": "zizu132/iron-capybara/8.stl.stl",
+      "vertices": 262,
+      "triangles": 524,
+      "min_mm": [
+        155.78317260742188,
+        72.46957397460938,
+        12.020425796508789
+      ],
+      "max_mm": [
+        164.51913452148438,
+        78.08357238769531,
+        16.686426162719727
+      ],
+      "dimensions_mm": [
+        8.7359619140625,
+        5.6139984130859375,
+        4.6660003662109375
+      ],
+      "file": "P08_12.npz",
+      "sha256": "993bcbede85a1616beba3e075ffc240df0bca21f5f11defc6ac9a53d69637f3c",
+      "geometry_exact": true,
+      "name": "P08_12_Original",
+      "identification": "sin clasificar",
+      "collection": "Referencia_original"
+    }
+  ],
+  "body_sha256": {
+    "Body_lower.obj": "62c7501f29694bc8637b755aac91c53653489dbb995e4785fa485b2da121055b",
+    "Nose_mouth.obj": "33808f6323e1eadaf307570826eef17c2d06cb4ed0c94e7ad4bc33a48c406220",
+    "Hand_L.obj": "bb2a843f305fdde3c8034c5ac83ea59d3d0df200a98c58f00ccb1963b8380d6d",
+    "Eye_L.obj": "f55071b27061bf5aa1c84e9fbc105aaf158ee2d643410bc8a4f8ef856305bf02",
+    "Hand_R.obj": "aac247949d48afb6bfc3922e498ed22c7a9650e826d795d9868de810515970ee",
+    "Ear_L.obj": "acf5efeb1fe133d60821e95a248543a4366d9c3b6cd887b4bf5481f876555be4",
+    "Muzzle.obj": "dc66da265fdf42586b88bd6713d0240feed8da23f7908e03e201c1a2cb6ab994",
+    "Waist_key.obj": "654a306ac90851e9bf2b56136aeee302fd92c766a874be53e6e424dc423f0640",
+    "Body_upper.obj": "f132b96e9942e862715988bf0c16684c44310d84ac9ecedb40f0cbb25b9d592a",
+    "Foot_L.obj": "4f9219eb53b3afb1a3d50d98cf640a1b8e08c7a74710573ba42b0b3713530381",
+    "Eye_R.obj": "28d7212cb6fb175c8ba2f4b44f30edc959671c23581e8fbe8b0439016f9716e3",
+    "Ear_R.obj": "a8429a4bfbacf8e94ee35dd85ed0bf3e4d7ed5aff5cade9ac999e3b4cba40eba",
+    "Foot_R.obj": "d7b2abb7f5a9018bacd2fc5241b8aef911bb8860c2b7266fcfc60b74b2ee5320"
+  },
+  "source_zip_sha256": "010d252f9c44956f645673cfd1977daad11d69ebc4a3a783913785d00bfe5fd8",
+  "geometry_policy": "Exact float32 source triangle coordinates; components by identical vertex connectivity; no scaling or deformation. Display-only rigid translations; no assembly alignment."
+}

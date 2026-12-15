@@ -1,0 +1,363 @@
+{
+  "revision": "R13.01A",
+  "source": "R13.01",
+  "geometry_sha256": "4157cda99ae79034ab7443d4c6c0cdd0db43fc95ff1846adf9ac24b6996d6d60",
+  "mesh": {
+    "vertices": 12616,
+    "triangles": 25228,
+    "triangles_per_sheet": 12156,
+    "watertight": true,
+    "winding_consistent": true,
+    "components": 1,
+    "volume_mm3_before_boolean": 6619.354982555712,
+    "min_triangle_area_mm2": 8.25914417313426e-05
+  },
+  "body_gap": {
+    "samples": 44309,
+    "median_mm": 0.6668496240882114,
+    "min_mm": 0.39142324671955464,
+    "negative": 0,
+    "method": "y axial projection, 0.2 mm"
+  },
+  "normal_gauge_before": {
+    "samples": 44758,
+    "percentiles_mm": [
+      1.1478757582608319,
+      1.7677634618378093,
+      1.7807012864520213,
+      2.7752247857516474,
+      5.14094164158989,
+      5.356218029196005
+    ],
+    "below_1_6": 226,
+    "method": "local tangent-plane approximation on reprojected mesh, 0.2 mm grid; not global wall thickness"
+  },
+  "normal_gauge_after": {
+    "samples": 44309,
+    "percentiles_mm": [
+      1.6724798616428609,
+      1.8644710294306464,
+      1.8727242335750267,
+      2.786194473270185,
+      5.141681856182103,
+      5.356218029196005
+    ],
+    "below_1_6": 0,
+    "method": "local tangent-plane approximation on reprojected mesh, 0.2 mm grid; not global wall thickness"
+  },
+  "seats": [
+    {
+      "name": "front_L",
+      "part": "P03_01",
+      "center": [
+        -8.886715876866646,
+        -28.186184872024143,
+        43.52931788456913
+      ],
+      "normal": [
+        -0.07297479421910118,
+        -0.9501281242151168,
+        0.30320162760800534
+      ],
+      "mouth_mm": 2.05,
+      "floor_mm": 4.9,
+      "base_mm": 5.25,
+      "diameter_outer_mm": 9.4,
+      "diameter_bore_mm": 6.2,
+      "chamfer_mm": 0.3,
+      "depth_mm": 2.85,
+      "magnet_thickness_mm": 2.7,
+      "dry_face_gap_mm": 2.2,
+      "minimum_body_clearance_mm": 0.32204299999999986,
+      "minimum_outer_reserve_mm": 1.3240699999999999,
+      "minimum_base_outer_reserve_mm": 0.7932230000000002,
+      "max_inner_mm": 2.323581,
+      "samples": 1231,
+      "all_rays_two": true,
+      "pass_screen": true
+    },
+    {
+      "name": "front_R",
+      "part": "P03_01",
+      "center": [
+        8.886715876866646,
+        -28.18618487202415,
+        43.529317884569124
+      ],
+      "normal": [
+        0.07297479421910107,
+        -0.9501281242151154,
+        0.3032016276080097
+      ],
+      "mouth_mm": 2.05,
+      "floor_mm": 4.9,
+      "base_mm": 5.25,
+      "diameter_outer_mm": 9.4,
+      "diameter_bore_mm": 6.2,
+      "chamfer_mm": 0.3,
+      "depth_mm": 2.85,
+      "magnet_thickness_mm": 2.7,
+      "dry_face_gap_mm": 2.2,
+      "minimum_body_clearance_mm": 0.32216599999999973,
+      "minimum_outer_reserve_mm": 1.3306309999999995,
+      "minimum_base_outer_reserve_mm": 0.7924709999999999,
+      "max_inner_mm": 2.323534,
+      "samples": 1231,
+      "all_rays_two": true,
+      "pass_screen": true
+    }
+  ],
+  "neighbors": {
+    "P01_01": {
+      "overlap_samples_new": 0,
+      "max_projected_overlap_mm": 0.0,
+      "overlap_samples_before": 26,
+      "max_before_mm": 0.6606876029573279
+    },
+    "P01_02": {
+      "overlap_samples_new": 0,
+      "max_projected_overlap_mm": 0.0,
+      "overlap_samples_before": 0,
+      "max_before_mm": 0.0
+    },
+    "P05_01": {
+      "overlap_samples_new": 0,
+      "max_projected_overlap_mm": 0.0,
+      "overlap_samples_before": 0,
+      "max_before_mm": 0.0
+    },
+    "P06_05": {
+      "overlap_samples_new": 0,
+      "max_projected_overlap_mm": 0.0,
+      "overlap_samples_before": 0,
+      "max_before_mm": 0.0
+    },
+    "P06_06": {
+      "overlap_samples_new": 0,
+      "max_projected_overlap_mm": 0.0,
+      "overlap_samples_before": 0,
+      "max_before_mm": 0.0
+    }
+  },
+  "orientation_screen": [
+    {
+      "tilt_x_deg": -90,
+      "up": [
+        0.0,
+        -1.0,
+        6.123233995736766e-17
+      ],
+      "downward_area_mm2": 1626.547264214766,
+      "near_bed_area_mm2": 0.0,
+      "height_mm": 32.77781391143799
+    },
+    {
+      "tilt_x_deg": -75,
+      "up": [
+        0.0,
+        -0.9659258262890683,
+        0.25881904510252074
+      ],
+      "downward_area_mm2": 1691.148044533431,
+      "near_bed_area_mm2": 0.0,
+      "height_mm": 29.202156057881115
+    },
+    {
+      "tilt_x_deg": -60,
+      "up": [
+        0.0,
+        -0.8660254037844386,
+        0.5000000000000001
+      ],
+      "downward_area_mm2": 1572.390772500611,
+      "near_bed_area_mm2": 0.0,
+      "height_mm": 25.28053726793954
+    },
+    {
+      "tilt_x_deg": -45,
+      "up": [
+        0.0,
+        -0.7071067811865475,
+        0.7071067811865476
+      ],
+      "downward_area_mm2": 1116.319413210248,
+      "near_bed_area_mm2": 0.0,
+      "height_mm": 23.177888557000607
+    },
+    {
+      "tilt_x_deg": -30,
+      "up": [
+        0.0,
+        -0.49999999999999994,
+        0.8660254037844387
+      ],
+      "downward_area_mm2": 690.9192641034861,
+      "near_bed_area_mm2": 0.009172167762578178,
+      "height_mm": 27.74991352446262
+    },
+    {
+      "tilt_x_deg": -15,
+      "up": [
+        0.0,
+        -0.25881904510252074,
+        0.9659258262890683
+      ],
+      "downward_area_mm2": 225.5232621765873,
+      "near_bed_area_mm2": 0.01254947278501401,
+      "height_mm": 32.41059779495663
+    },
+    {
+      "tilt_x_deg": 0,
+      "up": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "downward_area_mm2": 246.5609386340247,
+      "near_bed_area_mm2": 53.991505663794754,
+      "height_mm": 36.60000038146973
+    },
+    {
+      "tilt_x_deg": 15,
+      "up": [
+        0.0,
+        0.25881904510252074,
+        0.9659258262890683
+      ],
+      "downward_area_mm2": 273.2218760589621,
+      "near_bed_area_mm2": 0.17369510879505812,
+      "height_mm": 40.86425977577008
+    },
+    {
+      "tilt_x_deg": 30,
+      "up": [
+        0.0,
+        0.49999999999999994,
+        0.8660254037844387
+      ],
+      "downward_area_mm2": 208.1410250351903,
+      "near_bed_area_mm2": 0.13873208991558889,
+      "height_mm": 42.40054927517538
+    },
+    {
+      "tilt_x_deg": 45,
+      "up": [
+        0.0,
+        0.7071067811865475,
+        0.7071067811865476
+      ],
+      "downward_area_mm2": 575.3080308392659,
+      "near_bed_area_mm2": 0.6168962677720756,
+      "height_mm": 41.19640673124244
+    },
+    {
+      "tilt_x_deg": 60,
+      "up": [
+        0.0,
+        0.8660254037844386,
+        0.5000000000000001
+      ],
+      "downward_area_mm2": 864.0026176899567,
+      "near_bed_area_mm2": 1.2917596269332412,
+      "height_mm": 39.71633141054697
+    },
+    {
+      "tilt_x_deg": 75,
+      "up": [
+        0.0,
+        0.9659258262890683,
+        0.25881904510252074
+      ],
+      "downward_area_mm2": 1314.0591935331754,
+      "near_bed_area_mm2": 0.34037393498919966,
+      "height_mm": 36.598397278965756
+    },
+    {
+      "tilt_x_deg": 90,
+      "up": [
+        0.0,
+        1.0,
+        6.123233995736766e-17
+      ],
+      "downward_area_mm2": 1696.5315259814788,
+      "near_bed_area_mm2": 8.248945972645382,
+      "height_mm": 32.77781391143799
+    },
+    {
+      "tilt_x_deg": 105,
+      "up": [
+        0.0,
+        0.9659258262890683,
+        -0.25881904510252085
+      ],
+      "downward_area_mm2": 1805.7169204299512,
+      "near_bed_area_mm2": 31.093898060436928,
+      "height_mm": 29.202156057881112
+    },
+    {
+      "tilt_x_deg": 120,
+      "up": [
+        0.0,
+        0.8660254037844387,
+        -0.4999999999999998
+      ],
+      "downward_area_mm2": 1614.6763566813709,
+      "near_bed_area_mm2": 41.49588848088938,
+      "height_mm": 25.28053726793954
+    },
+    {
+      "tilt_x_deg": 135,
+      "up": [
+        0.0,
+        0.7071067811865476,
+        -0.7071067811865475
+      ],
+      "downward_area_mm2": 1053.3445493512254,
+      "near_bed_area_mm2": 13.471905859783696,
+      "height_mm": 23.1778885570006
+    },
+    {
+      "tilt_x_deg": 150,
+      "up": [
+        0.0,
+        0.49999999999999994,
+        -0.8660254037844387
+      ],
+      "downward_area_mm2": 807.5893211055943,
+      "near_bed_area_mm2": 0.018949894286565613,
+      "height_mm": 27.74991352446262
+    },
+    {
+      "tilt_x_deg": 165,
+      "up": [
+        0.0,
+        0.258819045102521,
+        -0.9659258262890682
+      ],
+      "downward_area_mm2": 377.2112917701052,
+      "near_bed_area_mm2": 0.03523745028919986,
+      "height_mm": 32.41059779495662
+    },
+    {
+      "tilt_x_deg": 180,
+      "up": [
+        0.0,
+        1.2246467991473532e-16,
+        -1.0
+      ],
+      "downward_area_mm2": 188.3273759156747,
+      "near_bed_area_mm2": 1.3175188223973866,
+      "height_mm": 36.60000038146973
+    }
+  ],
+  "manufacturing_release": false,
+  "blender_runtime": "NOT_RUN; runtime Boolean guard",
+  "limitations": [
+    "No full 3D collision / global wall thickness / self-intersection certification",
+    "Orientation screen before booleans; no slicer or physical print",
+    "Body controls neutral",
+    "Existing 6 x 2.7 magnets retained"
+  ],
+  "orientation_recommended_candidate_deg": 0,
+  "orientation_reason": "Upright, relatively large area within first 0.2 mm from build plane; lower downward area than horizontal alternatives. No actual support/contact or slicing certification."
+}

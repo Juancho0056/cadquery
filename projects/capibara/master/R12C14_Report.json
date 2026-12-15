@@ -1,0 +1,294 @@
+{
+  "version": "R12C.14 experimental",
+  "source_sha256": "ef6b6a08ebbd0e15696eb40fed5c7fc50d332fbd1591d2bb04586a91a45734e5",
+  "old_triangles_removed": 16625,
+  "new_triangles": 12363,
+  "vertices": 249725,
+  "triangles": 499458,
+  "volume_mm3": 126370.04225048017,
+  "previous_volume_mm3": 126355.82829981885,
+  "reduction_pct": 36.04640110775402,
+  "closed_parts": 12,
+  "unchanged_parts": 11,
+  "retained_exterior_triangles": 283754,
+  "quads_preserved": 10390,
+  "controls_corners": [
+    {
+      "parameters": {
+        "neck_height_mm": -2.0,
+        "head_forward_mm": -1.5
+      },
+      "volume_mm3": 122447.2376226078,
+      "min_normal_dot_ratio": 0.6628085264710145
+    },
+    {
+      "parameters": {
+        "neck_height_mm": -2.0,
+        "head_forward_mm": 1.5
+      },
+      "volume_mm3": 122447.17163136687,
+      "min_normal_dot_ratio": 0.6630406327853136
+    },
+    {
+      "parameters": {
+        "neck_height_mm": 2.0,
+        "head_forward_mm": -1.5
+      },
+      "volume_mm3": 130292.91286959348,
+      "min_normal_dot_ratio": 0.9943169002757972
+    },
+    {
+      "parameters": {
+        "neck_height_mm": 2.0,
+        "head_forward_mm": 1.5
+      },
+      "volume_mm3": 130292.84687835258,
+      "min_normal_dot_ratio": 0.9982517757841256
+    }
+  ],
+  "seats": [
+    {
+      "name": "front_L",
+      "old_triangles": 3007,
+      "new_triangles": 2469,
+      "boundary_vertices": 165,
+      "floor_depth_mm": 0,
+      "bore_diameter_nominal_mm": 6.2,
+      "bore_min_inscribed_diameter_mm": 6.198132675916466,
+      "mouth_diameter_mm": 6.8,
+      "outer_rim_diameter_mm": 9.4,
+      "depth_mm": 2.8,
+      "chamfer_mm": 0.3,
+      "segments": 128,
+      "transition_rings": 5,
+      "transition_radius_mm": 5.737312160450989,
+      "seam_axial_min_mm": -7.36402175042341,
+      "seam_axial_max_mm": -0.8352057687166099,
+      "center": [
+        -8.886715876866646,
+        -28.186184872024143,
+        43.52931788456913
+      ],
+      "normal": [
+        -0.07297479421910118,
+        -0.9501281242151168,
+        0.30320162760800534
+      ],
+      "ray_samples": 97,
+      "ray_misses": 0,
+      "floor_hit_min_mm": -6.88069564183914e-15,
+      "floor_hit_max_mm": 6.751066367024214e-15,
+      "cover_min_mm": 1.583961329160283,
+      "cover_median_mm": 1.674287276538809,
+      "cover_max_mm": 1.7256376750771512
+    },
+    {
+      "name": "front_R",
+      "old_triangles": 3000,
+      "new_triangles": 2486,
+      "boundary_vertices": 182,
+      "floor_depth_mm": 0,
+      "bore_diameter_nominal_mm": 6.2,
+      "bore_min_inscribed_diameter_mm": 6.198132675916466,
+      "mouth_diameter_mm": 6.8,
+      "outer_rim_diameter_mm": 9.4,
+      "depth_mm": 2.8,
+      "chamfer_mm": 0.3,
+      "segments": 128,
+      "transition_rings": 5,
+      "transition_radius_mm": 5.724345590960154,
+      "seam_axial_min_mm": -7.364021611235065,
+      "seam_axial_max_mm": -0.8352056295283097,
+      "center": [
+        8.886715876866646,
+        -28.18618487202415,
+        43.529317884569124
+      ],
+      "normal": [
+        0.07297479421910107,
+        -0.9501281242151154,
+        0.3032016276080097
+      ],
+      "ray_samples": 97,
+      "ray_misses": 0,
+      "floor_hit_min_mm": -1.5786139148538437e-14,
+      "floor_hit_max_mm": 6.815881004431667e-15,
+      "cover_min_mm": 1.5834168401771271,
+      "cover_median_mm": 1.6742512221478967,
+      "cover_max_mm": 1.7255629778972432
+    },
+    {
+      "name": "back_L",
+      "old_triangles": 4417,
+      "new_triangles": 2485,
+      "boundary_vertices": 181,
+      "floor_depth_mm": 0,
+      "bore_diameter_nominal_mm": 6.2,
+      "bore_min_inscribed_diameter_mm": 6.198132675916466,
+      "mouth_diameter_mm": 6.8,
+      "outer_rim_diameter_mm": 9.4,
+      "depth_mm": 2.8,
+      "chamfer_mm": 0.3,
+      "segments": 128,
+      "transition_rings": 5,
+      "transition_radius_mm": 5.764398839022325,
+      "seam_axial_min_mm": -10.357173724513524,
+      "seam_axial_max_mm": -2.092779352912333,
+      "center": [
+        -7.001393535443729,
+        30.329906048572948,
+        44.60992778433336
+      ],
+      "normal": [
+        0.0008510793401707026,
+        0.9712083129474584,
+        0.23823032662889185
+      ],
+      "ray_samples": 97,
+      "ray_misses": 0,
+      "floor_hit_min_mm": -6.900850116746386e-15,
+      "floor_hit_max_mm": 6.900850116746386e-15,
+      "cover_min_mm": 1.5833677549255138,
+      "cover_median_mm": 1.7348654505839511,
+      "cover_max_mm": 1.8263586599838966
+    },
+    {
+      "name": "back_R",
+      "old_triangles": 4430,
+      "new_triangles": 2480,
+      "boundary_vertices": 176,
+      "floor_depth_mm": 0,
+      "bore_diameter_nominal_mm": 6.2,
+      "bore_min_inscribed_diameter_mm": 6.198132675916466,
+      "mouth_diameter_mm": 6.8,
+      "outer_rim_diameter_mm": 9.4,
+      "depth_mm": 2.8,
+      "chamfer_mm": 0.3,
+      "segments": 128,
+      "transition_rings": 5,
+      "transition_radius_mm": 5.728952048644452,
+      "seam_axial_min_mm": -10.35480062539524,
+      "seam_axial_max_mm": -2.0895103924489384,
+      "center": [
+        6.998974659694022,
+        30.334590499268526,
+        44.61057127877218
+      ],
+      "normal": [
+        0.000627962033931248,
+        0.9711416262515883,
+        0.23850271995326247
+      ],
+      "ray_samples": 97,
+      "ray_misses": 0,
+      "floor_hit_min_mm": -6.900376279273163e-15,
+      "floor_hit_max_mm": 6.900376279273163e-15,
+      "cover_min_mm": 1.5843353763008599,
+      "cover_median_mm": 1.73076614845533,
+      "cover_max_mm": 1.820240162322632
+    },
+    {
+      "name": "back_lower",
+      "old_triangles": 1771,
+      "new_triangles": 2443,
+      "boundary_vertices": 139,
+      "floor_depth_mm": 0,
+      "bore_diameter_nominal_mm": 6.2,
+      "bore_min_inscribed_diameter_mm": 6.198132675916466,
+      "mouth_diameter_mm": 6.8,
+      "outer_rim_diameter_mm": 9.4,
+      "depth_mm": 2.8,
+      "chamfer_mm": 0.3,
+      "segments": 128,
+      "transition_rings": 5,
+      "transition_radius_mm": 5.768383575573556,
+      "seam_axial_min_mm": -1.0862758014401812,
+      "seam_axial_max_mm": 0.938783931587258,
+      "center": [
+        -7.838424487597574e-15,
+        29.713679044820548,
+        32.26044346034195
+      ],
+      "normal": [
+        5.004643939941666e-15,
+        0.9860774255081443,
+        -0.1662868332226893
+      ],
+      "ray_samples": 97,
+      "ray_misses": 0,
+      "floor_hit_min_mm": -7.006501515918332e-15,
+      "floor_hit_max_mm": 4.094020264953832e-15,
+      "cover_min_mm": 1.5842375461938412,
+      "cover_median_mm": 2.0925107252658406,
+      "cover_max_mm": 2.741617811967098
+    }
+  ],
+  "roundtrip": true,
+  "global_self_intersections": "NOT_RUN",
+  "blender_gui": "NOT_RUN",
+  "manufacturing_release": false,
+  "patch_axial_reserve_screen": [
+    {
+      "name": "front_L",
+      "samples": 3787,
+      "misses": 0,
+      "min_axial_reserve_mm": 1.5747685434244447,
+      "median_axial_reserve_mm": 4.3299657078054805
+    },
+    {
+      "name": "front_R",
+      "samples": 3821,
+      "misses": 0,
+      "min_axial_reserve_mm": 1.5743122632821045,
+      "median_axial_reserve_mm": 4.335090606486527
+    },
+    {
+      "name": "back_L",
+      "samples": 3819,
+      "misses": 0,
+      "min_axial_reserve_mm": 1.5682450064097246,
+      "median_axial_reserve_mm": 4.4327289149973526
+    },
+    {
+      "name": "back_R",
+      "samples": 3809,
+      "misses": 0,
+      "min_axial_reserve_mm": 1.5695961135056784,
+      "median_axial_reserve_mm": 4.418293481572387
+    },
+    {
+      "name": "back_lower",
+      "samples": 3735,
+      "misses": 0,
+      "min_axial_reserve_mm": 1.5778315474577864,
+      "median_axial_reserve_mm": 4.230187577620389
+    }
+  ],
+  "patch_projection_checks": [
+    {
+      "name": "front_L",
+      "projected_overlap_mm2": 6.30961949354969e-12,
+      "projected_area_mm2": 117.21726784451019
+    },
+    {
+      "name": "front_R",
+      "projected_overlap_mm2": 6.551204023708124e-12,
+      "projected_area_mm2": 116.82771387625287
+    },
+    {
+      "name": "back_L",
+      "projected_overlap_mm2": 1.2093437362636905e-11,
+      "projected_area_mm2": 117.3094412253418
+    },
+    {
+      "name": "back_R",
+      "projected_overlap_mm2": 7.133849067031406e-12,
+      "projected_area_mm2": 117.77038229021088
+    },
+    {
+      "name": "back_lower",
+      "projected_overlap_mm2": 6.252776074688882e-12,
+      "projected_area_mm2": 117.24525549152577
+    }
+  ]
+}

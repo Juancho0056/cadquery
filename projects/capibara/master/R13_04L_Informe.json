@@ -1,0 +1,161 @@
+{
+  "base": "Capibara_R13_08B_Maestro_Casco_Ajustado.zip",
+  "revision": "R13.04L diagn\u00f3stico y prueba, no liberaci\u00f3n",
+  "shoulder_mouth_centers": [
+    [
+      37,
+      -3.5,
+      60.5
+    ],
+    [
+      37,
+      -3.5,
+      60.7
+    ]
+  ],
+  "left_mirror": true,
+  "nominal_face_gap_mm": 0.7,
+  "previous_body_gap_mm": [
+    2.28,
+    2.3
+  ],
+  "rim_samples": [
+    {
+      "side": "R",
+      "role": "Union",
+      "vertices_near_rim": 1451
+    },
+    {
+      "side": "R",
+      "role": "Hombrera",
+      "vertices_near_rim": 1442
+    },
+    {
+      "side": "L",
+      "role": "Union",
+      "vertices_near_rim": 1448
+    },
+    {
+      "side": "L",
+      "role": "Hombrera",
+      "vertices_near_rim": 1446
+    }
+  ],
+  "shims": [
+    {
+      "name": "Separador_0.8mm_L",
+      "volume_mm3": 26.445886110466912,
+      "closed": true,
+      "bounds": [
+        [
+          105.3,
+          95.3,
+          0.0
+        ],
+        [
+          114.7,
+          104.7,
+          0.8
+        ]
+      ],
+      "gap_nominal_mm": 1.5
+    },
+    {
+      "name": "Separador_0.8mm_R",
+      "volume_mm3": 26.445886110466805,
+      "closed": true,
+      "bounds": [
+        [
+          131.3,
+          95.3,
+          0.0
+        ],
+        [
+          140.7,
+          104.7,
+          0.8
+        ]
+      ],
+      "gap_nominal_mm": 1.5
+    },
+    {
+      "name": "Separador_1.2mm_L",
+      "volume_mm3": 39.66882916570032,
+      "closed": true,
+      "bounds": [
+        [
+          105.3,
+          119.3,
+          0.0
+        ],
+        [
+          114.7,
+          128.7,
+          1.2
+        ]
+      ],
+      "gap_nominal_mm": 1.9
+    },
+    {
+      "name": "Separador_1.2mm_R",
+      "volume_mm3": 39.66882916570011,
+      "closed": true,
+      "bounds": [
+        [
+          131.3,
+          119.3,
+          0.0
+        ],
+        [
+          140.7,
+          128.7,
+          1.2
+        ]
+      ],
+      "gap_nominal_mm": 1.9
+    },
+    {
+      "name": "Separador_1.6mm_L",
+      "volume_mm3": 52.89177222093369,
+      "closed": true,
+      "bounds": [
+        [
+          105.3,
+          143.3,
+          0.0
+        ],
+        [
+          114.7,
+          152.7,
+          1.6
+        ]
+      ],
+      "gap_nominal_mm": 2.3
+    },
+    {
+      "name": "Separador_1.6mm_R",
+      "volume_mm3": 52.89177222093363,
+      "closed": true,
+      "bounds": [
+        [
+          131.3,
+          143.3,
+          0.0
+        ],
+        [
+          140.7,
+          152.7,
+          1.6
+        ]
+      ],
+      "gap_nominal_mm": 2.3
+    }
+  ],
+  "limitations": [
+    "No force simulation or physical validation",
+    "Shim only for retention diagnosis, not permanent geometry",
+    "Pose visually desired not recorded in CAD",
+    "No Blender or Bambu Studio execution",
+    "No changes to existing body or arm meshes"
+  ]
+}

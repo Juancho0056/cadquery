@@ -1,0 +1,176 @@
+[
+  {
+    "samples": 532,
+    "floor_hits": 532,
+    "max_floor_error_mm": 0.001535135802543941,
+    "obstructed_samples": 0,
+    "side": "R",
+    "role": "Union",
+    "seat": "union_hombrera"
+  },
+  {
+    "samples": 532,
+    "floor_hits": 532,
+    "max_floor_error_mm": 0.00018070281385007547,
+    "obstructed_samples": 0,
+    "side": "R",
+    "role": "Union",
+    "seat": "union_antebrazo"
+  },
+  {
+    "samples": 532,
+    "floor_hits": 532,
+    "max_floor_error_mm": 0.0015981169709897713,
+    "obstructed_samples": 0,
+    "side": "R",
+    "role": "Hombrera",
+    "seat": "hombrera_union"
+  },
+  {
+    "samples": 532,
+    "floor_hits": 532,
+    "max_floor_error_mm": 1.373290983153197e-07,
+    "obstructed_samples": 0,
+    "side": "R",
+    "role": "Hombrera",
+    "seat": "accesorio_superior"
+  },
+  {
+    "samples": 532,
+    "floor_hits": 532,
+    "max_floor_error_mm": 5.18602232268961e-07,
+    "obstructed_samples": 0,
+    "side": "R",
+    "role": "Antebrazo",
+    "seat": "antebrazo_union"
+  },
+  {
+    "samples": 532,
+    "floor_hits": 532,
+    "max_floor_error_mm": 0.0017041081136364156,
+    "obstructed_samples": 0,
+    "side": "R",
+    "role": "Antebrazo",
+    "seat": "accesorio_lateral"
+  },
+  {
+    "side": "R",
+    "seat": "cuerpo_original",
+    "samples": 532,
+    "hits": 532,
+    "max_floor_change_mm": 0.047247219200039936
+  },
+  {
+    "samples": 532,
+    "floor_hits": 532,
+    "max_floor_error_mm": 0.06065631415237149,
+    "obstructed_samples": 0,
+    "side": "R",
+    "seat": "muneca_H"
+  },
+  {
+    "side": "R",
+    "grid_mm": 0.25,
+    "overlap_with_body_armor_mm3": {
+      "Union": 0.0,
+      "Hombrera": 0.0,
+      "Antebrazo": 0.0,
+      "Mano": 8.046875
+    },
+    "pairwise_mm3": {
+      "Union-Hombrera": 0.0,
+      "Union-Antebrazo": 0.0,
+      "Union-Mano": 0.0,
+      "Hombrera-Antebrazo": 0.0,
+      "Hombrera-Mano": 0.0,
+      "Antebrazo-Mano": 0.0
+    }
+  },
+  {
+    "samples": 532,
+    "floor_hits": 532,
+    "max_floor_error_mm": 0.001812621037701856,
+    "obstructed_samples": 0,
+    "side": "L",
+    "role": "Union",
+    "seat": "union_hombrera"
+  },
+  {
+    "samples": 532,
+    "floor_hits": 532,
+    "max_floor_error_mm": 0.000146729970182502,
+    "obstructed_samples": 0,
+    "side": "L",
+    "role": "Union",
+    "seat": "union_antebrazo"
+  },
+  {
+    "samples": 532,
+    "floor_hits": 532,
+    "max_floor_error_mm": 0.0011374686969150005,
+    "obstructed_samples": 0,
+    "side": "L",
+    "role": "Hombrera",
+    "seat": "hombrera_union"
+  },
+  {
+    "samples": 532,
+    "floor_hits": 532,
+    "max_floor_error_mm": 1.7700195344971803e-06,
+    "obstructed_samples": 0,
+    "side": "L",
+    "role": "Hombrera",
+    "seat": "accesorio_superior"
+  },
+  {
+    "samples": 532,
+    "floor_hits": 532,
+    "max_floor_error_mm": 2.609075506754266e-07,
+    "obstructed_samples": 0,
+    "side": "L",
+    "role": "Antebrazo",
+    "seat": "antebrazo_union"
+  },
+  {
+    "samples": 532,
+    "floor_hits": 532,
+    "max_floor_error_mm": 5.645751910421382e-07,
+    "obstructed_samples": 0,
+    "side": "L",
+    "role": "Antebrazo",
+    "seat": "accesorio_lateral"
+  },
+  {
+    "side": "L",
+    "seat": "cuerpo_original",
+    "samples": 532,
+    "hits": 532,
+    "max_floor_change_mm": 0.04955608774020259
+  },
+  {
+    "samples": 532,
+    "floor_hits": 532,
+    "max_floor_error_mm": 0.06222129166779178,
+    "obstructed_samples": 0,
+    "side": "L",
+    "seat": "muneca_H"
+  },
+  {
+    "side": "L",
+    "grid_mm": 0.25,
+    "overlap_with_body_armor_mm3": {
+      "Union": 0.0,
+      "Hombrera": 0.0,
+      "Antebrazo": 0.0,
+      "Mano": 0.0
+    },
+    "pairwise_mm3": {
+      "Union-Hombrera": 0.0,
+      "Union-Antebrazo": 0.0,
+      "Union-Mano": 0.0,
+      "Hombrera-Antebrazo": 0.0,
+      "Hombrera-Mano": 0.0,
+      "Antebrazo-Mano": 0.0
+    }
+  }
+]

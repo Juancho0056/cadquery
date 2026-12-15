@@ -1,0 +1,192 @@
+[
+  {
+    "side": "L",
+    "source_shoulder": "P06_02",
+    "source_glove": "P06_07",
+    "shoulder_scale": 0.78,
+    "glove_scale": 1.0,
+    "voxel_mm": 0.16,
+    "shoulder_retained_fraction": 0.9444767674359887,
+    "glove_retained_fraction": 0.890268198140014,
+    "overlap_shoulder_base_mm3": 893.1696640000001,
+    "overlap_glove_base_mm3": 306.6019840000001,
+    "discarded_voxels": 0,
+    "bounds": [
+      [
+        -52.591957731444495,
+        -11.42955743003521,
+        25.151805092548827
+      ],
+      [
+        -28.945559744103168,
+        11.099086178058052,
+        71.32103980306962
+      ]
+    ],
+    "dimensions": [
+      23.646397987341327,
+      22.52864360809326,
+      46.1692347105208
+    ],
+    "volume": 8912.526050869326,
+    "vertices": 226577,
+    "faces": 453154,
+    "watertight": true,
+    "winding": true,
+    "components": 1,
+    "clearance_target_mm": 0.42,
+    "magnetic_disk_rays": 569,
+    "magnetic_disk_hits": 569,
+    "floor_range_mm": [
+      4.977206,
+      5.030968
+    ],
+    "floor_error_max_mm": 0.030967999999999662,
+    "collision_sampling_grid_mm": 0.25,
+    "collision_sampling": {
+      "Body_upper": {
+        "candidate_overlap_voxels": 0,
+        "prior_overlap_voxels": 0
+      },
+      "Body_lower": {
+        "candidate_overlap_voxels": 0,
+        "prior_overlap_voxels": 0
+      },
+      "Hand_L": {
+        "candidate_overlap_voxels": 0,
+        "prior_overlap_voxels": 0
+      },
+      "Pechera": {
+        "candidate_overlap_voxels": 0,
+        "prior_overlap_voxels": 0
+      },
+      "Correa": {
+        "candidate_overlap_voxels": 0,
+        "prior_overlap_voxels": 0
+      },
+      "Espaldar_ref": {
+        "candidate_overlap_voxels": 0,
+        "prior_overlap_voxels": 0
+      },
+      "Lateral_ref": {
+        "candidate_overlap_voxels": 0,
+        "prior_overlap_voxels": 0
+      }
+    },
+    "print": {
+      "rotation_adjust_axis": "x",
+      "rotation_adjust_deg": 30,
+      "severe_overhang_area_mm2": 619.9016360053606,
+      "near_bed_face_area_mm2": 2.6641881742261115,
+      "mouth_up_cosine": 0.8137976813495529,
+      "painted_faces": 70667,
+      "bounds_mm": [
+        [
+          65.95880627873633,
+          115.95309887030372,
+          0.0
+        ],
+        [
+          114.04119372126365,
+          140.04690112969627,
+          29.852124332813045
+        ]
+      ]
+    }
+  },
+  {
+    "side": "R",
+    "source_shoulder": "P06_01",
+    "source_glove": "P06_08",
+    "shoulder_scale": 0.78,
+    "glove_scale": 1.0,
+    "voxel_mm": 0.16,
+    "shoulder_retained_fraction": 0.9445037687949734,
+    "glove_retained_fraction": 0.8903939817430347,
+    "overlap_shoulder_base_mm3": 897.8432000000001,
+    "overlap_glove_base_mm3": 307.36384000000004,
+    "discarded_voxels": 2,
+    "bounds": [
+      [
+        28.949774774811075,
+        -11.429799243980185,
+        25.154563251230844
+      ],
+      [
+        52.58399747541745,
+        11.09895260614799,
+        71.32561312052795
+      ]
+    ],
+    "dimensions": [
+      23.634222700606372,
+      22.528751850128174,
+      46.17104986929711
+    ],
+    "volume": 8907.775956314124,
+    "vertices": 226752,
+    "faces": 453504,
+    "watertight": true,
+    "winding": true,
+    "components": 1,
+    "clearance_target_mm": 0.42,
+    "magnetic_disk_rays": 569,
+    "magnetic_disk_hits": 569,
+    "floor_range_mm": [
+      4.978075,
+      5.03116
+    ],
+    "floor_error_max_mm": 0.031159999999999854,
+    "collision_sampling_grid_mm": 0.25,
+    "collision_sampling": {
+      "Body_upper": {
+        "candidate_overlap_voxels": 0,
+        "prior_overlap_voxels": 0
+      },
+      "Body_lower": {
+        "candidate_overlap_voxels": 0,
+        "prior_overlap_voxels": 0
+      },
+      "Hand_R": {
+        "candidate_overlap_voxels": 0,
+        "prior_overlap_voxels": 0
+      },
+      "Pechera": {
+        "candidate_overlap_voxels": 0,
+        "prior_overlap_voxels": 0
+      },
+      "Correa": {
+        "candidate_overlap_voxels": 0,
+        "prior_overlap_voxels": 0
+      },
+      "Espaldar_ref": {
+        "candidate_overlap_voxels": 0,
+        "prior_overlap_voxels": 0
+      },
+      "Lateral_ref": {
+        "candidate_overlap_voxels": 0,
+        "prior_overlap_voxels": 0
+      }
+    },
+    "print": {
+      "rotation_adjust_axis": "x",
+      "rotation_adjust_deg": 20,
+      "severe_overhang_area_mm2": 670.6655263429636,
+      "near_bed_face_area_mm2": 3.77314318812775,
+      "mouth_up_cosine": 0.8830222215592947,
+      "painted_faces": 79360,
+      "bounds_mm": [
+        [
+          141.94994841483634,
+          116.40572982296514,
+          0.0
+        ],
+        [
+          190.05005158516366,
+          139.59427017703487,
+          28.91964379073891
+        ]
+      ]
+    }
+  }
+]

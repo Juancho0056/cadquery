@@ -1,0 +1,182 @@
+{
+  "seats": [
+    {
+      "side": -1,
+      "name": "arm_L",
+      "center": [
+        -34.12030027766649,
+        1.738,
+        44.81169173856035
+      ],
+      "normal": [
+        -0.8200813680147678,
+        0.0,
+        0.57224693082185
+      ],
+      "reference_center": [
+        -32.90474954046483,
+        1.738,
+        43.963489101905196
+      ],
+      "basis_y": [
+        -0.0,
+        1.0,
+        0.0
+      ],
+      "basis_z": [
+        0.57224693082185,
+        0.0,
+        0.8200813680147678
+      ],
+      "old_faces": 1001,
+      "new_faces": 851,
+      "diameter_mm": 6.2,
+      "magnet_thickness_mm": 2.7,
+      "local_floor_to_magnet_top_mm": 2.7,
+      "magnet_top_recess_min_mm": 0.1999999999999993,
+      "magnet_top_recess_median_mm": 1.3904633176418635,
+      "magnet_top_recess_max_mm": 1.737637877417515,
+      "outer_mouth_diameter_mm": 6.6,
+      "original_axis_preserved": true,
+      "tangent_shift_mm": 2.0,
+      "ray_samples": 97,
+      "ray_misses": 0,
+      "floor_hit_min_mm": -9.893087585315766e-15,
+      "floor_hit_max_mm": 1.9786175170631533e-14,
+      "backing_min_axial_mm": 7.067841203937546,
+      "backing_median_axial_mm": 7.512230902005579,
+      "hand_socket_surface_distance_sample_min_mm": 1.6960743932476534
+    },
+    {
+      "side": 1,
+      "name": "arm_R",
+      "center": [
+        34.11895859440259,
+        1.738,
+        44.81075552154598
+      ],
+      "normal": [
+        0.8200813680147678,
+        0.0,
+        0.57224693082185
+      ],
+      "reference_center": [
+        32.90474954046483,
+        1.738,
+        43.963489101905196
+      ],
+      "basis_y": [
+        0.0,
+        1.0,
+        0.0
+      ],
+      "basis_z": [
+        -0.57224693082185,
+        0.0,
+        0.8200813680147678
+      ],
+      "old_faces": 1001,
+      "new_faces": 851,
+      "diameter_mm": 6.2,
+      "magnet_thickness_mm": 2.7,
+      "local_floor_to_magnet_top_mm": 2.7,
+      "magnet_top_recess_min_mm": 0.1999999999999993,
+      "magnet_top_recess_median_mm": 1.3913091839591498,
+      "magnet_top_recess_max_mm": 1.7377780412829145,
+      "outer_mouth_diameter_mm": 6.6,
+      "original_axis_preserved": true,
+      "tangent_shift_mm": 2.0,
+      "ray_samples": 97,
+      "ray_misses": 0,
+      "floor_hit_min_mm": -5.8270285877509866e-15,
+      "floor_hit_max_mm": 1.9786175170631533e-14,
+      "backing_min_axial_mm": 7.066089419158527,
+      "backing_median_axial_mm": 7.5105976566718535,
+      "hand_socket_surface_distance_sample_min_mm": 1.6958324944520757
+    }
+  ],
+  "sockets": [
+    {
+      "side": -1,
+      "cap_plane_n_mm": -0.20999999999975244,
+      "socket_width_mm": 2.5,
+      "socket_length_mm": 5.7,
+      "socket_depth_mm": 2.05,
+      "old_channel_faces": 290,
+      "old_channel_depth_mm": 10.197348778708303,
+      "planar_wall_mm": 1.267609012904867,
+      "old_mouth_wall_mm": 0.97564868574916,
+      "hand_socket_samples": 74,
+      "minimum_sampled_analytic_clearance_mm": 0.17606270725233264,
+      "max_sampled_analytic_penetration_mm": 0.0,
+      "method": "Sample hand vertices and triangle centroids in former channel at 0.25mm intervals, exact new rectangular slot inequalities; not full bidirectional collision"
+    },
+    {
+      "side": 1,
+      "cap_plane_n_mm": -0.20999999999975238,
+      "socket_width_mm": 2.5,
+      "socket_length_mm": 5.7,
+      "socket_depth_mm": 2.05,
+      "old_channel_faces": 292,
+      "old_channel_depth_mm": 10.197346123522339,
+      "planar_wall_mm": 1.2678441249936847,
+      "old_mouth_wall_mm": 0.9749861015522813,
+      "hand_socket_samples": 74,
+      "minimum_sampled_analytic_clearance_mm": 0.19633711022257305,
+      "max_sampled_analytic_penetration_mm": 0.0,
+      "method": "Sample hand vertices and triangle centroids in former channel at 0.25mm intervals, exact new rectangular slot inequalities; not full bidirectional collision"
+    }
+  ],
+  "version": "R12C.17B experimental",
+  "source_sha256": "8229d3d6267d6295d56070eff00e7f47c7babaaabe092af00258eef70492731c",
+  "vertices": 249289,
+  "triangles": 498586,
+  "quads_preserved": 10390,
+  "volume_mm3": 126396.18943410146,
+  "closed_upper": true,
+  "unchanged_parts": 12,
+  "controls": [
+    {
+      "parameters": {
+        "neck_height_mm": -2.0,
+        "head_forward_mm": -1.5
+      },
+      "min_normal_dot_ratio": 0.6628085264710145
+    },
+    {
+      "parameters": {
+        "neck_height_mm": -2.0,
+        "head_forward_mm": 1.5
+      },
+      "min_normal_dot_ratio": 0.6630406327853136
+    },
+    {
+      "parameters": {
+        "neck_height_mm": 2.0,
+        "head_forward_mm": -1.5
+      },
+      "min_normal_dot_ratio": 0.9943169002757972
+    },
+    {
+      "parameters": {
+        "neck_height_mm": 2.0,
+        "head_forward_mm": 1.5
+      },
+      "min_normal_dot_ratio": 0.9982517757841256
+    }
+  ],
+  "screening": {
+    "channel_right_valid_rows": 576,
+    "channel_reserve_1_2_passes": 0,
+    "external_right_valid_rows": 188,
+    "strict_ring_and_socket_gate_passes": 0,
+    "local_patch_candidates": 16
+  },
+  "global_self_intersections": "NOT_RUN",
+  "full_hand_pair_motion": "NOT_RUN; analytic peg check only",
+  "armor_alignment": "NOT_RUN; armor mesh not available",
+  "manufacturing_release": false,
+  "blender_gui": "NOT_RUN",
+  "slicer": "NOT_RUN",
+  "note": "Exterior face exposed; recess measured against original curved arm, not real paired gap. Strict ring screen not passed; structural validation pending. Axial backing and sampled hand-socket separation are not certified minimum wall thickness."
+}

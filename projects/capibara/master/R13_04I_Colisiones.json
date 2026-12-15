@@ -1,0 +1,16 @@
+[
+  {
+    "side": "L",
+    "grid_mm": 0.25,
+    "shoulder_gold_overlap_mm3": 0.0,
+    "shoulder_other_overlap_mm3": 0.0,
+    "gold_other_overlap_mm3": 0.0
+  },
+  {
+    "side": "R",
+    "grid_mm": 0.25,
+    "shoulder_gold_overlap_mm3": 0.0,
+    "shoulder_other_overlap_mm3": 0.0,
+    "gold_other_overlap_mm3": 0.0
+  }
+]

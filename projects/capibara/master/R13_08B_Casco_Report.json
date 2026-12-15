@@ -1,0 +1,20 @@
+{
+  "revision": "R13.08B",
+  "grid_mm": 0.2,
+  "original_helmet_head_overlap_voxels": 130,
+  "corrected_helmet_head_overlap_voxels": 0,
+  "original_helmet_mask_overlap_voxels": 33,
+  "corrected_helmet_original_mask_overlap_voxels": 33,
+  "vertex_distance_to_head_approx_min_before": -0.12439694255590439,
+  "vertex_distance_to_head_approx_min_after": 0.2301752269268036,
+  "vertices_moved_gt_001": 5289,
+  "max_displacement_mm": 0.38911811411622027,
+  "face_normal_flips_gt90deg": 0,
+  "watertight": true,
+  "winding_consistent": true,
+  "odd_rays": 0,
+  "volume_before": 9315.320551242448,
+  "volume_after": 9278.886712596504,
+  "corrected_helmet_corrected_mask_overlap_voxels": 0,
+  "accepted_candidate": true
+}

@@ -1,0 +1,168 @@
+{
+  "revision": "R12C20EF",
+  "arms": {
+    "P06_05": {
+      "before": {
+        "count": 11243,
+        "min": 0.29952730461072363,
+        "median": 2.257181280720302,
+        "p90": 7.857062044185091,
+        "negative": 0,
+        "within_1": 0.24317353019656676
+      },
+      "after": {
+        "count": 11243,
+        "min": 0.22452730461072345,
+        "median": 2.180585764135995,
+        "p90": 7.759896694213045,
+        "negative": 0,
+        "within_1": 0.27065729787423287
+      },
+      "quality": {
+        "vertices": 9787,
+        "faces": 19600,
+        "closed_before": true,
+        "closed_after": true,
+        "normal_changes_ge90": 0,
+        "new_degenerate": 0,
+        "volume_before": 4894.987709938418,
+        "volume_after": 4646.599830942123,
+        "max_displacement": 1.0656306580420665
+      },
+      "scale_of_field": 0.5,
+      "seat_translation_mm": 0.075,
+      "outer_compression_fraction": 0.1,
+      "outer_threshold_axis_mm": 8.574596581000495,
+      "file": "R12C20EF_P06_05.npz",
+      "sha256": "7f4dcb43cda3ecf071d4c5c675853c4f5e1fe4585eb872a501fd5b122812d168"
+    },
+    "P06_06": {
+      "before": {
+        "count": 11242,
+        "min": 0.29352668050203423,
+        "median": 2.2536974678014596,
+        "p90": 7.840026679405659,
+        "negative": 0,
+        "within_1": 0.2455968688845401
+      },
+      "after": {
+        "count": 11242,
+        "min": 0.2185266805020314,
+        "median": 2.1759046854957993,
+        "p90": 7.747309819000882,
+        "negative": 0,
+        "within_1": 0.27263832058352605
+      },
+      "quality": {
+        "vertices": 9786,
+        "faces": 19598,
+        "closed_before": true,
+        "closed_after": true,
+        "normal_changes_ge90": 0,
+        "new_degenerate": 0,
+        "volume_before": 4894.606709355994,
+        "volume_after": 4646.3018825972695,
+        "max_displacement": 1.0659285913969567
+      },
+      "scale_of_field": 0.5,
+      "seat_translation_mm": 0.075,
+      "outer_compression_fraction": 0.1,
+      "outer_threshold_axis_mm": 8.567622895890757,
+      "file": "R12C20EF_P06_06.npz",
+      "sha256": "4ea870345ff28637e2bc24e049987387de79560007e1a906787f7e6e7ad9da8a"
+    }
+  },
+  "boots": {
+    "P05_02": {
+      "before_extents": [
+        33.36399841308594,
+        56.6300048828125,
+        28.7239990234375
+      ],
+      "after_extents": [
+        30.48651704273047,
+        45.641122115624995,
+        25.967841034451467
+      ],
+      "protected_vertices": 4198,
+      "protected_max_change": 0.0,
+      "quality": {
+        "vertices": 7745,
+        "faces": 15580,
+        "closed_before": true,
+        "closed_after": true,
+        "normal_changes_ge90": 0,
+        "new_degenerate": 0,
+        "volume_before": 21661.988901208373,
+        "volume_after": 14789.058309440166,
+        "max_displacement": 7.097947944747087
+      },
+      "strength": 1,
+      "file": "R12C20EF_P05_02.npz",
+      "sha256": "b7e9cedf46dd1cec9e1614b3ed20e04a9af0a638a520b306faba9a9b11cc4595"
+    },
+    "P05_03": {
+      "before_extents": [
+        33.36399841308594,
+        56.6300048828125,
+        28.7239990234375
+      ],
+      "after_extents": [
+        30.486879562730472,
+        45.64056457962499,
+        25.967841034451467
+      ],
+      "protected_vertices": 4194,
+      "protected_max_change": 0.0,
+      "quality": {
+        "vertices": 7709,
+        "faces": 15500,
+        "closed_before": false,
+        "closed_after": false,
+        "normal_changes_ge90": 0,
+        "new_degenerate": 0,
+        "volume_before": 21659.371519012922,
+        "volume_after": 14791.365305639605,
+        "max_displacement": 7.098201937143643
+      },
+      "strength": 1,
+      "file": "R12C20EF_P05_03.npz",
+      "sha256": "60898515717d916b654ce00b7e10554a2e0ed725a33dd76c8a1136f829fede5a"
+    }
+  },
+  "base": {
+    "translation_mm": [
+      -115,
+      0,
+      -48.79556331893145
+    ],
+    "sole_samples": 26108,
+    "support_surface_samples": 26108,
+    "gap_under_sole": {
+      "count": 26108,
+      "min": 0.14999999999999858,
+      "median": 0.15327976226807039,
+      "p90": 3.698402958747508,
+      "negative": 0,
+      "within_1": 0.8197104335835759
+    },
+    "boot_min_z": -14.55583083871416,
+    "note": "Visual candidate; stability and attachment not verified. Original side-by-side location available."
+  },
+  "limits": [
+    "Projection checks, not full 3D collision",
+    "Original arm magnet recesses not redesigned",
+    "Original right boot is open; no print release",
+    "Blender runtime not executed"
+  ],
+  "package_validation": {
+    "source_files_changed": [
+      "setup_master.py"
+    ],
+    "body_hashes_verified": 13,
+    "original_components_verified": 56,
+    "new_shape_keys": 4,
+    "python_ast": "PASS",
+    "blender_runtime": "NOT_RUN"
+  }
+}

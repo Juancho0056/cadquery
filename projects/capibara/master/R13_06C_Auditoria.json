@@ -1,0 +1,191 @@
+{
+  "revision": "R13.06C",
+  "status": "audit only, no mesh modification",
+  "magnetic": [
+    {
+      "name": "front_L",
+      "rays": 569,
+      "body_floor_expected_mm": 0.0,
+      "body_floor_min_max_mm": [
+        -0.0,
+        -0.0
+      ],
+      "armor_floor_expected_mm": 4.9,
+      "armor_floor_min_max_mm": [
+        4.899998,
+        4.900001
+      ],
+      "axis_offset_mm": 0.0,
+      "magnet_face_gap_mm": [
+        2.199998,
+        2.2000009999999994
+      ],
+      "magnet_overlap_samples": 0,
+      "body_hits": 569,
+      "armor_hits": 569,
+      "body_installation": "internal; magnet face at floor",
+      "armor_center": [
+        -8.886715876866646,
+        -28.186184872024143,
+        43.52931788456913
+      ],
+      "body_floor_center": [
+        -8.886715876866646,
+        -28.186184872024143,
+        43.52931788456913
+      ],
+      "normal": [
+        -0.07297479421910118,
+        -0.9501281242151168,
+        0.30320162760800534
+      ]
+    },
+    {
+      "name": "front_R",
+      "rays": 569,
+      "body_floor_expected_mm": 0.0,
+      "body_floor_min_max_mm": [
+        0.0,
+        0.0
+      ],
+      "armor_floor_expected_mm": 4.9,
+      "armor_floor_min_max_mm": [
+        4.899998,
+        4.900002
+      ],
+      "axis_offset_mm": 0.0,
+      "magnet_face_gap_mm": [
+        2.199998,
+        2.2000019999999996
+      ],
+      "magnet_overlap_samples": 0,
+      "body_hits": 569,
+      "armor_hits": 569,
+      "body_installation": "internal; magnet face at floor",
+      "armor_center": [
+        8.886715876866646,
+        -28.18618487202415,
+        43.529317884569124
+      ],
+      "body_floor_center": [
+        8.886715876866646,
+        -28.18618487202415,
+        43.529317884569124
+      ],
+      "normal": [
+        0.07297479421910107,
+        -0.9501281242151154,
+        0.3032016276080097
+      ]
+    },
+    {
+      "name": "arm_L",
+      "rays": 569,
+      "body_floor_expected_mm": -2.700000000000002,
+      "body_floor_min_max_mm": [
+        -2.7,
+        -2.7
+      ],
+      "armor_floor_expected_mm": 5.0,
+      "armor_floor_min_max_mm": [
+        4.984594,
+        5.0
+      ],
+      "axis_offset_mm": 2.7822109252321576e-15,
+      "magnet_face_gap_mm": [
+        2.2845940000000002,
+        2.3
+      ],
+      "magnet_overlap_samples": 0,
+      "body_hits": 569,
+      "armor_hits": 569,
+      "body_installation": "external; magnet face 2.7 mm beyond floor",
+      "armor_center": [
+        -36.334519971306364,
+        1.738,
+        46.35675845177934
+      ],
+      "body_floor_center": [
+        -34.12030027766649,
+        1.738,
+        44.81169173856035
+      ],
+      "normal": [
+        -0.8200813680147678,
+        0.0,
+        0.57224693082185
+      ]
+    },
+    {
+      "name": "arm_R",
+      "rays": 569,
+      "body_floor_expected_mm": -2.700000000000002,
+      "body_floor_min_max_mm": [
+        -2.7,
+        -2.7
+      ],
+      "armor_floor_expected_mm": 5.0,
+      "armor_floor_min_max_mm": [
+        4.984594,
+        5.0
+      ],
+      "axis_offset_mm": 2.7822109252321576e-15,
+      "magnet_face_gap_mm": [
+        2.2845940000000002,
+        2.3
+      ],
+      "magnet_overlap_samples": 0,
+      "body_hits": 569,
+      "armor_hits": 569,
+      "body_installation": "external; magnet face 2.7 mm beyond floor",
+      "armor_center": [
+        36.33317828804247,
+        1.738,
+        46.35582223476497
+      ],
+      "body_floor_center": [
+        34.11895859440259,
+        1.738,
+        44.81075552154598
+      ],
+      "normal": [
+        0.8200813680147678,
+        0.0,
+        0.57224693082185
+      ]
+    }
+  ],
+  "yellow_current_body_axis": {
+    "disk_rays": 569,
+    "hits": 274,
+    "center_ray_hits": 2,
+    "hypothetical_yellow_face_center_mm": [
+      -0.1355079,
+      31.040199243224347,
+      28.28172864200525
+    ],
+    "body_active_face_center_mm": [
+      -7.838424487597574e-15,
+      29.713679044820548,
+      32.26044346034195
+    ],
+    "hypothetical_lateral_offset_mm": 3.705216761509638,
+    "hypothetical_axial_offset_mm": 1.9696595095639682,
+    "hypothetical_axis_angle_deg": 12.646574920854993,
+    "warning": "Comparison to hypothetical disk face from R12C20C, not measured actual socket; existing cavity deformed."
+  },
+  "yellow_belt_Y_projection": {
+    "nearest_vertex_pair_mm_upper_bound": 0.5133484320656853,
+    "grid_step_mm": 0.2,
+    "interval_pairs": 0,
+    "overlap_pairs_gt_0_02mm": 0,
+    "max_overlap_mm": 0,
+    "min_signed_gap_mm": null,
+    "skipped_odd_rays": 3
+  },
+  "limitations": [
+    "Neutral pose static meshes, sampled axial ray checks; not full collision detection.",
+    "Back R13.03A absent; yellow geometry reference, not printable.",
+    "No Blender or physical test."
+  ]
+}

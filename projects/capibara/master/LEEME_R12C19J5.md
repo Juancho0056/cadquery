@@ -1,0 +1,4 @@
+# R12C.19J.5 — Discos laterales originales del casco
+Extraer el ZIP completo en una carpeta nueva. Abrir Blender y ejecutar solo setup_master.py; guardar como .blend.
+Dos discos P01_03 y P01_04 aparecen en Armadura_05_Discos_laterales_casco_CANDIDATOS. La cara ancha mira hacia el casco y el escalon menor hacia el exterior. Color dorado de inspeccion provisional. Son objetos independientes, hijos del casco (sus transformaciones siguen al casco; las Shape Keys del casco no arrastran los discos).
+Para volver a J4 poner ENABLE_R12C19J5_DISCS=False antes de ejecutar en una escena nueva. No se cambia la geometria del cuerpo, casco, mascara ni originales. Holgura medida por proyeccion sobre rejilla de 0.1 mm, no certifica encastre, adhesivo, montaje o colision tridimensional. Blender no ejecutado. NO imprimir.

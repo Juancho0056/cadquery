@@ -1,0 +1,238 @@
+{
+  "revision": "R12C20D",
+  "source_master": "Capibara_R12C20C_Blender.zip",
+  "source_id": "P05_01",
+  "geometry_sha256": "49334ebf8fc930c519ebd523a1b5e8fc65219987aad6a4bebc3135323eeb9724",
+  "before": {
+    "samples": 23023,
+    "neg": 19317,
+    "minimum": -9.140055299643048,
+    "median": -0.6169661524001988,
+    "ring_samples": 17963,
+    "ring_neg": 14645,
+    "ring_min": -1.877177711176813,
+    "ring_median": -0.45669468745215624,
+    "ring_close": 0.1653955352669376,
+    "normals": 0,
+    "minarea": 1.7345620292970213e-06,
+    "volume": 9363.305267368427,
+    "closed": true,
+    "winding": true,
+    "overlaps": {
+      "P03_01": [
+        0,
+        0.0,
+        0.0
+      ],
+      "P03_02": [
+        0,
+        0.0,
+        0.0
+      ],
+      "P05_04": [
+        0,
+        0.0,
+        0.0
+      ],
+      "P05_02": [
+        0,
+        0.0,
+        0.0
+      ],
+      "P05_03": [
+        0,
+        0.0,
+        0.0
+      ],
+      "P06_05": [
+        0,
+        0.0,
+        0.0
+      ],
+      "P06_06": [
+        0,
+        0.0,
+        0.0
+      ],
+      "Foot_L": [
+        0,
+        0.0,
+        0.0
+      ],
+      "Foot_R": [
+        0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "after": {
+    "samples": 24007,
+    "neg": 0,
+    "minimum": 0.13872124864994362,
+    "median": 0.688778565862858,
+    "ring_samples": 17963,
+    "ring_neg": 0,
+    "ring_min": 0.13872124864994362,
+    "ring_median": 0.6800532282705163,
+    "ring_close": 0.965206257306686,
+    "normals": 0,
+    "minarea": 1.9978127887073745e-06,
+    "volume": 10526.364520814626,
+    "closed": true,
+    "winding": true,
+    "overlaps": {
+      "P03_01": [
+        0,
+        0.0,
+        0.0
+      ],
+      "P03_02": [
+        0,
+        0.0,
+        0.0
+      ],
+      "P05_04": [
+        0,
+        0.0,
+        0.0
+      ],
+      "P05_02": [
+        0,
+        0.0,
+        0.0
+      ],
+      "P05_03": [
+        0,
+        0.0,
+        0.0
+      ],
+      "P06_05": [
+        0,
+        0.0,
+        0.0
+      ],
+      "P06_06": [
+        0,
+        0.0,
+        0.0
+      ],
+      "Foot_L": [
+        0,
+        0.0,
+        0.0
+      ],
+      "Foot_R": [
+        0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "blender_float32_simulation": {
+    "samples": 24007,
+    "neg": 0,
+    "minimum": 0.1387220302844412,
+    "median": 0.6887778476940625,
+    "ring_samples": 17963,
+    "ring_neg": 0,
+    "ring_min": 0.1387220302844412,
+    "ring_median": 0.6800532978587306,
+    "ring_close": 0.965206257306686,
+    "normals": 0,
+    "minarea": 1.990185410283819e-06,
+    "volume": 10526.364518981849,
+    "closed": true,
+    "winding": true,
+    "overlaps": {
+      "P03_01": [
+        0,
+        0.0,
+        0.0
+      ],
+      "P03_02": [
+        0,
+        0.0,
+        0.0
+      ],
+      "P05_04": [
+        0,
+        0.0,
+        0.0
+      ],
+      "P05_02": [
+        0,
+        0.0,
+        0.0
+      ],
+      "P05_03": [
+        0,
+        0.0,
+        0.0
+      ],
+      "P06_05": [
+        0,
+        0.0,
+        0.0
+      ],
+      "P06_06": [
+        0,
+        0.0,
+        0.0
+      ],
+      "Foot_L": [
+        0,
+        0.0,
+        0.0
+      ],
+      "Foot_R": [
+        0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "grid_angle_deg": 1,
+  "grid_height_mm": 0.2,
+  "grid_z_range_mm": [
+    0,
+    32
+  ],
+  "ring_z_min_mm": 15.5,
+  "vertex_count": 104976,
+  "triangle_count": 210026,
+  "max_displacement_mm": 2.5,
+  "max_radial_displacement_mm": 2.0472057941454693,
+  "max_down_mm": 2.5,
+  "bounds_before_mm": [
+    [
+      -34.88799667358407,
+      -33.87300109250398,
+      6.874005301132183
+    ],
+    [
+      34.887996673583885,
+      35.873001108026656,
+      27.125994714036516
+    ]
+  ],
+  "bounds_after_mm": [
+    [
+      -35.721876857468686,
+      -34.41668766085937,
+      4.374005301132183
+    ],
+    [
+      35.719853526019335,
+      36.312981287173244,
+      27.125994714036516
+    ]
+  ],
+  "volume_change_percent": 12.42146037360885,
+  "limitations": [
+    "Radial projected envelope test, not exact solid intersection or global wall thickness. Negative reference gaps are projected overlap, not certified penetration depth. Counts vary where footprint changes.",
+    "Rear G booleans not evaluated; original adapted shell used for obstacle test.",
+    "Lower tabs moved down; magnetic interfaces not designed, installation path for belt not tested.",
+    "Volume increase is geometric, not sliced material. No manufacturing approval. Blender GUI/runtime not executed."
+  ]
+}

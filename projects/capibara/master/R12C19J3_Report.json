@@ -1,0 +1,71 @@
+{
+  "revision": "R12C19J3",
+  "status": "EXPERIMENTAL",
+  "scope": "Solo mascara P01_02; casco J2 y posiciones conservados",
+  "method": "Extension local de bordes por proyecciones y ajuste suave local por campo de distancia; no remallado ni escala general",
+  "vertex_screen_grid_mm": 0.3,
+  "vertex_screen_mask_helmet_before_over_0_25": 155,
+  "vertex_screen_mask_helmet_after_over_0_25": 2,
+  "vertex_screen_mask_helmet_max_before_mm": 0.599486175026945,
+  "vertex_screen_mask_helmet_max_after_mm": 0.28313308033002893,
+  "vertex_screen_body_upper_muzzle_after_min_mm": 0.36904577562220786,
+  "bidirectional_screen_grid_mm": 0.4,
+  "metrics": {
+    "before": {
+      "mask_helmet_bidirectional_samples": 60000,
+      "penetration_over_0_4": 38,
+      "max_sample_penetration_mm": 0.6038660278536048,
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_mm3": 4503.6894171684835,
+      "odd_rays": 0
+    },
+    "after": {
+      "mask_helmet_bidirectional_samples": 60000,
+      "penetration_over_0_4": 0,
+      "max_sample_penetration_mm": 0.11371354567839088,
+      "watertight": true,
+      "winding_consistent": true,
+      "volume_mm3": 4596.608851173204,
+      "odd_rays": 0
+    }
+  },
+  "topology": {
+    "vertices": 29470,
+    "faces": 59026,
+    "degenerate_before": 0,
+    "degenerate_after": 0,
+    "normal_dot_nonpositive_nondegenerate": 2,
+    "max_vertex_displacement_mm": 1.6181542679991354,
+    "vertices_moved_over_0_001_mm": 15390
+  },
+  "projected_gaps": [
+    {
+      "view": "superior",
+      "before_samples": 4041,
+      "after_same_roi_samples": 3017,
+      "after_recomputed_roi_samples": 3149,
+      "sample_area_mm2": 0.04
+    },
+    {
+      "view": "frontal",
+      "before_samples": 495,
+      "after_same_roi_samples": 127,
+      "after_recomputed_roi_samples": 189,
+      "sample_area_mm2": 0.04
+    },
+    {
+      "view": "lateral",
+      "before_samples": 1064,
+      "after_same_roi_samples": 908,
+      "after_recomputed_roi_samples": 1043,
+      "sample_area_mm2": 0.04
+    }
+  ],
+  "limitations": [
+    "Solo cribado discreto; sin prueba de autointersecciones, espesor global ni trayectoria de montaje.",
+    "Hueco superior y lateral residual. No se modifico la lengueta morada.",
+    "Blender y prueba fisica no ejecutados. No imprimir."
+  ],
+  "geometry_sha256": "d89dc9fa8656be2d40aca0cc7d711aa04251dc8e4a16b393cd3cc50c4ac33c99"
+}

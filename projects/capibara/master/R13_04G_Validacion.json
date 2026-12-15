@@ -1,0 +1,187 @@
+{
+  "revision": "R13.04G",
+  "plate_mm": [
+    256,
+    256
+  ],
+  "parts": [
+    {
+      "name": "01_Hombrera_L_P06_02_SIN_IMAN_NUEVO",
+      "color": "Rojo",
+      "magnet": "Original, accesorio sin asiento nuevo",
+      "vertices": 19143,
+      "faces": 38372,
+      "painted": 7651,
+      "bounds": [
+        [
+          33.77900052070618,
+          76.71100616455078,
+          0.0
+        ],
+        [
+          60.22099947929382,
+          107.28899383544922,
+          24.037994384765625
+        ]
+      ],
+      "closed": true,
+      "winding": true
+    },
+    {
+      "name": "02_Union_DORADA_L_P06_05",
+      "color": "Dorado",
+      "magnet": "6.2 x 2.85 mm",
+      "vertices": 173817,
+      "faces": 347630,
+      "painted": 44764,
+      "bounds": [
+        [
+          90.15983899,
+          81.449746609,
+          0.0
+        ],
+        [
+          111.84016101,
+          102.55025339100001,
+          17.354399529
+        ]
+      ],
+      "closed": true,
+      "winding": true
+    },
+    {
+      "name": "03_Antebrazo_L_P06_04",
+      "color": "Rojo",
+      "magnet": "6.2 x 2.95 mm",
+      "vertices": 235100,
+      "faces": 470196,
+      "painted": 86869,
+      "bounds": [
+        [
+          142.9405172,
+          80.5400003,
+          0.0
+        ],
+        [
+          167.0594828,
+          103.4599997,
+          24.0356088
+        ]
+      ],
+      "closed": true,
+      "winding": true
+    },
+    {
+      "name": "04_Mano_L_P06_07",
+      "color": "Rojo",
+      "magnet": "6.2 x 2.95 mm",
+      "vertices": 162072,
+      "faces": 324140,
+      "painted": 78054,
+      "bounds": [
+        [
+          199.5800002,
+          82.82,
+          0.0
+        ],
+        [
+          218.4199998,
+          101.18,
+          22.4268129
+        ]
+      ],
+      "closed": true,
+      "winding": true
+    },
+    {
+      "name": "01_Hombrera_R_P06_01_SIN_IMAN_NUEVO",
+      "color": "Rojo",
+      "magnet": "Original, accesorio sin asiento nuevo",
+      "vertices": 19159,
+      "faces": 38422,
+      "painted": 7686,
+      "bounds": [
+        [
+          33.77900052070618,
+          148.70999145507812,
+          0.0
+        ],
+        [
+          60.22099947929382,
+          179.29000854492188,
+          24.03601837158203
+        ]
+      ],
+      "closed": true,
+      "winding": true
+    },
+    {
+      "name": "02_Union_DORADA_R_P06_06",
+      "color": "Dorado",
+      "magnet": "6.2 x 2.85 mm",
+      "vertices": 173840,
+      "faces": 347676,
+      "painted": 44626,
+      "bounds": [
+        [
+          90.159821066,
+          153.450465202,
+          0.0
+        ],
+        [
+          111.840178934,
+          174.549534798,
+          17.354040739
+        ]
+      ],
+      "closed": true,
+      "winding": true
+    },
+    {
+      "name": "03_Antebrazo_R_P06_03",
+      "color": "Rojo",
+      "magnet": "6.2 x 2.95 mm",
+      "vertices": 235098,
+      "faces": 470192,
+      "painted": 86867,
+      "bounds": [
+        [
+          142.9400181,
+          152.5400003,
+          0.0
+        ],
+        [
+          167.0599819,
+          175.4599997,
+          24.0337396
+        ]
+      ],
+      "closed": true,
+      "winding": true
+    },
+    {
+      "name": "04_Mano_R_P06_08",
+      "color": "Rojo",
+      "magnet": "6.2 x 2.95 mm",
+      "vertices": 161988,
+      "faces": 323972,
+      "painted": 77715,
+      "bounds": [
+        [
+          199.5949563,
+          154.82,
+          0.0
+        ],
+        [
+          218.4050437,
+          173.18,
+          22.4093744
+        ]
+      ],
+      "closed": true,
+      "winding": true
+    }
+  ],
+  "min_xy_bbox_gap_mm": 29.938821586706183,
+  "notes": "Shoulder orientation candidate; no new accessory seat. Support marks require slicer check."
+}

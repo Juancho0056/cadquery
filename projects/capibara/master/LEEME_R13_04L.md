@@ -1,0 +1,12 @@
+# R13.04L — Diagnóstico de hombreras (no definitivo)
+
+Base: maestro R13.08B (incluye los ajustes del casco y las mallas J de brazos impresas en K). No se modifican las mallas de la armadura, las muñecas ni el cuerpo. El espaldar visual sigue siendo la referencia anterior.
+
+## 1. Prueba de retención con las piezas existentes
+Imprimir los seis separadores planos (dos de cada espesor: 0,8 / 1,2 / 1,6 mm). No necesitan soportes. Usar capa de 0,16 mm, PETG, 4 paredes. No insertar el separador dentro del agujero; colocarlo entre los dos bordes anulares de las bocas de imán, únicamente en posición enfrentada. No pegar ni apilar. Sujetar el brazo con la mano al acercar la hombrera para comprobar primero que atraen y no repelen. Probar de menor a mayor espesor y comprobar si se puede retirar la hombrera sin desprender el brazo. Si el aro no apoya bien o se pierde la retención, descartar ese espesor. No son piezas finales de la armadura. Mantener imanes y aros pequeños lejos de niños y mascotas.
+
+## 2. Capturar la pose correcta
+Descomprimir el maestro R13.08B; si se usa el parche ligero, extraerlo en la misma carpeta. Abrir Blender con escena nueva y ejecutar `setup_R13_04L.py` desde Text Editor. Seleccionar una hombrera y mover/rotar en Object Mode (G/R). No escalar. Las guías rojas y verdes muestran los centros, ejes y bordes de las bocas magnéticas y siguen a las piezas. Los pivotes de hombreras están en la boca magnética. Si se desea cambiar la hombrera de lado, moverla al lado correcto sin modificar la unión dorada. Cuando se vea como en el montaje físico, ejecutar `exportar_poses_R13_04L.py` y compartir `R13_04L_Poses_Usuario.json` o guardar y compartir el .blend. El JSON registra la desviación lateral, separación axial y ángulo relativo; no genera una nueva malla. No ejecutar setup dos veces en la misma escena.
+
+## 3. Límites
+En J las bocas nominales están separadas 0,20 mm y los imanes de 2,7 mm en asientos de 2,95 mm dan 0,70 mm de separación entre caras si están al fondo. El informe anterior R13.06C estima aproximadamente 2,28–2,30 mm entre caras de imanes de cuerpo y brazo. No es una medida de fuerza ni una verificación de polaridades. El desplazamiento real observado en las fotos no puede deducirse de forma exacta de una foto. No se han perforado ni reorientado las hombreras definitivas. La guía y exportador se comprueban sintácticamente; no se ejecutaron en Blender. El 3MF de aros fue comprobado geométricamente; no se ejecutó Bambu Studio. La corrección definitiva necesita la pose física y la prueba de retención.

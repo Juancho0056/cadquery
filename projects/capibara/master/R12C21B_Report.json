@@ -1,0 +1,100 @@
+{
+  "revision": "R12C21B",
+  "source": "R12C21A",
+  "method": "Neutral pose. Parallel rays, 0.15 mm lattice plus concentric rings; even/odd base parity, 0.15 mm distance to crossings, first exit after base for contiguous axial floor thickness; not 3D collision, wall thickness or force certification.",
+  "common_passing_parameter_sets": 305,
+  "passing_thicknesses_mm": [
+    0.5,
+    0.8,
+    1.0,
+    1.2
+  ],
+  "chest_proposed_seats": [
+    {
+      "name": "front_L",
+      "part": "P03_01",
+      "center": [
+        -8.886715876866646,
+        -28.186184872024143,
+        43.52931788456913
+      ],
+      "normal": [
+        -0.07297479421910118,
+        -0.9501281242151168,
+        0.30320162760800534
+      ],
+      "mouth_mm": 2.0500000000000003,
+      "floor_mm": 3.2,
+      "base_mm": 3.8,
+      "diameter_outer_mm": 9.4,
+      "diameter_bore_mm": 6.2,
+      "chamfer_mm": 0.3,
+      "depth_mm": 1.15,
+      "magnet_thickness_mm": 1.0,
+      "dry_face_gap_mm": 2.2,
+      "refined_samples": 4614,
+      "minimum_body_clearance_mm": 0.32190600000000025,
+      "minimum_outer_reserve_mm": 1.5080229999999997,
+      "minimum_contiguous_floor_mm": 1.5080229999999997,
+      "minimum_base_outer_reserve_mm": 0.7877949999999996,
+      "base_inside_fraction": 1.0,
+      "neighbor_overlap_rays": {
+        "P01_01": 0,
+        "P01_02": 0,
+        "P05_01": 0,
+        "P06_05": 0,
+        "P06_06": 0
+      },
+      "pass_screen": true
+    },
+    {
+      "name": "front_R",
+      "part": "P03_01",
+      "center": [
+        8.886715876866646,
+        -28.18618487202415,
+        43.529317884569124
+      ],
+      "normal": [
+        0.07297479421910107,
+        -0.9501281242151154,
+        0.3032016276080097
+      ],
+      "mouth_mm": 2.0500000000000003,
+      "floor_mm": 3.2,
+      "base_mm": 3.8,
+      "diameter_outer_mm": 9.4,
+      "diameter_bore_mm": 6.2,
+      "chamfer_mm": 0.3,
+      "depth_mm": 1.15,
+      "magnet_thickness_mm": 1.0,
+      "dry_face_gap_mm": 2.2,
+      "refined_samples": 4614,
+      "minimum_body_clearance_mm": 0.32195900000000033,
+      "minimum_outer_reserve_mm": 1.5746579999999994,
+      "minimum_contiguous_floor_mm": 1.5584189999999998,
+      "minimum_base_outer_reserve_mm": 0.8724129999999994,
+      "base_inside_fraction": 1.0,
+      "neighbor_overlap_rays": {
+        "P01_01": 0,
+        "P01_02": 0,
+        "P05_01": 0,
+        "P06_05": 0,
+        "P06_06": 0
+      },
+      "pass_screen": true
+    }
+  ],
+  "alternative": "6x1 mm ferromagnetic steel disk only after separate strength test; not validated.",
+  "body_magnet_mm": [
+    6,
+    2.7
+  ],
+  "chest_candidate_magnet_mm": [
+    6,
+    1
+  ],
+  "physical_force": "NOT_RUN: prior equal-thickness magnet tests do not establish force for asymmetric pair",
+  "blender_runtime": "NOT_RUN",
+  "manufacturing_release": false
+}

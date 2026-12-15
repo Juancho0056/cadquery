@@ -1,0 +1,115 @@
+{
+  "revision": "R12C19J",
+  "poses": {
+    "P01_01": {
+      "R": [
+        [
+          2.220446049250313e-16,
+          1.0,
+          0.0
+        ],
+        [
+          -0.9979039852492608,
+          2.215791961577864e-16,
+          0.06471194807485621
+        ],
+        [
+          0.06471194807485621,
+          -1.4368938944210587e-17,
+          0.9979039852492608
+        ]
+      ],
+      "t": [
+        -136.24113464355472,
+        144.66347887645583,
+        49.492253624614676
+      ],
+      "status": "R12C19J: casco original, pose candidata sin escalado",
+      "metrics": {
+        "sample_count": 9335,
+        "fraction_below_minus_0_4_mm": 0.060632029994643816,
+        "max_sample_penetration_mm": 1.7267519535727678
+      }
+    },
+    "P01_02": {
+      "R": [
+        [
+          2.2204460492503128e-16,
+          -0.9999999999999999,
+          0.0
+        ],
+        [
+          0.9791967640262537,
+          2.174253586120786e-16,
+          -0.2029130289570217
+        ],
+        [
+          0.2029130289570217,
+          4.505574334890332e-17,
+          0.9791967640262537
+        ]
+      ],
+      "t": [
+        137.7841186523437,
+        -84.28729989614322,
+        51.16333204407415
+      ],
+      "status": "R12C19J: mascara original, pose candidata sin escalado",
+      "metrics": {
+        "body": {
+          "sample_count": 4245,
+          "fraction_below_minus_0_4_mm": 0.0016489988221436984,
+          "max_sample_penetration_mm": 0.5293355396868499
+        },
+        "helmet": {
+          "sample_count": 2221,
+          "fraction_below_minus_0_4_mm": 0.045024763619991,
+          "max_sample_penetration_mm": 1.316797078212479
+        }
+      }
+    }
+  },
+  "search": {
+    "helmet_evaluations": 378,
+    "mask_evaluations": 336,
+    "helmet_angle_deg": -3.710314162243216,
+    "mask_angle_deg": 11.707356957350225,
+    "grid_mm": 0.65,
+    "helmet_bounds": [
+      [
+        -26.87400817871094,
+        -43.456479880836994,
+        63.021314322677654
+      ],
+      [
+        26.874008178710938,
+        29.80110820470656,
+        109.27027809267804
+      ]
+    ],
+    "mask_bounds": [
+      [
+        -24.73300170898437,
+        -39.40462665074686,
+        63.81626160027398
+      ],
+      [
+        24.733001708984375,
+        -10.880230669269245,
+        106.2991921578226
+      ]
+    ],
+    "method": "Cribado bidireccional mediante campo de distancia de ocupacion por paridad axial; rayos impares omitidos; no certifica colision continua."
+  },
+  "odd_rays": {
+    "Body_upper": 0,
+    "Ear_L": 0,
+    "Ear_R": 0,
+    "Muzzle": 0,
+    "Nose_mouth": 0,
+    "Eye_L": 0,
+    "Eye_R": 0,
+    "helmet": 0,
+    "mask": 0
+  }
+}

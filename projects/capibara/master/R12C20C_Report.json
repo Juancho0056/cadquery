@@ -1,0 +1,94 @@
+{
+  "revision": "R12C20C",
+  "source_master": "Capibara_R12C20B_Blender.zip",
+  "geometry_sha256": "d369c47509555c3c0ddef4113306d8365b71cd4c3b5393058ba00b9788f0145c",
+  "source_id": "P05_04",
+  "before": {
+    "n": 9019,
+    "min": 0.17251278846478613,
+    "median": 2.4867555060208595,
+    "max": 5.124324390529164,
+    "neg": 0,
+    "close": 0.13549173966071626,
+    "normals": 0,
+    "minarea": 2.0130537450313594e-06,
+    "volume": 374.9683370786843,
+    "closed": true,
+    "winding": true,
+    "overlap": [
+      [
+        0,
+        0.0
+      ],
+      [
+        0,
+        0.0
+      ]
+    ]
+  },
+  "after": {
+    "n": 9019,
+    "min": 0.16000000000047976,
+    "median": 0.6517069946633534,
+    "max": 3.4883740876100084,
+    "neg": 0,
+    "close": 0.8115090364785453,
+    "normals": 0,
+    "minarea": 2.174515720148567e-06,
+    "volume": 374.96833707868444,
+    "closed": true,
+    "winding": true,
+    "overlap": [
+      [
+        0,
+        0.0
+      ],
+      [
+        0,
+        0.0
+      ]
+    ]
+  },
+  "grid_step_mm": 0.1,
+  "vertex_count": 797,
+  "triangle_count": 1616,
+  "max_inward_shift_mm": 2.787073889120051,
+  "max_outward_shift_mm": 0.09999999999999987,
+  "width_height_unchanged": true,
+  "magnetic": {
+    "floor_center_after_mm": [
+      -0.1355079,
+      33.539719004926745,
+      27.26074825
+    ],
+    "candidate_axis": [
+      0.0,
+      0.9257480598897766,
+      -0.3781408859278704
+    ],
+    "hypothetical_yellow_face_mm": [
+      -0.1355079,
+      31.040199243224347,
+      28.28172864200525
+    ],
+    "candidate_body_face_mm": [
+      -0.1355079,
+      28.910978705477863,
+      29.151452679639352
+    ],
+    "candidate_face_gap_mm": 2.3,
+    "candidate_move_mm": 3.2138005383403994,
+    "candidate_body_cover_min_mm": 1.4157606499355815,
+    "candidate_body_cover_max_mm": 3.531975526014648,
+    "candidate_footprint_samples": 740,
+    "candidate_footprint_hits": 740,
+    "max_projected_rim_radius_mm": 3.5510561809129406,
+    "warning": "Hypothetical 2.7 mm disk only; original 4.61 mm bore is deformed, no validated disk fit. Body face candidate is only guide, no body modification; cover axial to exterior not structural thickness."
+  },
+  "limitations": [
+    "Axial projection only, original back without evaluated G booleans; full 3D collision not certified.",
+    "Affine shear of Y vs Z moves both surfaces; original circular cavity distorts. Do not use as final magnet socket.",
+    "No new hole or body magnet moved. Candidate 4 mm or steel counterpart needs bench force tests and mechanical fit.",
+    "Blender execution and print not validated."
+  ]
+}

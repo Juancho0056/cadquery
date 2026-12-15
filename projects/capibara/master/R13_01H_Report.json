@@ -1,0 +1,282 @@
+{
+  "revision": "R13.01H",
+  "source": "R13.01H",
+  "geometry_sha256": "ceb0aa2afbe9a75304d137e55fc0b7545dc47e9332cd420f25cda2bff29153bb",
+  "mesh": {
+    "vertices": 10963,
+    "triangles": 21922,
+    "watertight": true,
+    "winding_consistent": true,
+    "components": 1,
+    "volume_mm3": 7310.357637701931,
+    "min_triangle_area_mm2": 5.205947672948241e-09
+  },
+  "shell": {
+    "volume_mm3": 7576.647492930987,
+    "previous_final_volume_mm3": 7308.81918939353,
+    "paired_radial_offset_min_mm": 2.152324676513672,
+    "rim_paired_min_mm": 2.525311656222671,
+    "rim_perpendicular_edge_tangent_min_mm": 2.467032498726795,
+    "upper_rim_perpendicular_edge_tangent_min_mm": 2.6403462370350788,
+    "rim_segments": 375,
+    "note": "Paired vertices of pre-Boolean shell; not certified global minimum wall thickness"
+  },
+  "body_gap": {
+    "samples": 44584,
+    "median_mm": 0.7886370573481916,
+    "min_mm": 0.3790547819711563,
+    "negative": 0,
+    "method": "y-axis projection; side gaps are not normal distance"
+  },
+  "seats": [
+    {
+      "name": "front_L",
+      "part": "P03_01",
+      "center": [
+        -8.886715876866646,
+        -28.186184872024143,
+        43.52931788456913
+      ],
+      "normal": [
+        -0.07297479421910118,
+        -0.9501281242151168,
+        0.30320162760800534
+      ],
+      "mouth_mm": 2.05,
+      "floor_mm": 4.9,
+      "base_mm": 5.25,
+      "diameter_outer_mm": 9.4,
+      "diameter_bore_mm": 6.2,
+      "chamfer_mm": 0.3,
+      "depth_mm": 2.85,
+      "magnet_thickness_mm": 2.7,
+      "dry_face_gap_mm": 2.2,
+      "minimum_body_clearance_mm": 0.32204299999999986,
+      "minimum_outer_reserve_mm": 1.445938,
+      "minimum_base_outer_reserve_mm": 0.7402949999999997,
+      "max_inner_mm": 2.399175,
+      "samples": 1231,
+      "all_rays_two": true,
+      "pass_screen": true,
+      "floor_max_error_mm": 4.899999999974369e-05,
+      "minimum_actual_axial_floor_mm": 2.043495,
+      "outer_change_max_mm": 0.000172000000000061,
+      "ray_count": 569,
+      "body_clearance_at_boss_mouth_mm": 0.32204299999999986,
+      "pass_integrated": true,
+      "multi_crossing_rays": 0,
+      "reserve_method": "first exit after cavity floor"
+    },
+    {
+      "name": "front_R",
+      "part": "P03_01",
+      "center": [
+        8.886715876866646,
+        -28.18618487202415,
+        43.529317884569124
+      ],
+      "normal": [
+        0.07297479421910107,
+        -0.9501281242151154,
+        0.3032016276080097
+      ],
+      "mouth_mm": 2.05,
+      "floor_mm": 4.9,
+      "base_mm": 5.25,
+      "diameter_outer_mm": 9.4,
+      "diameter_bore_mm": 6.2,
+      "chamfer_mm": 0.3,
+      "depth_mm": 2.85,
+      "magnet_thickness_mm": 2.7,
+      "dry_face_gap_mm": 2.2,
+      "minimum_body_clearance_mm": 0.32216599999999973,
+      "minimum_outer_reserve_mm": 1.4436519999999993,
+      "minimum_base_outer_reserve_mm": 0.7402949999999997,
+      "max_inner_mm": 2.399338,
+      "samples": 1231,
+      "all_rays_two": true,
+      "pass_screen": true,
+      "floor_max_error_mm": 4.7999999999603915e-05,
+      "minimum_actual_axial_floor_mm": 2.044797,
+      "outer_change_max_mm": 0.000172000000000061,
+      "ray_count": 569,
+      "body_clearance_at_boss_mouth_mm": 0.32216599999999973,
+      "pass_integrated": true,
+      "multi_crossing_rays": 0,
+      "reserve_method": "first exit after cavity floor"
+    }
+  ],
+  "neighbors": {
+    "P01_01": {
+      "overlap_samples": 0,
+      "max_projected_overlap_mm": 0.0
+    },
+    "P01_02": {
+      "overlap_samples": 0,
+      "max_projected_overlap_mm": 0.0
+    },
+    "P05_01": {
+      "overlap_samples": 0,
+      "max_projected_overlap_mm": 0.0
+    },
+    "P06_05": {
+      "overlap_samples": 0,
+      "max_projected_overlap_mm": 0.0
+    },
+    "P06_06": {
+      "overlap_samples": 0,
+      "max_projected_overlap_mm": 0.0
+    }
+  },
+  "orientation_screen": [
+    {
+      "tilt_x_deg": -90,
+      "downward_area_mm2": 1599.7481464904974,
+      "near_bed_area_mm2": 0.011600601130345807,
+      "height_mm": 24.034999847412106
+    },
+    {
+      "tilt_x_deg": -75,
+      "downward_area_mm2": 1700.9303952672258,
+      "near_bed_area_mm2": 0.0,
+      "height_mm": 20.580414484461496
+    },
+    {
+      "tilt_x_deg": -60,
+      "downward_area_mm2": 1777.5262053173435,
+      "near_bed_area_mm2": 0.020474977584593386,
+      "height_mm": 17.79663622700418
+    },
+    {
+      "tilt_x_deg": -45,
+      "downward_area_mm2": 1393.212095371897,
+      "near_bed_area_mm2": 0.03930775111608696,
+      "height_mm": 21.581579029874014
+    },
+    {
+      "tilt_x_deg": -30,
+      "downward_area_mm2": 920.1308925359203,
+      "near_bed_area_mm2": 0.3341484120019798,
+      "height_mm": 25.05859501227046
+    },
+    {
+      "tilt_x_deg": -15,
+      "downward_area_mm2": 403.76040965065204,
+      "near_bed_area_mm2": 146.07391916001797,
+      "height_mm": 28.197591755898436
+    },
+    {
+      "tilt_x_deg": 0,
+      "downward_area_mm2": 416.5452797138867,
+      "near_bed_area_mm2": 0.0,
+      "height_mm": 33.06898307800293
+    },
+    {
+      "tilt_x_deg": 15,
+      "downward_area_mm2": 392.241048110174,
+      "near_bed_area_mm2": 0.0,
+      "height_mm": 37.19351126945567
+    },
+    {
+      "tilt_x_deg": 30,
+      "downward_area_mm2": 245.75141724550426,
+      "near_bed_area_mm2": 0.0,
+      "height_mm": 38.81685998976801
+    },
+    {
+      "tilt_x_deg": 45,
+      "downward_area_mm2": 479.6897414755338,
+      "near_bed_area_mm2": 0.0,
+      "height_mm": 37.81781150477445
+    },
+    {
+      "tilt_x_deg": 60,
+      "downward_area_mm2": 919.1294736145524,
+      "near_bed_area_mm2": 0.0,
+      "height_mm": 34.934071211674635
+    },
+    {
+      "tilt_x_deg": 75,
+      "downward_area_mm2": 1200.6954664943023,
+      "near_bed_area_mm2": 0.0,
+      "height_mm": 29.86846838976353
+    },
+    {
+      "tilt_x_deg": 90,
+      "downward_area_mm2": 1557.9875024233074,
+      "near_bed_area_mm2": 8.439919498351927,
+      "height_mm": 24.034999847412113
+    },
+    {
+      "tilt_x_deg": 105,
+      "downward_area_mm2": 1796.3674567815913,
+      "near_bed_area_mm2": 40.33136853350103,
+      "height_mm": 20.5804144844615
+    },
+    {
+      "tilt_x_deg": 120,
+      "downward_area_mm2": 1750.9032845158445,
+      "near_bed_area_mm2": 56.90991010255062,
+      "height_mm": 17.79663622700417
+    },
+    {
+      "tilt_x_deg": 135,
+      "downward_area_mm2": 1316.445119411515,
+      "near_bed_area_mm2": 9.907698835347693,
+      "height_mm": 21.581579029874007
+    },
+    {
+      "tilt_x_deg": 150,
+      "downward_area_mm2": 905.8167386239104,
+      "near_bed_area_mm2": 1.2877682513179747,
+      "height_mm": 25.05859501227046
+    },
+    {
+      "tilt_x_deg": 165,
+      "downward_area_mm2": 605.3070439815349,
+      "near_bed_area_mm2": 0.2075965000419325,
+      "height_mm": 28.19759175589843
+    },
+    {
+      "tilt_x_deg": 180,
+      "downward_area_mm2": 441.6836680690466,
+      "near_bed_area_mm2": 27.823997494487447,
+      "height_mm": 33.06898307800293
+    }
+  ],
+  "boolean_engine": "OpenSCAD CGAL, two integrated magnet seats; exact planar clipping",
+  "manufacturing_release": false,
+  "blender_runtime": "NOT_RUN; final seats integrated offline, no runtime Boolean for chest",
+  "limitations": [
+    "Projection based fit and sampled magnet seats; no global thickness, self-intersection or mounting trajectory certification",
+    "No Blender or Bambu Studio runtime or physical print",
+    "Original G perimeter retained; no new bevel on complete perimeter. Support planar cut retained.",
+    "Decorative components are editable sources, not automatically regenerated. Analytic custom normals are optional runtime shading; geometry independent.",
+    "Small triangles remain after triangulation and Boolean operations; not degenerate at measured tolerance."
+  ],
+  "support": {
+    "angle": -15.0,
+    "plane": 33.41628199753858,
+    "normal": [
+      0.0,
+      -0.25881904510252074,
+      0.9659258262890683
+    ],
+    "cut_depth": 1.6499999999999986,
+    "contact_area": 143.32563414428841,
+    "before_cut_volume": 7423.183572478813,
+    "cut_volume": 112.82595461196524,
+    "loops": 1,
+    "actual_cap_area_mm2": 143.32565397776608,
+    "cap_triangles": 263,
+    "height_mm": 28.197591755898436
+  },
+  "relief_validation": {
+    "explicit_bevel_facets": 42,
+    "hexagon_bevel_facets": 6,
+    "max_shared_height_disagreement_mm": 1.354151774224377e-05,
+    "analytic_normal_faces_exterior": 9715,
+    "analytic_normal_faces_interior": 9385,
+    "unclassified_faces_default_shading": 2822
+  }
+}

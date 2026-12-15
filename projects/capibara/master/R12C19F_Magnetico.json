@@ -1,0 +1,149 @@
+{
+  "revision": "R12C19F",
+  "status": "experimental, no fabrication release; only rigid yellow-piece shift",
+  "source_master": "Capibara_R12C19E_Blender.zip",
+  "source_master_sha256": "efc61cce15f9515aa9ebf8c37ba7131113ffd7cbfe016d688357f813dfcccc9d",
+  "assignment": {
+    "back_L": "P03_02",
+    "back_R": "P03_02",
+    "back_lower": "P05_04"
+  },
+  "yellow": {
+    "id": "P05_04",
+    "dimensions_mm": [
+      16.19000244,
+      7.06800842,
+      6.6739893
+    ],
+    "original_circular_floor_diameter_fit_mm": 4.6101388,
+    "floor_circle_fit_max_residual_mm": 0.005686,
+    "floor_center_R12C19E_mm": [
+      -0.1355079,
+      34.09368793,
+      27.26074825
+    ],
+    "floor_center_R12C19F_mm": [
+      -0.1355079,
+      34.94368793,
+      27.26074825
+    ],
+    "floor_normal_into_opening": [
+      0,
+      -1,
+      0
+    ],
+    "floor_to_outer_center_along_Y_mm": 3.50599861,
+    "magnet_6mm_fits_original_floor": false,
+    "translation_mm": [
+      0.0,
+      0.85,
+      0.0
+    ],
+    "sample_count": 1457,
+    "axial_gap_before_mm": {
+      "min": -0.61704583075,
+      "median": 1.64869267,
+      "max": 4.22137546
+    },
+    "axial_gap_after_mm": {
+      "min": 0.23295416925,
+      "median": 2.49869267,
+      "max": 5.07137546
+    },
+    "negative_samples_before_fraction": 0.10226492793411118,
+    "negative_samples_after": 0,
+    "neighbor_projected_interval_overlap_samples_after": {
+      "P03_02": 0,
+      "P05_01": 0
+    }
+  },
+  "body": {
+    "current_lower_rear_active_face_mm": [
+      -7.838424487597574e-15,
+      29.713679044820548,
+      32.26044346034195
+    ],
+    "current_axis": [
+      5.004643939941666e-15,
+      0.9860774255081443,
+      -0.1662868332226893
+    ],
+    "current_center_ray_hits_yellow": false,
+    "hypothetical_yellow_face_2_7mm_disk_R12C19E_mm": [
+      -0.1355079,
+      31.393687930000002,
+      27.26074825
+    ],
+    "hypothetical_yellow_face_2_7mm_disk_R12C19F_mm": [
+      -0.1355079,
+      32.24368793,
+      27.26074825
+    ],
+    "hypothetical_disk_warning": "Diameter must fit original cavity; 2.7mm thickness hypothetical, not a confirmed magnet installation. Not a 6mm disk.",
+    "relative_to_current_body_after": {
+      "axial_mm": 3.3261681316168947,
+      "lateral_mm": 4.511414978316875,
+      "angle_deg": 9.571997383223959
+    },
+    "target_body_face_at_2_4mm_mm": [
+      -0.1355079,
+      29.84368793,
+      27.26074825
+    ],
+    "target_axis": [
+      0,
+      1,
+      0
+    ],
+    "target_face_is_only_reference": true,
+    "min_rear_surface_y_6mm_disk_sampled": 29.58775961,
+    "min_rear_surface_y_4mm_disk_sampled": 29.91124268,
+    "estimated_gap_6mm_disk_with_1_2mm_cover_at_candidate_yellow": 3.8559283200000003,
+    "estimated_gap_4mm_disk_with_1_2mm_cover_at_candidate_yellow": 3.5324452499999985
+  },
+  "limitations": [
+    "Grid 0.25mm XZ sampled with Y rays; signed axial gaps only, not full collision proof.",
+    "Neighbor intervals checked in projection on same sample grid, not full mesh intersections.",
+    "Candidate magnetic plane based on hypothetical seated 2.7mm disk; not validated for depth, diameter, retention or force.",
+    "No magnetic seat modified; no changes to meshes, not an approved manufacturing version.",
+    "Blender runtime not tested."
+  ],
+  "rear_body_guides": {
+    "back_L": {
+      "active_face_center_mm": [
+        -7.001393535443729,
+        30.329906048572948,
+        44.60992778433336
+      ],
+      "outward_axis": [
+        0.0008510793401707026,
+        0.9712083129474584,
+        0.23823032662889185
+      ]
+    },
+    "back_R": {
+      "active_face_center_mm": [
+        6.998974659694022,
+        30.334590499268526,
+        44.61057127877218
+      ],
+      "outward_axis": [
+        0.000627962033931248,
+        0.9711416262515883,
+        0.23850271995326247
+      ]
+    },
+    "back_lower": {
+      "active_face_center_mm": [
+        -7.838424487597574e-15,
+        29.713679044820548,
+        32.26044346034195
+      ],
+      "outward_axis": [
+        5.004643939941666e-15,
+        0.9860774255081443,
+        -0.1662868332226893
+      ]
+    }
+  }
+}

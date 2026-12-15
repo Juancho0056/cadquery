@@ -1,0 +1,150 @@
+{
+  "revision": "R13.01",
+  "source": "R12C.21B; original P03_01; Body_upper and Body_lower neutral pose",
+  "method": "New clipped grid triangulation 0.55 mm, simplified source silhouette from 0.2 mm projection; regularized inner body envelope; independently traced beveled panels; axial thickness adjusted to slope; broad reinforcement for full size magnets. No original triangle connectivity reused.",
+  "geometry_sha256": "264bdb3874a843ae9a4726f0ff786b51a61c70fa2f4480c45b7fb189d3957501",
+  "mesh": {
+    "vertices": 12714,
+    "triangles": 25424,
+    "triangles_per_sheet": 12268,
+    "watertight": true,
+    "winding_consistent": true,
+    "components": 1,
+    "volume_mm3_before_boolean": 6531.9333170131795,
+    "min_triangle_area_mm2": 0.00037798415333678754,
+    "bounds_mm": [
+      [
+        -31.5,
+        -37.341705322265625,
+        24.100000381469727
+      ],
+      [
+        30.5,
+        -4.563891410827637,
+        60.70000076293945
+      ]
+    ]
+  },
+  "body_gap": {
+    "samples": 44764,
+    "median_mm": 0.6690309085478212,
+    "min_mm": 0.3914222706388415,
+    "negative": 0,
+    "method": "axial projection along y, sampled on 0.2 mm grid; not full 3D collision certification"
+  },
+  "approximate_normal_gauge": {
+    "method": "local tangent plane estimate from sampled inner depth field; not certified minimum physical wall thickness",
+    "percentiles_0_1_5_50_95_100_mm": [
+      1.2362913216438756,
+      1.767101199499418,
+      1.7792820215571303,
+      2.769214009817654,
+      5.146565182204006,
+      5.371125104430327
+    ],
+    "fraction_below_1_6": 0.006678430233856738
+  },
+  "seats": [
+    {
+      "name": "front_L",
+      "part": "P03_01",
+      "center": [
+        -8.886715876866646,
+        -28.186184872024143,
+        43.52931788456913
+      ],
+      "normal": [
+        -0.07297479421910118,
+        -0.9501281242151168,
+        0.30320162760800534
+      ],
+      "mouth_mm": 2.05,
+      "floor_mm": 4.9,
+      "base_mm": 5.25,
+      "diameter_outer_mm": 9.4,
+      "diameter_bore_mm": 6.2,
+      "chamfer_mm": 0.3,
+      "depth_mm": 2.85,
+      "magnet_thickness_mm": 2.7,
+      "dry_face_gap_mm": 2.2,
+      "minimum_body_clearance_mm": 0.32204299999999986,
+      "minimum_outer_reserve_mm": 1.3240699999999999,
+      "minimum_base_outer_reserve_mm": 0.7932230000000002,
+      "max_inner_mm": 2.323581,
+      "samples": 1231,
+      "all_rays_two": true,
+      "pass_screen": true
+    },
+    {
+      "name": "front_R",
+      "part": "P03_01",
+      "center": [
+        8.886715876866646,
+        -28.18618487202415,
+        43.529317884569124
+      ],
+      "normal": [
+        0.07297479421910107,
+        -0.9501281242151154,
+        0.3032016276080097
+      ],
+      "mouth_mm": 2.05,
+      "floor_mm": 4.9,
+      "base_mm": 5.25,
+      "diameter_outer_mm": 9.4,
+      "diameter_bore_mm": 6.2,
+      "chamfer_mm": 0.3,
+      "depth_mm": 2.85,
+      "magnet_thickness_mm": 2.7,
+      "dry_face_gap_mm": 2.2,
+      "minimum_body_clearance_mm": 0.32216599999999973,
+      "minimum_outer_reserve_mm": 1.3306309999999995,
+      "minimum_base_outer_reserve_mm": 0.7924709999999999,
+      "max_inner_mm": 2.323534,
+      "samples": 1231,
+      "all_rays_two": true,
+      "pass_screen": true
+    }
+  ],
+  "neighbors": {
+    "P01_01": {
+      "overlap_samples_new": 26,
+      "max_projected_overlap_mm": 0.6606876029573279,
+      "overlap_samples_before": 95,
+      "max_before_mm": 1.8039798204564903
+    },
+    "P01_02": {
+      "overlap_samples_new": 0,
+      "max_projected_overlap_mm": 0.0,
+      "overlap_samples_before": 0,
+      "max_before_mm": 0.0
+    },
+    "P05_01": {
+      "overlap_samples_new": 0,
+      "max_projected_overlap_mm": 0.0,
+      "overlap_samples_before": 0,
+      "max_before_mm": 0.0
+    },
+    "P06_05": {
+      "overlap_samples_new": 0,
+      "max_projected_overlap_mm": 0.0,
+      "overlap_samples_before": 0,
+      "max_before_mm": 0.0
+    },
+    "P06_06": {
+      "overlap_samples_new": 0,
+      "max_projected_overlap_mm": 0.0,
+      "overlap_samples_before": 0,
+      "max_before_mm": 0.0
+    }
+  },
+  "manufacturing_release": false,
+  "blender_runtime": "NOT_RUN; Boolean guard when setup_master.py executes; if either fails both are removed",
+  "limitations": [
+    "Source silhouette traced and grid simplified; exterior relief interpreted as clean polygons; original references preserved.",
+    "Residual projected overlap with helmet/mentonera; no full continuous 3D collision or thickness certification.",
+    "No slicer or physical print run; orientation needs checking before printing.",
+    "Boolean sockets nominal; physical magnetic strength and installation remain to be tested.",
+    "Body controls must remain zero for measured fit."
+  ]
+}

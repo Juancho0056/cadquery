@@ -1,0 +1,123 @@
+{
+  "revision": "R12C19D",
+  "poses": {
+    "P03_01": {
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.984807753012208,
+          -0.17364817766693033
+        ],
+        [
+          0.0,
+          0.17364817766693033,
+          0.984807753012208
+        ]
+      ],
+      "t": [
+        -129.29881286621094,
+        -131.23016545115797,
+        1.212877180897678
+      ],
+      "status": "Posicion rigida previa por ajuste axial central; no validada con correa"
+    },
+    "P03_02": {
+      "R": [
+        [
+          -1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          -0.3420201433256687,
+          0.9396926207859084
+        ],
+        [
+          0.0,
+          0.9396926207859084,
+          0.3420201433256687
+        ]
+      ],
+      "t": [
+        124.95381164550781,
+        87.76671610423884,
+        -125.85988057671815
+      ],
+      "status": "Elevada 12.5 mm para liberar correa; Y reajustada por proyeccion axial; candidata",
+      "central_axial_median_mm": 4.817866491117275,
+      "central_axial_negative_fraction": 0.0017630021407883138
+    },
+    "P05_01": {
+      "R": [
+        [
+          1.0,
+          -0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "t": [
+        -127.45950698852539,
+        -118.07461547851562,
+        4.265257835388184
+      ],
+      "status": "Posicion candidata por envolvente exterior; no certifica colision",
+      "score": 3.2481350866844965,
+      "angle_deg": 0,
+      "center_mm": [
+        0,
+        1.0,
+        17.0
+      ],
+      "fraction_inside_gt_0_5mm": 0.2841666666666667,
+      "median_signed_mm": 0.9811329717210535
+    },
+    "P05_04": {
+      "R": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          -1.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ]
+      ],
+      "t": [
+        -197.676513671875,
+        40.21966611812061,
+        -141.80164337158203
+      ],
+      "status": "Candidata pieza trasera pequena; orientacion y altura provisionales por confirmar",
+      "center_mm": [
+        0.0,
+        34.273923987841066,
+        27.5
+      ]
+    }
+  },
+  "belt_search_candidates": 336,
+  "belt_note": "SDF de envolvente axial discretizada 0.5 mm; incluye superficies exteriores, no es prueba de colision exacta ni clasifica tabs internos."
+}

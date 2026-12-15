@@ -1,0 +1,266 @@
+[
+  {
+    "file": "R13_04J2_Union_R.npz",
+    "closed": true,
+    "winding": true,
+    "discarded_mm3": 0.0,
+    "vertices": 108552,
+    "faces": 217100,
+    "seats": [
+      {
+        "seat": "union_hombrera",
+        "center": [
+          37.0,
+          -3.5,
+          60.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "samples": 392,
+        "clear_samples": 392,
+        "bottom_samples": 392,
+        "reserve_samples": 392
+      },
+      {
+        "seat": "union_antebrazo",
+        "center": [
+          44.5,
+          -7.5,
+          38.7
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "samples": 392,
+        "clear_samples": 392,
+        "bottom_samples": 392,
+        "reserve_samples": 392
+      }
+    ]
+  },
+  {
+    "file": "R13_04J2_Hombrera_R.npz",
+    "closed": true,
+    "winding": true,
+    "discarded_mm3": 0.0,
+    "vertices": 160002,
+    "faces": 320004,
+    "seats": [
+      {
+        "seat": "hombrera_union",
+        "center": [
+          37.0,
+          -3.5,
+          60.7
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "samples": 392,
+        "clear_samples": 392,
+        "bottom_samples": 392,
+        "reserve_samples": 392
+      },
+      {
+        "seat": "accesorio_superior",
+        "center": [
+          40.0,
+          0.0,
+          74.2
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "samples": 392,
+        "clear_samples": 392,
+        "bottom_samples": 392,
+        "reserve_samples": 392
+      }
+    ]
+  },
+  {
+    "file": "R13_04J2_Antebrazo_R.npz",
+    "closed": true,
+    "winding": true,
+    "discarded_mm3": 0.03224057570596783,
+    "vertices": 157931,
+    "faces": 315954,
+    "seats": [
+      {
+        "seat": "antebrazo_union",
+        "center": [
+          44.5,
+          -7.5,
+          38.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "samples": 392,
+        "clear_samples": 392,
+        "bottom_samples": 392,
+        "reserve_samples": 392
+      },
+      {
+        "seat": "accesorio_lateral",
+        "center": [
+          58.45,
+          -0.5,
+          35.5
+        ],
+        "normal": [
+          1,
+          0,
+          0
+        ],
+        "samples": 392,
+        "clear_samples": 392,
+        "bottom_samples": 392,
+        "reserve_samples": 392
+      }
+    ]
+  },
+  {
+    "file": "R13_04J2_Union_L.npz",
+    "closed": true,
+    "winding": true,
+    "discarded_mm3": 0.0,
+    "vertices": 108448,
+    "faces": 216892,
+    "seats": [
+      {
+        "seat": "union_hombrera",
+        "center": [
+          -37.0,
+          -3.5,
+          60.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "samples": 392,
+        "clear_samples": 392,
+        "bottom_samples": 392,
+        "reserve_samples": 392
+      },
+      {
+        "seat": "union_antebrazo",
+        "center": [
+          -44.5,
+          -7.5,
+          38.7
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "samples": 392,
+        "clear_samples": 392,
+        "bottom_samples": 392,
+        "reserve_samples": 392
+      }
+    ]
+  },
+  {
+    "file": "R13_04J2_Hombrera_L.npz",
+    "closed": true,
+    "winding": true,
+    "discarded_mm3": 0.0,
+    "vertices": 159928,
+    "faces": 319852,
+    "seats": [
+      {
+        "seat": "hombrera_union",
+        "center": [
+          -37.0,
+          -3.5,
+          60.7
+        ],
+        "normal": [
+          0,
+          0,
+          -1
+        ],
+        "samples": 392,
+        "clear_samples": 392,
+        "bottom_samples": 392,
+        "reserve_samples": 392
+      },
+      {
+        "seat": "accesorio_superior",
+        "center": [
+          -40.0,
+          0.0,
+          74.2
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "samples": 392,
+        "clear_samples": 392,
+        "bottom_samples": 392,
+        "reserve_samples": 392
+      }
+    ]
+  },
+  {
+    "file": "R13_04J2_Antebrazo_L.npz",
+    "closed": true,
+    "winding": true,
+    "discarded_mm3": 0.0008950685902935722,
+    "vertices": 143687,
+    "faces": 287374,
+    "seats": [
+      {
+        "seat": "antebrazo_union",
+        "center": [
+          -44.5,
+          -7.5,
+          38.5
+        ],
+        "normal": [
+          0,
+          0,
+          1
+        ],
+        "samples": 392,
+        "clear_samples": 392,
+        "bottom_samples": 392,
+        "reserve_samples": 392
+      },
+      {
+        "seat": "accesorio_lateral",
+        "center": [
+          -58.45,
+          -0.5,
+          35.5
+        ],
+        "normal": [
+          -1,
+          0,
+          0
+        ],
+        "samples": 392,
+        "clear_samples": 392,
+        "bottom_samples": 392,
+        "reserve_samples": 392
+      }
+    ]
+  }
+]

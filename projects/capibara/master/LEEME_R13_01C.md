@@ -1,0 +1,10 @@
+# R13.01C — Pechera: perímetro regular y relieves definidos
+
+Extraer el ZIP completo en carpeta nueva. En Blender ejecutar únicamente `setup_master.py` y guardar como .blend. No es una versión liberada para impresión.
+
+- `Armor_Chest_R13_01C` es una nueva malla editable integrada. Los extremos superiores se recortaron y redondearon con radio proyectado nominal de 1 mm; el perímetro se retiró 0,22 mm nominalmente antes del redondeo. El hexágono se acortó 2 mm por arriba para no intersectar el borde. Los contornos y sus chaflanes delimitan la triangulación. Se conserva el lenguaje exterior y la curvatura interior anterior se remuestrea con un pequeño desplazamiento de 0,08 mm hacia fuera. El refuerzo local se distribuye suavemente.
+- `ENABLE_R13_01C=False` recupera R13.01B; los demás flags siguen disponibles. Las geometrías originales no se modifican.
+- Métrica perimetral conservadora: espesor axial mínimo de cada tramo proyectado perpendicularmente a ambas tangentes de borde. No equivale al mínimo global de pared 3D. Mínimo 2,03 mm; zona superior (z>55 mm) 2,15 mm. Ver `R13_01C_Perimetro.json`.
+- Imanes 6 x 2,7 mm: alojamientos 6,2 x 2,85 mm; separación nominal 2,20 mm. Las booleanas son experimentales y se comprueban al ejecutar Blender; si falla una, ambas se retiran. Consultar `R13_01C_Validacion_Blender.json` en Text Editor.
+- `R13_01C_Comparacion.png` muestra proyecciones de las mallas antes de booleanas. El sombreado de la proyección no representa un laminado. Falta revisar el acabado en Blender, espesores globales, autointersecciones, colisiones 3D, instalación y laminado en Bambu Studio. Orientación vertical es candidata, no validada.
+- Los grupos de vértices son ayudas de edición. `rebuild_R13_01C.py` permite reconstruir fuera de Blender con las dependencias de versiones anteriores y matplotlib. `audit_R13_01C.py` recalcula la auditoría (el informe ampliado incluye también los datos del perímetro). No modificar los JSON esperando regeneración automática en Blender.

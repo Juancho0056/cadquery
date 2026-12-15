@@ -1,0 +1,59 @@
+{
+  "revision": "R13.04AD",
+  "baseline": "AA, not AC or AB",
+  "status": "local mesh rebuild and VTK comparison executed; Blender not executed",
+  "removed_faces": 7649,
+  "new_faces": 3227,
+  "fixed_faces_exact": 323735,
+  "ring_segments": 192,
+  "boundary_vertices": [
+    191,
+    348
+  ],
+  "vertices": 163481,
+  "faces": 326962,
+  "volume_before_mm3": 5220.51627156745,
+  "volume_after_mm3": 5243.603101953936,
+  "watertight": true,
+  "winding_consistent": true,
+  "components": 1,
+  "reference_rays": {
+    "lateral": {
+      "hits": 192,
+      "max_mm": 0
+    },
+    "superior": {
+      "hits": 224,
+      "max_mm": 0
+    },
+    "base": {
+      "hits": 224,
+      "max_mm": 0
+    },
+    "interior": {
+      "hits": 2460,
+      "max_mm": 0
+    }
+  },
+  "new_nonadjacent_intersection_pairs": 0,
+  "triangle_tests": 4228,
+  "neighbor_screen": {
+    "samples_per_neighbor_side": 5110,
+    "min_sampled_mm": 4.153615130715824,
+    "negative_samples": 0,
+    "neighbors": [
+      "Body_upper",
+      "Hand",
+      "Union",
+      "Mano armor",
+      "Hombrera"
+    ]
+  },
+  "limitations": [
+    "Reference seat preserved relative to AA, not restored to exact S geometry",
+    "AA lower base deviation unresolved",
+    "New ring outer transition follows existing AA boundary; other panels unchanged; not yet full hard-surface design",
+    "No full contact/print certification",
+    "Packaged CLI and Blender preview not executed together; no candidate binary published"
+  ]
+}

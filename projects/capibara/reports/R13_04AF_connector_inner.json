@@ -1,0 +1,64 @@
+{
+  "revision": "R13.04AF",
+  "baseline": "R13.04AE, includes AB upper internal panel method",
+  "status": "local geometry and VTK comparison executed; Blender runtime pending",
+  "moved_vertices": 5820,
+  "affected_faces": 12605,
+  "volume_mm3": 5226.296029291068,
+  "planes": [
+    {
+      "name": "ring",
+      "samples": 1290,
+      "std_before_mm": 0.02700087145976934,
+      "std_after_mm": 0.0005411110641369285,
+      "max_shift_from_AE_mm": 0.09357458098261873,
+      "max_shift_from_S_mm": 0.09882035184711313
+    },
+    {
+      "name": "key_negative",
+      "samples": 325,
+      "std_before_mm": 0.02111114311651426,
+      "std_after_mm": 0.000729884652705264,
+      "max_shift_from_AE_mm": 0.06582563982548706,
+      "max_shift_from_S_mm": 0.06541457541718643
+    },
+    {
+      "name": "key_positive",
+      "samples": 325,
+      "std_before_mm": 0.02111570234375428,
+      "std_after_mm": 0.000707857422639237,
+      "max_shift_from_AE_mm": 0.06582638214496228,
+      "max_shift_from_S_mm": 0.06542215157462294
+    },
+    {
+      "name": "inner_upper",
+      "samples": 2501,
+      "std_before_mm": 0.04202968530492411,
+      "std_after_mm": 0.004858899229626319,
+      "max_displacement_mm": 0.19869875411754379
+    }
+  ],
+  "reference_rays": {
+    "lateral": 224,
+    "superior": 224,
+    "base_disk": 160,
+    "key_floor": 651,
+    "exterior": 2501,
+    "max_change_mm": 0
+  },
+  "topology": {
+    "watertight": true,
+    "winding_consistent": true,
+    "nonpositive_normal_dot": 0,
+    "new_nonadjacent_pairs": 0,
+    "tests_before": 36690,
+    "tests_after": 24832
+  },
+  "limitations": [
+    "The ring and key face change slightly; nominal bore and key floor rays unchanged relative to AE, not certification of entire fit.",
+    "Face treatment is partial, not new parametric connector; cylindrical wall, edge transitions and floor still visibly striated.",
+    "Interior improvement restricted to upper panel; other walls and old recess remain.",
+    "Original S and AD preserved. Blender script reproduces local algorithms with BVH and has not run here.",
+    "No production approval."
+  ]
+}

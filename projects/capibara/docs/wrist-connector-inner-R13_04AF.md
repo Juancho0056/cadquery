@@ -1,0 +1,8 @@
+# R13.04AF — consolidación de cara de conector y panel interno
+
+AF parte de AD y ejecuta la mejora AE, luego regulariza la cara anular inferior y dos bandas de la pestaña rectangular mediante planos medidos. También incorpora la intervención AB sobre el panel interior superior. Se retiran irregularidades; no se añade material hacia el acople. Las paredes de los alojamientos no se reconstruyen en esta revisión. Se conserva el exterior AD.
+
+Ensayo local sobre AE: 5.820 vértices modificados, 12.605 caras afectadas, malla cerrada y orientación coherente. Dispersión de la cara anular 0,0270 -> 0,00054 mm (1.290 muestras); bandas de pestaña 0,0211 -> 0,00073/0,00071 mm; panel interior 0,0420 -> 0,00486 mm. Diferencias máximas de cara anular 0,094 mm frente a AE y 0,099 mm frente a S. No confundir con equivalencia dimensional: las superficies planas funcionales se modifican ligeramente. Rayos del fondo circular y rectangular, dos asientos y exterior sin cambios respecto a AE. Cero intersecciones no adyacentes detectadas sobre las caras afectadas. El renderizado VTK confirma mejora local, pero permanecen estrías en el fondo y otras paredes. No se certifica espesor ni montaje.
+
+## Abrir
+`git pull --ff-only`. Blender > Scripting > Open > `projects/capibara/tools/preview_wrist_R13_04AF.py` > Alt+P. Reutiliza AD generado anteriormente, no requiere nuevos paquetes. Se mantiene el original S a la izquierda en cada cámara; la candidata AF a la derecha. Usar las cámaras Base e Interior. No se sobrescribe el maestro ni AD. El código Blender ejecuta controles con BVHTree; no se ha ejecutado en este entorno. No aprobado para impresión.

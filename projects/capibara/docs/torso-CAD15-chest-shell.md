@@ -1,0 +1,6 @@
+# CAD15 — primera carcasa frontal
+
+Se conservan los ocho componentes de CAD14. Nueva pechera CAD con ocho secciones, perfiles facetados, escote y dos alojamientos de 6,2 mm × 2,85 mm en ejes originales R13.02D. Se usan las medidas originales del torso; ningún triángulo original pasa a la construcción. Espesor axial de perfil 2,4–3,8 mm, no espesor mínimo certificado. Sólido único válido, STL cerrado de 3.710 triángulos. Se verificaron 320 rayos de asientos y coronas. Rejilla 0,25 mm sin solapes detectados con cuerpo superior, seis componentes principales de brazos y cinturón original. El CLI incluye controles adicionales de las demás partes. No se ha diseñado aún el hexágono/reactor ni el espaldar.
+
+## Visualizar
+`git pull --ff-only`; `py projects/capibara/tools/build_torso_CAD15.py`. Requiere CAD14 generado, dependencias anteriores y maestro hidratado. En Blender abrir `projects/capibara/tools/preview_torso_CAD15.py` y Alt+P. Escenas Cuerpo_completo, Pechera_frontal, Pechera_interior, Pechera_original. La pechera original se conserva. Se generan STEP/STL/NPZ de la pechera en generated/CAD15. Constructor equivalente y ensayos iniciales ejecutados localmente; CLI publicado y Blender pendientes. No imprimir todavía. No almacenar binarios en Library/Space.

@@ -1,0 +1,74 @@
+{
+  "revision": "CAD15",
+  "status": "Local equivalent CAD solid and STL constructed; initial grid and seat ray checks executed. Portable CLI and Blender pending.",
+  "baseline": "CAD14 eight arm components unchanged",
+  "reference": "R13_02D_Report.json, R13_02D_Pechera.npz, Body_validation.json",
+  "cad": {
+    "valid": true,
+    "solids": 1,
+    "faces": 152,
+    "volume_mm3": 4758.312152891778
+  },
+  "stl": {
+    "triangles": 3710,
+    "watertight": true,
+    "winding_consistent": true,
+    "bounds_mm": [
+      [
+        -28,
+        -37.90000153,
+        26
+      ],
+      [
+        28,
+        -19.5,
+        55
+      ]
+    ]
+  },
+  "seats": {
+    "diameter_mm": 6.2,
+    "depth_mm": 2.85,
+    "outer_diameter_mm": 9.4,
+    "mouth_offset_mm": 2.05,
+    "ray_results": [
+      {
+        "floor_rays": 128,
+        "rim_rays": 32,
+        "depth_range_mm": [
+          2.849999160448555,
+          2.8500011219791372
+        ],
+        "max_rim_error_mm": 7.062783956951905e-7
+      },
+      {
+        "floor_rays": 128,
+        "rim_rays": 32,
+        "depth_range_mm": [
+          2.8499984405125414,
+          2.850001310945395
+        ],
+        "max_rim_error_mm": 6.354028198486159e-7
+      }
+    ]
+  },
+  "grid": {
+    "spacing_mm": 0.25,
+    "overlap_points": {
+      "Body_upper": 0,
+      "left_wrist": 0,
+      "left_gold": 0,
+      "left_shoulder": 0,
+      "right_wrist": 0,
+      "right_gold": 0,
+      "right_shoulder": 0,
+      "original_belt": 0
+    }
+  },
+  "limitations": [
+    "Initial shell only; external hexagon/reactor and decorative panel detail not modeled. Back not yet rebuilt.",
+    "Body and neighbor checks sampled, not exact collision or physical fit certification. Full body and glove checks are in portable CLI but not yet run.",
+    "Axial shell thickness profile 2.4–3.8 mm is not minimum normal wall thickness. No insertion or print approval.",
+    "Blender preview not executed."
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "revision": "R13.04S body / R12C18 geometry",
+  "status": "static candidate; Blender and LFS pending",
+  "source_sha256": "518bf062d120dcc9346fc8b3c2c32d5e3305f07a2924cdd7464f375dc94d771c",
+  "original_obj_bytes": 34300343,
+  "compact_npz_bytes": 7645927,
+  "parts": 13,
+  "vertices": 349184,
+  "polygons": 687938,
+  "max_coordinate_error_mm": 0.000002457746735003324,
+  "original_source_hash_checks": "13/13",
+  "exact_float32_coordinates": "13/13",
+  "exact_polygon_indices_and_offsets": "13/13",
+  "parts_detail": [
+    {
+      "name": "Body_upper",
+      "before": 23353053,
+      "after": 5190254
+    },
+    {
+      "name": "Body_lower",
+      "before": 5292373,
+      "after": 1491019
+    },
+    {
+      "name": "Muzzle",
+      "before": 195099,
+      "after": 60665
+    },
+    {
+      "name": "Nose_mouth",
+      "before": 590344,
+      "after": 94801
+    },
+    {
+      "name": "Ear_L",
+      "before": 1532385,
+      "after": 258285
+    },
+    {
+      "name": "Ear_R",
+      "before": 1525845,
+      "after": 254457
+    },
+    {
+      "name": "Foot_L",
+      "before": 690822,
+      "after": 93616
+    },
+    {
+      "name": "Foot_R",
+      "before": 682143,
+      "after": 92156
+    },
+    {
+      "name": "Hand_L",
+      "before": 155130,
+      "after": 47336
+    },
+    {
+      "name": "Hand_R",
+      "before": 153880,
+      "after": 47266
+    },
+    {
+      "name": "Eye_L",
+      "before": 64582,
+      "after": 7690
+    },
+    {
+      "name": "Eye_R",
+      "before": 63856,
+      "after": 7596
+    },
+    {
+      "name": "Waist_key",
+      "before": 831,
+      "after": 786
+    }
+  ],
+  "assembly_audit": {
+    "helmet": {
+      "revision": "R13.08B",
+      "assets": [
+        "R13_08B_Casco_candidato.npz",
+        "R13_08B_Mascara_candidata.npz"
+      ],
+      "dependency": "Shape Keys relative to previous R12C19J4/J3 keys; do not discard history until evaluated equivalence"
+    },
+    "chest": {
+      "revision": "R13.02D",
+      "asset": "R13_02D_Pechera.npz",
+      "dependency": "custom normals, vertex groups, references; report has inherited extra crossings"
+    },
+    "back": {
+      "revision": "R12C20B",
+      "asset": "R12C20B_Espalda.npz",
+      "status": "reference only, R13.03A explicitly absent from this archive"
+    },
+    "yellow": {
+      "revision": "R12C20C",
+      "status": "deformed cavity; R13.07 pending"
+    },
+    "sources": [
+      "setup_body.py",
+      "setup_body_master.py",
+      "Body_validation.json",
+      "inventario.json",
+      "setup_master.py",
+      "setup_R13_08B.py",
+      "setup_R13_02D.py",
+      "setup_R13_06B_integracion.py"
+    ]
+  },
+  "not_run": [
+    "Blender preview",
+    "full assembly equivalence",
+    "decimation",
+    "wall thickness",
+    "LFS upload"
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "revision": "CAD23",
+  "status": "Equivalent local CadQuery geometry tested; complete published CLI and Blender pending",
+  "design": {
+    "new_back": "New substrate and six lower armor plates; three tapered socket collars form upper armor; no CAD22 outer solid reused",
+    "body_side_offset_mm": -0.8,
+    "mounts_mm": {
+      "L": [
+        -19,
+        66,
+        34
+      ],
+      "C": [
+        0,
+        64,
+        37
+      ],
+      "R": [
+        19,
+        66,
+        34
+      ]
+    },
+    "old_mount_face_y_mm": 40,
+    "guide_mm": [
+      9,
+      11
+    ],
+    "tongue_mm": [
+      8.5,
+      10.5
+    ],
+    "magnet_diameter_mm": 6.2,
+    "magnet_depth_mm": 2.95,
+    "fin_total_z_mm": {
+      "L": 41,
+      "C": 31,
+      "R": 41
+    },
+    "fin_color": "gold",
+    "back_and_caps_color": "red"
+  },
+  "solids": {
+    "back": {
+      "volume_mm3": 13543.435010802154,
+      "triangles": 6194
+    },
+    "L": {
+      "volume_mm3": 1379.0667373427723,
+      "triangles": 646
+    },
+    "C": {
+      "volume_mm3": 1072.5003390829231,
+      "triangles": 632
+    },
+    "R": {
+      "volume_mm3": 1379.06673504174,
+      "triangles": 648
+    },
+    "caps": {
+      "each_volume_mm3": 445.5630857337233,
+      "each_triangles": 564
+    }
+  },
+  "back_volume_baseline_mm3": 17020.12048307139,
+  "all_seven_valid_and_closed": true,
+  "exact_fin_configuration": {
+    "all_pair_intersections_mm3": 0,
+    "minimum_back_fin_distance_mm": 0.15,
+    "minimum_fin_fin_distance_mm": 8.668335737856856,
+    "removal_offsets_mm": [
+      1,
+      3,
+      8
+    ],
+    "sampled_removal_intersections_mm3": 0
+  },
+  "cap_configuration": {
+    "back_cap_intersections_mm3": 0,
+    "minimum_back_cap_distance_mm": 0.25,
+    "cap_cap_intersections_mm3": 0
+  },
+  "magnetic_rays": {
+    "new_back_and_accessories_groups": 11,
+    "samples_per_group": 160,
+    "total": 1760,
+    "max_error_mm": 0.000002
+  },
+  "body_screen": {
+    "spacing_mm": 0.25,
+    "body_parts": 13,
+    "new_back_and_three_fins_overlap_points": 0,
+    "old_chest_equivalent_overlap_points": 0,
+    "back_points_within_1mm": 17542,
+    "minimum_sample_distance_mm": 0.3535533905932738
+  },
+  "limitations": [
+    "Caps checked against back and other caps; full mixed-configuration and extraction checks are implemented in CLI but not yet executed locally. Cap body screen also pending in CLI.",
+    "Back is entirely red for this candidate, no new gold dorsal paint labels; fins retain gold. New collars are octagonal rather than literal circular hinges.",
+    "No continuous extraction, holding force, minimum wall thickness, fatigue, or printing approval. Later accessory interfaces beyond the three sockets not modeled.",
+    "CAD22 chest bytes reused by published wrapper with hash validation; local geometry comparison used identical constructor. Published wrapper and Blender not executed."
+  ]
+}

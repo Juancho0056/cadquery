@@ -1,0 +1,197 @@
+{
+  "status": "local experimental measurements, not certified thickness or fit",
+  "source_sha256": "518bf062d120dcc9346fc8b3c2c32d5e3305f07a2924cdd7464f375dc94d771c",
+  "method": "40,000 area-weighted rays per mesh, inward normal; accepted first intersection with opposing normal dot < -0.5, offset 0.002 mm; not minimum wall or proof of solid interior",
+  "parts": [
+    {
+      "name": "Hombrera_L",
+      "samples": 40000,
+      "valid": 32500,
+      "p01_mm": 1.1228748562679127,
+      "p05_mm": 1.8003768132315994,
+      "below_mm": {
+        "0.4": 58,
+        "0.8": 192,
+        "1.2": 357,
+        "1.6": 752,
+        "1.8": 1260,
+        "2.0": 3067
+      }
+    },
+    {
+      "name": "Hombrera_R",
+      "samples": 40000,
+      "valid": 32572,
+      "p01_mm": 1.0131142950622067,
+      "p05_mm": 1.8002823239529893,
+      "below_mm": {
+        "0.4": 82,
+        "0.8": 240,
+        "1.2": 413,
+        "1.6": 818,
+        "1.8": 1330,
+        "2.0": 3070
+      }
+    },
+    {
+      "name": "Union_L",
+      "samples": 40000,
+      "valid": 35561,
+      "p01_mm": 1.7242447098625153,
+      "p05_mm": 1.800393468015026,
+      "below_mm": {
+        "0.4": 30,
+        "0.8": 48,
+        "1.2": 89,
+        "1.6": 181,
+        "1.8": 995,
+        "2.0": 3691
+      }
+    },
+    {
+      "name": "Union_R",
+      "samples": 40000,
+      "valid": 35390,
+      "p01_mm": 1.7172668997371554,
+      "p05_mm": 1.8003681983088327,
+      "below_mm": {
+        "0.4": 36,
+        "0.8": 55,
+        "1.2": 91,
+        "1.6": 192,
+        "1.8": 1032,
+        "2.0": 3713
+      }
+    },
+    {
+      "name": "Antebrazo_L",
+      "samples": 40000,
+      "valid": 34408,
+      "p01_mm": 0.3378183498242799,
+      "p05_mm": 0.7888426349131529,
+      "below_mm": {
+        "0.4": 537,
+        "0.8": 1822,
+        "1.2": 3084,
+        "1.6": 4682,
+        "1.8": 5675,
+        "2.0": 7945
+      }
+    },
+    {
+      "name": "Antebrazo_R",
+      "samples": 40000,
+      "valid": 34372,
+      "p01_mm": 0.3376934718955736,
+      "p05_mm": 0.7894778623359692,
+      "below_mm": {
+        "0.4": 528,
+        "0.8": 1801,
+        "1.2": 3076,
+        "1.6": 4674,
+        "1.8": 5661,
+        "2.0": 7923
+      }
+    },
+    {
+      "name": "Mano_L",
+      "samples": 40000,
+      "valid": 36438,
+      "p01_mm": 2.5437800879750356,
+      "p05_mm": 2.7005575891267934,
+      "below_mm": {
+        "0.4": 72,
+        "0.8": 86,
+        "1.2": 123,
+        "1.6": 185,
+        "1.8": 189,
+        "2.0": 203
+      }
+    },
+    {
+      "name": "Mano_R",
+      "samples": 40000,
+      "valid": 36435,
+      "p01_mm": 2.546046924146414,
+      "p05_mm": 2.700537673518583,
+      "below_mm": {
+        "0.4": 20,
+        "0.8": 32,
+        "1.2": 33,
+        "1.6": 112,
+        "1.8": 138,
+        "2.0": 141
+      }
+    }
+  ],
+  "candidate": {
+    "revision": "R13.04U experimental",
+    "max_displacement_mm": 1,
+    "changed_vertices_per_forearm": 9742,
+    "faces_per_forearm": 286672,
+    "before": {
+      "valid": 1322,
+      "p05_mm": 0.41238384971976744,
+      "median_mm": 1.1518292272336423,
+      "below_0_8_fraction": 0.29954614220877457,
+      "below_1_2_fraction": 0.5136157337367625
+    },
+    "after": {
+      "valid": 1199,
+      "p05_mm": 0.484348385040467,
+      "median_mm": 1.7107335980650131,
+      "below_0_8_fraction": 0.16930775646371976,
+      "below_1_2_fraction": 0.32360300250208507
+    },
+    "comparison": "independent area-weighted samples within same spatial region, not paired rays",
+    "protected_seat_and_wrist_vertices_moved": 0,
+    "affected_face_orientation_failures": 0,
+    "adjacent_screen": [
+      {
+        "part": "Hombrera_L",
+        "min_before_mm": 8.01261711129961,
+        "min_after_mm": 8.007369468245512,
+        "sampled_new_inside": 0
+      },
+      {
+        "part": "Union_L",
+        "min_before_mm": 0.10745786482986362,
+        "min_after_mm": 0.14796013368894137,
+        "sampled_new_inside": 0
+      },
+      {
+        "part": "Mano_L",
+        "min_before_mm": 11.660770239138623,
+        "min_after_mm": 11.660770239147125,
+        "sampled_new_inside": 0
+      },
+      {
+        "part": "Hombrera_R",
+        "min_before_mm": 8.012617114598275,
+        "min_after_mm": 8.007369471470236,
+        "sampled_new_inside": 0
+      },
+      {
+        "part": "Union_R",
+        "min_before_mm": 0.07423859509190135,
+        "min_after_mm": 0.1276485019720602,
+        "sampled_new_inside": 0
+      },
+      {
+        "part": "Mano_R",
+        "min_before_mm": 11.66292649414197,
+        "min_after_mm": 11.66292649415047,
+        "sampled_new_inside": 0
+      }
+    ],
+    "left_asset_sha256": "d4573fee24e007c8b64127d87c994151fedc4dea2217c08a1c013266a96a7824"
+  },
+  "pending": [
+    "remaining thin regions",
+    "full body and torso clearance",
+    "exact self-intersection check",
+    "cavity depth and fit",
+    "Blender and slicing",
+    "binary upload"
+  ]
+}

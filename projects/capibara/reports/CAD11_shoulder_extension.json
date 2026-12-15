@@ -1,0 +1,107 @@
+{
+  "revision": "CAD11",
+  "baseline": "CAD10",
+  "status": "Local equivalent CAD construction, STL, VTK renders and sampled checks executed; published CLI and Blender pending",
+  "design": {
+    "body_facing_x1_sections_mm": [
+      {
+        "z": 60.5,
+        "before": -27,
+        "after": -26.9
+      },
+      {
+        "z": 64.6,
+        "before": -27.5,
+        "after": -25.8
+      },
+      {
+        "z": 68.9,
+        "before": -29,
+        "after": -25.1
+      },
+      {
+        "z": 71.3,
+        "before": -35,
+        "after": -24.95
+      },
+      {
+        "z": 71.7,
+        "before": -36,
+        "after": -25.05
+      }
+    ],
+    "upper_relief_radius_x_mm": {
+      "z63": [
+        4.6,
+        1.3
+      ],
+      "z66": [
+        3.8,
+        0.8
+      ]
+    },
+    "outward_profiles_unchanged": true,
+    "magnetic_axes_unchanged": true
+  },
+  "cad": {
+    "valid": true,
+    "solids": 1,
+    "faces": 121,
+    "volume_mm3": 5728.240720583848
+  },
+  "stl": {
+    "vertices": 2730,
+    "triangles": 5456,
+    "watertight": true,
+    "volume_mm3": 5729.64569439062
+  },
+  "support_grid": {
+    "origin_mm": [
+      -65,
+      -20,
+      48
+    ],
+    "spacing_mm": 0.2,
+    "dimensions": [
+      226,
+      201,
+      161
+    ],
+    "minimum_distance_between_occupied_samples_mm": {
+      "CAD10": 0.5656854249492381,
+      "CAD11": 0.5656854249492381
+    },
+    "occupied_shoulder_points_within_1mm_of_body": {
+      "CAD10": 539,
+      "CAD11": 3329
+    },
+    "sampled_overlap_points": {
+      "body": 0,
+      "gold_CAD07": 0,
+      "wrist_CAD08": 0
+    },
+    "per_section_minimum_sample_distance_mm": {
+      "z64": 0.6,
+      "z66": 0.6,
+      "z68": 0.8,
+      "z70": 0.8,
+      "z71": 0.632455532033676
+    }
+  },
+  "seats": {
+    "floor_rays_each": 128,
+    "rim_rays_each": 32,
+    "depth_range_mm": [
+      2.949996909705377,
+      2.9500021028723546
+    ],
+    "max_rim_abs_deviation_mm": 0.000003039761537437852
+  },
+  "limitations": [
+    "Support remains separated by a nominal small clearance; no literal continuous contact or mechanical load test.",
+    "Upper body-facing profile is substantially elongated (up to 10.95 mm at highest section); other exterior profile coordinates and seat centers remain unchanged. Visual approval needed.",
+    "Grid counts and distances are sampled, not exact clearance or collision certification. No insertion path test.",
+    "Experimental lateral seats and nominal 0.9 mm radial wall unchanged; no print approval.",
+    "Published CLI and Blender not executed locally."
+  ]
+}

@@ -1,0 +1,8 @@
+# CAD11 — prolongación de hombrera hacia el cuerpo
+
+CAD10 reducía la distancia mínima pero solo en una zona pequeña. Se prolonga la envolvente hacia +X en los niveles superiores (hasta 10,95 mm en la sección z71,7), manteniendo los perfiles exteriores opuestos, los centros y ejes de los cuatro alojamientos y la postura nominal. Se reduce el recorte elíptico superior, conservando la muesca inferior. No se traslada la hombrera completa. El cuerpo, muñeca CAD08 y unión CAD07 permanecen intactos.
+
+Ensayo local: sólido válido único, 121 caras CAD, STL cerrado de 5.456 triángulos. La rejilla se amplía hasta x=-20 mm (226×201×161, paso 0,2 mm). Cero puntos compartidos con cuerpo superior, muñeca CAD08 y unión CAD07. Los puntos de hombrera a menos de 1 mm del cuerpo pasan de 539 a 3.329; la distancia mínima entre muestras permanece en 0,566 mm. Se obtienen distancias muestreadas de 0,6–0,8 mm en las secciones superiores z64–71. No implica contacto mecánico ni holgura exacta. 512 rayos de fondos y 128 de coronas mantienen la profundidad nominal 2,95 mm y la boca. El modelo equivalente y sus vistas VTK se ejecutaron localmente. El CLI publicado y Blender no se ejecutaron aquí.
+
+## Revisar
+Desde el clon actualizado: `git pull --ff-only`; `py projects/capibara/tools/build_arm_CAD11.py`. Reutiliza generated/CAD08. Abrir `projects/capibara/tools/preview_arm_CAD11.py` y Alt+P. Las escenas Apoyo_perfil y Apoyo_dorsal permiten inspeccionar el alargamiento. La referencia original y CAD10 se conservan. La extensión superior cambia notablemente el contorno y requiere aprobación visual. Los alojamientos laterales experimentales, el espesor mínimo, la trayectoria de inserción y la prueba física siguen pendientes. No imprimir ni guardar binarios en Library/Space.

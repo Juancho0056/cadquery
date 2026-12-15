@@ -40,9 +40,9 @@ def main(project,out):
    if not m.is_watertight or not m.is_winding_consistent or m.volume<=0:raise ValueError('Invalid STL '+k)
    lo=np.floor((m.bounds[0]-.5)/SPACING)*SPACING;shape=tuple((np.ceil((m.bounds[1]+.5-lo)/SPACING)).astype(int)+1)
    A=grid(m.vertices,m.faces,lo,shape);screen[k]={};boot_screen[k]={}
-   for label,(v,f) in {**refs,**originals,**{NAMES[l]:data for l,data in models.items() if l!=k}}.items():
-    disjoint=bool(np.any(v.max(0)<m.bounds[0]) or np.any(v.min(0)>m.bounds[1]))
-    count=0 if disjoint else int((A&grid(v,f,lo,shape)).sum())
+   for label,(neighbor_v,neighbor_f) in {**refs,**originals,**{NAMES[l]:data for l,data in models.items() if l!=k}}.items():
+    disjoint=bool(np.any(neighbor_v.max(0)<m.bounds[0]) or np.any(neighbor_v.min(0)>m.bounds[1]))
+    count=0 if disjoint else int((A&grid(neighbor_v,neighbor_f,lo,shape)).sum())
     record={'method':'disjoint bounds' if disjoint else 'grid','overlap_points':count}
     if label in originals:
      boot_screen[k][label]=record
@@ -52,7 +52,9 @@ def main(project,out):
      if count:raise ValueError('Sampled overlap '+k+'/'+label)
    p=folder/(n+'.npz');data={'vertices':m.vertices,'faces':m.faces}
    if k=='belt':data['materials']=colors(m.vertices,m.faces)
-   delta=np.linalg.norm(v-base[k][0],axis=1)
+   baseline_v=base[k][0]
+   if m.vertices.shape!=baseline_v.shape:raise ValueError('Unexpected vertex shape '+k)
+   delta=np.linalg.norm(m.vertices-baseline_v,axis=1)
    if delta.max()>.10000001 or (k=='yellow' and np.any(delta)):raise ValueError('Unexpected displacement')
    refinement[k]={'changed_vertices':int(np.count_nonzero(delta)),'max_displacement_mm':float(delta.max()),'gold_faces':int(np.count_nonzero(data.get('materials',[])))}
    np.savez_compressed(p,**data);assets[n]={'sha256':hashlib.sha256(p.read_bytes()).hexdigest(),'vertices':len(m.vertices),'triangles':len(m.faces),'volume_mm3':m.volume}

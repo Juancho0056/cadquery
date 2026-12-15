@@ -1,0 +1,59 @@
+{
+  "revision": "CAD29",
+  "status": "Locally tested equivalent CadQuery boot and paint classification; portable assembly and Blender pending",
+  "belt": {
+    "geometry": "Unchanged CAD28",
+    "previous_gold_area_mm2": 199.25286112643408,
+    "new_gold_area_mm2": 340.0820666843904,
+    "previous_gold_faces_local": 3981,
+    "new_gold_faces_local": 10977,
+    "method": "Three projected frontal panel polygons plus all former accents; paint only, visual review required"
+  },
+  "boot": {
+    "side": "L",
+    "original_bounds_mm": [
+      [
+        -32.25611877,
+        -22.83550262,
+        -14.55583096
+      ],
+      [
+        -1.78996766,
+        22.77974701,
+        11.41163349
+      ]
+    ],
+    "candidate_bounds_mm": [
+      [
+        -31.20000076,
+        -22.20000076,
+        -14.55000019
+      ],
+      [
+        -2.70000005,
+        21.10000038,
+        5.5
+      ]
+    ],
+    "original_triangles": 461308,
+    "new_triangles": 276,
+    "volume_mm3": 14364.784630293823,
+    "valid_single_solid": true,
+    "watertight": true,
+    "winding_consistent": true,
+    "gold_area_mm2": 105.82737910864827,
+    "local_grid_spacing_mm": 0.25,
+    "local_overlap_points": {
+      "Foot_L": 0,
+      "CAD28_belt": 0
+    },
+    "other_checked_neighbors": "disjoint bounding boxes",
+    "retention": "No new magnet or peg; not yet verified"
+  },
+  "limitations": [
+    "Right boot remains original, not a mirrored candidate. Left cuff is intentionally lower than original to keep clearance; compare visually.",
+    "Gold selection is projected face classification, not exact segmentation or relief reconstruction of all original protrusions.",
+    "Original boot retention not transferred; fit is static sampled only. Lower magnetic reinforcements and yellow retention remain unresolved.",
+    "Portable CLI and Blender not executed. No physical fit, insertion, thickness or print approval."
+  ]
+}

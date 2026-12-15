@@ -1,0 +1,82 @@
+{
+  "revision": "CAD28",
+  "status": "Local mesh refinement and magnetic diagnostic executed; complete portable CLI and Blender pending",
+  "baseline": "CAD27 lower, CAD25 back/fins, CAD22 chest, CAD14 arms",
+  "belt": {
+    "vertices": 104976,
+    "triangles": 210026,
+    "changed_vertices": 33201,
+    "max_displacement_mm": 0.1,
+    "unchanged_vertices": 71775,
+    "lower_bridge_unchanged": true,
+    "sharp_edge_vertices_fixed": true,
+    "watertight": true,
+    "winding_consistent": true,
+    "components": 1,
+    "reversed_faces": 0,
+    "min_face_area_mm2": 0.0000019978127886785665,
+    "volume_before_mm3": 11908.097644574167,
+    "volume_after_mm3": 11912.43593362711,
+    "gold_faces": 141,
+    "gold_area_mm2": 199.25286112643408,
+    "paint_only": true
+  },
+  "yellow": "Geometry unchanged from CAD27",
+  "sampled_grid": {
+    "spacing_mm": 0.25,
+    "all_overlap_points": 0,
+    "neighbors": [
+      "Body_upper",
+      "Body_lower",
+      "Foot_L",
+      "Foot_R",
+      "Waist_key",
+      "CAD25 back",
+      "CAD22 chest",
+      "original boots L/R",
+      "CAD27 yellow"
+    ]
+  },
+  "magnetic": {
+    "method": "128 axial rays per underside channel, first contiguous intervals from below; 160 rear axial rays; sampled approximate centers",
+    "underside": [
+      {
+        "xy_mm": [
+          0,
+          -16.76
+        ],
+        "belt_center_thickness_mm": 2.651675224304199,
+        "belt_thickness_range_mm": [
+          1.9001507759094238,
+          3.2111353874206543
+        ],
+        "body_cover_center_mm": 2.4167423248291016,
+        "floor_to_belt_top_center_mm": 3.359931468963623
+      },
+      {
+        "xy_mm": [
+          0,
+          13.75
+        ],
+        "belt_center_thickness_mm": 1.6429200172424316,
+        "belt_thickness_range_mm": [
+          1.5289721488952637,
+          3.412403106689453
+        ],
+        "body_cover_center_mm": 3.0241708755493164,
+        "floor_to_belt_top_center_mm": 5.676236629486084
+      }
+    ],
+    "rear": {
+      "rays": 160,
+      "back_hits": 135,
+      "yellow_hits": 29
+    },
+    "status": "No magnet pockets cut. Need reinforcement and rear interface redesign."
+  },
+  "limitations": [
+    "Gold labels are face-based paint preview, not physical relief; original triangulation limits edge precision.",
+    "Smoothing is deliberately limited to 0.10 mm and may have subtle visual impact. No reduction of polygon count.",
+    "Complete portable CLI including all neighbor screens, STL roundtrip and Blender not executed; no self-intersection, force, minimum wall or fabrication certification."
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "source_sha256": "518bf062d120dcc9346fc8b3c2c32d5e3305f07a2924cdd7464f375dc94d771c",
+  "status": "static measurements; not Blender validated; binary publication pending",
+  "compaction": {
+    "before_bytes": 9641482,
+    "after_bytes": 7932317,
+    "vertices": 566302,
+    "faces": 1132670,
+    "max_error_mm": 0.0000020916301669234133,
+    "parts": [
+      {
+        "id": "P05_02",
+        "source": "Bota_L_ensamblaje.npz",
+        "before_bytes": 3269448,
+        "after_bytes": 2989855,
+        "vertices": 230656,
+        "faces": 461308,
+        "asset_sha256": "51510ff402cbb66c87a1c992757e3ffbb4b8c9023477a734c6962e174d4650f7"
+      },
+      {
+        "id": "P05_03",
+        "source": "Bota_R_ensamblaje.npz",
+        "before_bytes": 3113825,
+        "after_bytes": 2836816,
+        "vertices": 230670,
+        "faces": 461336,
+        "asset_sha256": "152ae2a946355ca9c7138484ae183bda69131cdf2e68e7ea5fdc99927076a58f"
+      },
+      {
+        "id": "P05_01",
+        "source": "Correa_ensamblaje.npz",
+        "before_bytes": 3258209,
+        "after_bytes": 2105646,
+        "vertices": 104976,
+        "faces": 210026,
+        "asset_sha256": "b444f8fcbe7dd45e444f7ab1ef879503e9edb37ecccdb5fed4297a964785a23b"
+      }
+    ]
+  },
+  "yellow": {
+    "id": "P05_04",
+    "status": "unchanged; distorted original cavity, no magnet fit validated"
+  },
+  "screening": {
+    "surface_sample_limit_mm": 0.05,
+    "volume_delta_limit_pct": 0.5,
+    "method": "all vertices plus up to 30,000 face centroids and 30,000 edge midpoints per direction; sampled, not exact Hausdorff",
+    "belt": {
+      "original_faces": 210026,
+      "original_topology": {
+        "boundary": 0,
+        "nonmanifold": 0,
+        "euler": -37
+      },
+      "original_unused_vertices": 0,
+      "original_zero_area_faces": 0,
+      "original_duplicate_faces": 0,
+      "attempts": [
+        {
+          "target": 0.8,
+          "faces": 42004,
+          "topology": {
+            "boundary": 0,
+            "nonmanifold": 0,
+            "euler": 0
+          },
+          "max_sampled_distance_mm": 0.018572300094808435,
+          "volume_delta_pct": 0.004629584741193278,
+          "accepted": false
+        },
+        {
+          "target": 0.6,
+          "faces": 84010,
+          "topology": {
+            "boundary": 2,
+            "nonmanifold": 5,
+            "euler": 0
+          },
+          "max_sampled_distance_mm": 0.005910811727614517,
+          "volume_delta_pct": 0.0006302233227215888,
+          "accepted": false
+        }
+      ]
+    },
+    "left_boot": {
+      "original_faces": 461308,
+      "original_topology": {
+        "boundary": 0,
+        "nonmanifold": 0,
+        "euler": 2
+      },
+      "attempts": [
+        {
+          "target": 0.8,
+          "faces": 92261,
+          "topology": {
+            "boundary": 2,
+            "nonmanifold": 1,
+            "euler": 2
+          },
+          "max_sampled_distance_mm": 0.003982090742168428,
+          "accepted": false
+        },
+        {
+          "target": 0.6,
+          "faces": 184522,
+          "topology": {
+            "boundary": 0,
+            "nonmanifold": 0,
+            "euler": 2
+          },
+          "max_sampled_distance_mm": 0.00015054842757520508,
+          "volume_delta_pct": 7.38042056765816e-8,
+          "accepted": true,
+          "candidate_bytes": 1421967
+        }
+      ]
+    },
+    "right_boot": {
+      "original_faces": 461336,
+      "original_topology": {
+        "boundary": 0,
+        "nonmanifold": 0,
+        "euler": 2
+      },
+      "attempts": [
+        {
+          "target": 0.8,
+          "faces": 92266,
+          "topology": {
+            "boundary": 0,
+            "nonmanifold": 0,
+            "euler": 2
+          },
+          "max_sampled_distance_mm": 0.0039394233539375096,
+          "volume_delta_pct": 0.000004729601801635475,
+          "accepted": true,
+          "candidate_bytes": 744751
+        }
+      ]
+    }
+  },
+  "not_run": [
+    "Blender assembly",
+    "wall thickness",
+    "magnetic cavity verification",
+    "self-intersections",
+    "vertex manifoldness",
+    "physical print",
+    "binary upload"
+  ]
+}

@@ -1,0 +1,11 @@
+# CAD06 — tercer imán, ingreso del brazo y borde exterior
+
+CAD05 omitía la cavidad de fijación directa al brazo del cuerpo. Se recupera el eje nominal del asiento arm_L en Body_validation.json/r12c17b/seats: centro de fondo (-34.1203002777, 1.738, 44.8116917386), normal (-0.8200813680, 0, 0.5722469308). Se midió el fondo de la unión original sobre ese eje (~7,721 mm desde el fondo del cuerpo) y el contorno del asiento. CAD06 construye un cilindro opuesto de radio 3,1 mm, profundidad 2,95 mm, boca a 4,85 mm del fondo del cuerpo, soporte exterior de radio 4,35 mm y reserva axial nominal de 1,8 mm. Los otros dos asientos se mantienen. Con imanes de 6 x 2,7 mm totalmente asentados, la distancia nominal entre caras es 2,4 mm (=4,85+2,95-2*2,7); no es una medida física. El ancho de pared radial nominal es 1,25 mm, pendiente de prueba.
+
+Se amplía el acceso inferior elíptico en z40,5 y z43 y se integra un borde exterior de 0,55 mm de proyección entre z50,8 y 52,5. Se descartó el primer borde por quedar oculto bajo la muñeca. La muñeca CAD05 permanece sin modificaciones.
+
+## Ensayo local
+Sólido válido único, 119 caras CAD, STL cerrado con 4.296 triángulos. 128 rayos por cada uno de los tres asientos, todos a profundidad 2,95 mm dentro de 0,000003 mm. Intersección exacta CAD con muñeca 0 mm³, distancia mínima 0,2 mm. Rejilla estática de 0,2 mm sin puntos ocupados compartidos con cuerpo superior, hombrera original y guante original izquierdos. No certifica trayectoria de inserción, espesor mínimo, ajuste o fuerza de imanes. No imprimir todavía.
+
+## Abrir en Blender
+Desde raíz del repositorio: git pull --ff-only; py projects/capibara/tools/build_arm_union_CAD06.py. Abrir projects/capibara/tools/preview_arm_CAD06.py y Alt+P. Usa original fijo a la izquierda y conjunto muñeca CAD05/unión CAD06 a la derecha. La vista Interior abre por defecto. CAD06_Acople_cuerpo muestra el conjunto nuevo con el cuerpo original en alambre (solo viewport, si Body_upper.obj hidratado y con SHA válido); se puede ocultar en Outliner. Archivos STEP, STL, NPZ en generated/CAD06. No modificar CAD05 ni el maestro. Se ejecutó la construcción CAD equivalente y el render VTK; el CLI portable y Blender no se han ejecutado aquí. Binarios se generan localmente, sin almacenamiento Library/Space.

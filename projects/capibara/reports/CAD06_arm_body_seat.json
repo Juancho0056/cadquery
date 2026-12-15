@@ -1,0 +1,92 @@
+{
+  "revision": "CAD06",
+  "baseline": {
+    "wrist": "CAD05 unchanged",
+    "union": "CAD05"
+  },
+  "status": "local equivalent CadQuery construction, STL, VTK rendering and grid screening executed; portable CLI and Blender not executed",
+  "source": {
+    "body_seat": "Body_validation.json / r12c17b / seats / arm_L",
+    "body_floor_mm": [
+      -34.12030027766649,
+      1.738,
+      44.81169173856035
+    ],
+    "normal": [
+      -0.8200813680147678,
+      0,
+      0.57224693082185
+    ],
+    "original_union_center_ray_floor_offset_mm": 7.721,
+    "original_union_near_rim_r3_15_offset_mm_range": [
+      5.044,
+      5.455
+    ]
+  },
+  "design": {
+    "body_seat_mouth_offset_from_body_floor_mm": 4.85,
+    "bore_diameter_mm": 6.2,
+    "bore_depth_mm": 2.95,
+    "collar_radius_mm": 4.35,
+    "nominal_radial_wall_mm": 1.25,
+    "nominal_axial_backing_mm": 1.8,
+    "estimated_magnet_face_gap_mm": 2.4,
+    "magnet_gap_assumption": "Both 2.7 mm magnets fully seated; body reference center is floor; CAD06 opposing pocket floor lies 7.8 mm along body normal",
+    "belt": {
+      "projection_mm": 0.55,
+      "z_range_mm": [
+        50.8,
+        52.5
+      ]
+    },
+    "entry": "expanded elliptical lower approach at z 40.5 and 43; unchanged ellipse at z46"
+  },
+  "cad": {
+    "valid": true,
+    "solids": 1,
+    "faces": 119,
+    "volume_mm3": 3794.4254379133235
+  },
+  "stl": {
+    "vertices": 2150,
+    "triangles": 4296,
+    "closed": true,
+    "winding_consistent": true,
+    "volume_mm3": 3795.736479742852
+  },
+  "pair": {
+    "intersection_mm3": 0,
+    "minimum_distance_mm": 0.20000000000000284
+  },
+  "rays": {
+    "body": {
+      "count": 128,
+      "min_depth_mm": 2.949998334130591,
+      "max_depth_mm": 2.9500023440206125
+    },
+    "lower": {
+      "count": 128,
+      "min_depth_mm": 2.9500015258789034,
+      "max_depth_mm": 2.9500015258789034
+    },
+    "upper": {
+      "count": 128,
+      "min_depth_mm": 2.950000762939453,
+      "max_depth_mm": 2.950000762939453
+    }
+  },
+  "neighbor_grid": {
+    "spacing_mm": 0.2,
+    "side": "L",
+    "body_upper_overlap_points": 0,
+    "original_shoulder_overlap_points": 0,
+    "original_glove_overlap_points": 0
+  },
+  "limitations": [
+    "Third seat mouth offset and belt dimensions are design decisions; original cavity was measured but not cloned.",
+    "Grid is static, not continuous insertion test; no physical magnet pull or actual fit verified.",
+    "Body seat radial wall is nominal 1.25mm; backing nominal 1.8mm; no complete thickness certification.",
+    "CAD05 wrist unchanged. Rectangular top corner and lateral wrist opening still pending.",
+    "Final render is VTK; Blender preview and portable CLI not run here. No print approval."
+  ]
+}

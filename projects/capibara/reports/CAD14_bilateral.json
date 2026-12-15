@@ -1,0 +1,74 @@
+{
+  "revision": "CAD14",
+  "status": "Local equivalent solid mirror, exported STL and static occupancy tested; portable CLI and Blender not executed",
+  "left": "CAD12 + CAD13 preserved",
+  "right": "Analytic mirror about X=0",
+  "body_seat_center_reflection_delta_mm": 0.0016360367595543571,
+  "solids": {
+    "wrist": {
+      "triangles": 4980,
+      "volume_mm3": 4690.20763860493
+    },
+    "gold": {
+      "triangles": 5650,
+      "volume_mm3": 4074.5052841872835
+    },
+    "shoulder": {
+      "triangles": 5824,
+      "volume_mm3": 5755.21604497808
+    },
+    "glove": {
+      "triangles": 1300,
+      "volume_mm3": 3220.5786989402914
+    }
+  },
+  "all_valid": true,
+  "all_closed": true,
+  "volume_difference_mm3": 0,
+  "exact_pair_intersections_mm3": 0,
+  "exact_pair_distances_mm": {
+    "wrist_gold": 0.2,
+    "wrist_glove": 0.2,
+    "gold_shoulder": 0.5608871260463189,
+    "wrist_shoulder": 7.422048234820361,
+    "gold_glove": 13.442505116769398,
+    "shoulder_glove": 30.73606252025188
+  },
+  "grid": {
+    "spacing_mm": 0.2,
+    "origin_mm": [
+      20,
+      -20,
+      0
+    ],
+    "dimensions": [
+      226,
+      201,
+      391
+    ],
+    "overlap_counts": {
+      "Body_upper": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "Hand_R": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "other_body_parts": "disjoint bounds",
+    "right_pair_overlap_points": 0,
+    "shoulder_support_min_sample_distance_mm": 0.5656854249492381,
+    "shoulder_points_within_1mm": 3304
+  },
+  "limitations": [
+    "Right-side original body screened; no right-side accessories or actual insertion tested.",
+    "Mirror preserves analytic seat dimensions, but no new individual right-seat ray audit performed.",
+    "No minimum wall or FDM validation; lateral shoulder seats experimental.",
+    "Portable CLI and Blender not executed. No print approval."
+  ]
+}

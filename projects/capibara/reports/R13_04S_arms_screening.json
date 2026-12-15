@@ -1,0 +1,203 @@
+{
+  "status": "static screened candidates; binary upload pending; not approved for printing",
+  "source_zip_sha256": "518bf062d120dcc9346fc8b3c2c32d5e3305f07a2924cdd7464f375dc94d771c",
+  "vtk_version": "9.6.2",
+  "unique_assets": 7,
+  "assembly_parts": 8,
+  "faces_before": 2269192,
+  "faces_after": 611880,
+  "unique_candidate_bytes": 4473385,
+  "mirror_right_forearm": "reflect left X and reverse face winding; original mirror equality verified, not a separate candidate run",
+  "thresholds": {
+    "global_sample_mm": 0.05,
+    "regional_sample_mm": 0.02,
+    "region_radius_mm": 6,
+    "volume_delta_pct": 0.5
+  },
+  "rows": [
+    {
+      "role": "Antebrazo",
+      "side": "L",
+      "faces_before": 286672,
+      "faces_after": 114668,
+      "bytes": 1033899,
+      "euler": -16,
+      "global_mm": 0.012770605420195738,
+      "regional_mm": 0.007364798094156643,
+      "volume_delta_pct": -0.0007809597128728315,
+      "candidate_sha256": "456c5f99c6361feb3e227082e4b646778ba0757866e359f01e8f1d7f4e714991",
+      "source_sha256": "a843b4bfac3bbfacc8c0b0cfb9a21494ba19e0fb1a4356eb0b90aefb14de38e0",
+      "topology": {
+        "boundary": 0,
+        "nonmanifold": 0,
+        "singular": 0,
+        "unused": 0,
+        "same_direction": 0,
+        "shells": 1,
+        "zero_area": 0
+      }
+    },
+    {
+      "role": "Hombrera",
+      "side": "L",
+      "faces_before": 305446,
+      "faces_after": 61088,
+      "bytes": 587676,
+      "euler": -8,
+      "global_mm": 0.007756307557038718,
+      "regional_mm": 0.0070184490274502725,
+      "volume_delta_pct": -0.0010223009862444352,
+      "candidate_sha256": "8e0eb3110c7beebbe8709c3d899284bf3b6b0b35a314bc264ff299c98cbf1902",
+      "source_sha256": "4c363ae1f233d246e61b4dff21b1836465a6113194a3de4465c4e3a0865229c5",
+      "topology": {
+        "boundary": 0,
+        "nonmanifold": 0,
+        "singular": 0,
+        "unused": 0,
+        "same_direction": 0,
+        "shells": 1,
+        "zero_area": 0
+      }
+    },
+    {
+      "role": "Hombrera",
+      "side": "R",
+      "faces_before": 305446,
+      "faces_after": 61088,
+      "bytes": 584198,
+      "euler": -8,
+      "global_mm": 0.008647897517725517,
+      "regional_mm": 0.008647897517725517,
+      "volume_delta_pct": -0.0008854352330316244,
+      "candidate_sha256": "d5e6dbba6ae2e203df2df688bdafb24c0ac021188b23396128639848717458bf",
+      "source_sha256": "f5236eea6929158a3da4c23ee27d3da363da3e61307b234775ac21814344ab56",
+      "topology": {
+        "boundary": 0,
+        "nonmanifold": 0,
+        "singular": 0,
+        "unused": 0,
+        "same_direction": 0,
+        "shells": 1,
+        "zero_area": 0
+      }
+    },
+    {
+      "role": "Mano",
+      "side": "L",
+      "faces_before": 325584,
+      "faces_after": 65116,
+      "bytes": 573079,
+      "euler": 2,
+      "global_mm": 0.002720372029083931,
+      "regional_mm": 0.0014285718653534291,
+      "volume_delta_pct": -0.0004275060495723673,
+      "candidate_sha256": "a4f383df048bd37f96793c5c19ba0e65b206eeedf12e9019e749ff327c1dea00",
+      "source_sha256": "a8a10c47be1acea28ccb8016580d426d45b9111a2c4fba2cf4a09e333526c393",
+      "topology": {
+        "boundary": 0,
+        "nonmanifold": 0,
+        "singular": 0,
+        "unused": 0,
+        "same_direction": 0,
+        "shells": 1,
+        "zero_area": 0
+      }
+    },
+    {
+      "role": "Mano",
+      "side": "R",
+      "faces_before": 325380,
+      "faces_after": 65076,
+      "bytes": 575978,
+      "euler": 2,
+      "global_mm": 0.003683458255494129,
+      "regional_mm": 0.002015066442778033,
+      "volume_delta_pct": -0.0004513598405089274,
+      "candidate_sha256": "f9430a2eabb374deebef5002aacc837db5f363f09c1081fa46067f717ddb6ff7",
+      "source_sha256": "495cc070ec631c385dda5bf962ab7c7fb135373b6c169be1e7d90a35a9675029",
+      "topology": {
+        "boundary": 0,
+        "nonmanifold": 0,
+        "singular": 0,
+        "unused": 0,
+        "same_direction": 0,
+        "shells": 1,
+        "zero_area": 0
+      }
+    },
+    {
+      "role": "Union",
+      "side": "L",
+      "faces_before": 216892,
+      "faces_after": 86756,
+      "bytes": 728045,
+      "euler": 2,
+      "global_mm": 0.0054400827243832,
+      "regional_mm": 0.004465487256431603,
+      "volume_delta_pct": -0.00012861006417133687,
+      "candidate_sha256": "9a3ddd4d672b50c08eed290da0db11e1383529863629161ce859d068cc8dfb09",
+      "source_sha256": "48599ff0bfced3b9cb2266daf1a726a96f2770c71b0ac8814d05daeca890331d",
+      "topology": {
+        "boundary": 0,
+        "nonmanifold": 0,
+        "singular": 0,
+        "unused": 0,
+        "same_direction": 0,
+        "shells": 1,
+        "zero_area": 0
+      }
+    },
+    {
+      "role": "Union",
+      "side": "R",
+      "faces_before": 217100,
+      "faces_after": 43420,
+      "bytes": 390510,
+      "euler": 2,
+      "global_mm": 0.014339594525005684,
+      "regional_mm": 0.014339594525005684,
+      "volume_delta_pct": -0.0010671402102648152,
+      "candidate_sha256": "f77730b594e33bd3217959c45c70cc055131174263a34f816f23bc9fbd094e8c",
+      "source_sha256": "cd6b575a22ba7cf9d4050e04fd036ae77c4849d530b2fedf1c1d02ba55d3aeb8",
+      "topology": {
+        "boundary": 0,
+        "nonmanifold": 0,
+        "singular": 0,
+        "unused": 0,
+        "same_direction": 0,
+        "shells": 1,
+        "zero_area": 0
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "role": "Antebrazo",
+      "side": "L",
+      "reduction": 0.8,
+      "faces": 57334,
+      "global_mm": 0.03413574350409729,
+      "regional_mm": 0.02154517469681693,
+      "reason": "regional limit"
+    },
+    {
+      "role": "Union",
+      "side": "L",
+      "reduction": 0.8,
+      "faces": 43378,
+      "global_mm": 0.059257460597797934,
+      "regional_mm": 0.013768312540103574,
+      "reason": "global limit"
+    }
+  ],
+  "not_run": [
+    "exact Hausdorff",
+    "cavity ray and collision validation",
+    "wall thickness",
+    "self intersections",
+    "Blender reconstruction",
+    "printing",
+    "binary upload"
+  ],
+  "notes": "The tested candidates use assembly coordinates from the R/S and M NPZ files; not evaluated Blender shape keys. Published CLI adds archive check and input validation to locally tested script."
+}

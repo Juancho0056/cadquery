@@ -1,0 +1,99 @@
+{
+  "revision": "CAD01",
+  "status": "CadQuery 2.8.0 local solid and STL tested, VTK comparison rendered, Blender preview not executed",
+  "source": "R13_04R_Antebrazo_L.npz; reference dimensions only, no triangles used in construction",
+  "cad": {
+    "valid": true,
+    "solids": 1,
+    "faces": 99,
+    "volume_mm3": 4133.829616384101,
+    "bounds_mm": [
+      [
+        -58.45,
+        -11.95,
+        23.753719312806783
+      ],
+      [
+        -36.4,
+        10.9,
+        50.6
+      ]
+    ]
+  },
+  "stl": {
+    "vertices": 1663,
+    "triangles": 3322,
+    "closed": true,
+    "winding_consistent": true,
+    "volume_mm3": 4133.597498806198
+  },
+  "reference": {
+    "triangles": 286672,
+    "magnet_mouths": [
+      [
+        -58.45,
+        -0.5,
+        35.5
+      ],
+      [
+        -44.5,
+        -7.5,
+        38.5
+      ]
+    ],
+    "nominal_bore_diameter_mm": 6.2,
+    "nominal_depth_mm": 2.95
+  },
+  "ray_comparison": {
+    "lateral": {
+      "hits": 128,
+      "max_mm": 5.645751883776029e-7
+    },
+    "superior": {
+      "hits": 128,
+      "max_mm": 0.0006468906009473585
+    },
+    "base": {
+      "hits": 128,
+      "max_mm": 0.3787682770437506,
+      "p95_mm": 0.16116800098986642
+    },
+    "key": {
+      "hits": 128,
+      "max_mm": 0.14419991701203827,
+      "p95_mm": 0.05324960236626612
+    }
+  },
+  "neighbor_voxel_screen": {
+    "side": "L",
+    "grid_spacing_mm": 0.35,
+    "grid_origin_mm": [
+      -65,
+      -17,
+      18
+    ],
+    "grid_dimensions": [
+      105,
+      99,
+      109
+    ],
+    "v1": {
+      "union_overlap_mm3": 133.727,
+      "glove_overlap_mm3": 2.701
+    },
+    "v2": {
+      "Body_upper": 0,
+      "Hand_L": 0,
+      "Union_L": 0,
+      "Mano_L": 0,
+      "Hombrera_L": 0
+    },
+    "units": "occupied grid points shared with candidate; no collision certification"
+  },
+  "limitations": [
+    "Base connector and key are approximations; fit not approved.",
+    "Exterior proportions and relief are new design choices. No uniform minimum wall thickness certified.",
+    "Only left side tested; original retained. No print approval.",
+    "Local exact build geometry executed, portable CLI wrapper and Blender preview still pending. STEP/STL generated locally; no binary published."
+  ]
+}

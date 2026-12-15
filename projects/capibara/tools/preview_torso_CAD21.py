@@ -1,0 +1,129 @@
+"""CAD21 torso and bilateral body assembly: no artificial shifts, all 13 body parts."""
+from pathlib import Path
+import sys,json
+import numpy as np
+
+def main():
+    import bpy
+    from mathutils import Vector
+    text=bpy.context.space_data.text if bpy.context.space_data and bpy.context.space_data.type=='TEXT_EDITOR' else None
+    path=Path(bpy.path.abspath(text.filepath)).resolve() if text and text.filepath else Path(__file__).resolve()
+    sys.path.insert(0,str(path.parent))
+    from cad07_body_reference import body,armor,npz
+    project=path.parent.parent;folder=project/'generated'/'CAD21'
+    if not (folder/'manifest.json').exists():raise RuntimeError('Ejecutar build_torso_CAD21.py en PowerShell primero.')
+    manifest=json.loads((folder/'manifest.json').read_text(encoding='utf-8'))
+    if manifest['revision']!='CAD21' or manifest.get('back_revision')!='CAD21' or manifest.get('chest_revision')!='CAD19' or manifest.get('left_revision')!='CAD13' or manifest.get('right_revision')!='CAD14':raise ValueError('Wrong manifest')
+    refs=body(project/'master');originals=armor(project/'master')
+    candidates={n:npz((project/'generated'/('CAD13' if k=='glove' else 'CAD12'))/(n+'.npz'),manifest['assets'][n]['sha256']) for k,n in manifest['left_assets'].items()}
+    candidates.update({n:npz(project/'generated'/'CAD14'/(n+'.npz'),manifest['assets'][n]['sha256']) for n in manifest['right_assets'].values()})
+    n=manifest['chest_asset'];chest_path=project/'generated'/'CAD19'/(n+'.npz');candidates[n]=npz(chest_path,manifest['assets'][n]['sha256'])
+    with np.load(chest_path,allow_pickle=False) as data:chest_materials=data['materials']
+    if len(chest_materials)!=len(candidates[n][1]) or not np.isin(chest_materials,[0,1,2]).all():raise ValueError('Invalid chest material indices')
+    n=manifest['back_asset'];back_path=folder/(n+'.npz');candidates[n]=npz(back_path,manifest['assets'][n]['sha256'])
+    with np.load(back_path,allow_pickle=False) as data:back_materials=data['materials']
+    if len(back_materials)!=len(candidates[n][1]) or not np.isin(back_materials,[0,1]).all():raise ValueError('Invalid back material indices')
+    v,f=npz(project/'master'/'R12C20B_Espalda.npz','86d0c2e17f24b6e6c37928c0698e8e320d159845a50e74fe4034caf8f906e2e8')
+    R=np.array([[1,0,0],[0,.10777004414121778,.9941758484220988],[0,-.9941758484220988,.107770044141218]])
+    originals['Original_Espaldar']=(v@R.T+np.array([-124.95381164550781,.6377286067000476,235.9921224052809]),f)
+    originals['Original_Pechera']=npz(project/'master'/'R13_02D_Pechera.npz','a2021665b9bf2639012e1a99ed982e4ff08426d1a93af1194c7b2cc12197be1c')
+    def material(name,color,metal=0):
+        m=bpy.data.materials.new('CAD21 '+name);m.diffuse_color=(*color,1);m.use_nodes=True
+        bs=m.node_tree.nodes.get('Principled BSDF');bs.inputs['Base Color'].default_value=m.diffuse_color;bs.inputs['Metallic'].default_value=metal;bs.inputs['Roughness'].default_value=.43
+        return m
+    skin=material('cuerpo',(.52,.31,.15));nose=material('nariz',(.15,.075,.045));eyes=material('ojos',(.035,.022,.015))
+    red=material('rojo',(.55,.045,.065),.12);gold=material('amarillo',(.78,.42,.055),.25)
+    blue=material('reactor azul',(.02,.48,.85),.15)
+    meshes={}
+    for group in (refs,originals,candidates):
+        for n,(v,f) in group.items():
+            me=bpy.data.meshes.new(n);me.from_pydata(v.tolist(),[],f.tolist());me.update()
+            mat=(eyes if n.startswith('Eye') else nose if n=='Nose_mouth' else skin) if n in refs else gold if 'Union' in n else red
+            me.materials.append(mat)
+            if n==manifest['chest_asset']:
+                me.materials.append(gold);me.materials.append(blue)
+                for poly in me.polygons:poly.material_index=int(chest_materials[poly.index])
+            if n==manifest['back_asset']:
+                me.materials.append(gold)
+                for poly in me.polygons:poly.material_index=int(back_materials[poly.index])
+            for poly in me.polygons:poly.use_smooth=n not in candidates
+            meshes[n]=me
+    scenes=[]
+    # Absolute world coordinates are preserved, even in detail views.
+    for name,direction,center,scale,mode in [
+        ('Cuerpo_completo',(0,-1,.08),(0,0,55),155,'solid'),
+        ('Pechera_frontal',(0,-1,0),(0,-25,42),77,'solid'),
+        ('Pechera_acople',(0,1,.15),(0,-28,44),60,'wire'),
+        ('Pechera_interior',(0,1,.15),(0,-25,42),77,'chest_only'),
+        ('Pechera_original',(0,-1,0),(0,-25,42),77,'chest_original'),
+        ('Cuerpo_posterior',(0,1,.08),(0,0,55),155,'solid'),
+        ('Pechera_aislada',(0,-1,0),(0,-28,42),77,'chest_only'),
+        ('Pechera_oblicua',(0.65,-1,.18),(0,-28,42),77,'chest_only'),
+        ('Espaldar_exterior',(0,1,0),(0,30,54),85,'back_only'),
+        ('Espaldar_interior',(0,-1,.1),(0,30,54),85,'back_only'),
+        ('Espaldar_oblicuo',(.65,1,.18),(0,30,54),85,'back_only'),
+        ('Espaldar_original',(0,1,0),(0,30,54),85,'back_original'),
+        ('Torso_tres_cuartos',(1,1,.15),(0,0,53),150,'solid'),
+        ('Brazo_derecho',(1,-.75,.2),(44,0,42),77,'solid'),
+        ('Acople_derecho',(-1,0,.45),(44,0,48),60,'wire'),
+        ('Detalle_exterior',(-1,-.75,.2),(-44,0,48),67,'solid'),
+        ('Acople_interno',(1,0,.45),(-44,0,48),60,'wire'),
+        ('Piezas_solas',(1,0,.45),(-44,0,48),55,'none'),
+        ('Lateral_negativo',(0,-1,.05),(-44,0,43),58,'none'),
+        ('Lateral_positivo',(0,1,.05),(-44,0,43),58,'none'),
+        ('Hombrera_exterior',(-1,-.75,.3),(-41,0,64),45,'none'),
+        ('Hombrera_interior',(1,0,-.3),(-41,0,64),45,'none'),
+        ('Apoyo_lateral',(0,-1,.35),(-32,0,61),49,'solid'),
+        ('Apoyo_superior',(-1,-.65,.7),(-32,0,61),49,'solid'),
+        ('Apoyo_perfil',(0,1,0),(-34,0,64),45,'solid'),
+        ('Apoyo_dorsal',(0,-1,0),(-34,0,64),45,'solid'),
+        ('Paneles_frontal',(-1,0,.05),(-43,0,49),67,'none'),
+        ('Paneles_oblicua',(-1,-.75,.25),(-43,0,49),67,'none'),
+        ('Guante_exterior',(-1,-.75,.2),(-49,0,19),43,'none'),
+        ('Guante_interior',(1,.7,.3),(-49,0,19),43,'none'),
+        ('Guante_original',(-1,-.75,.2),(-49,0,19),43,'original'),
+        ('Original_izquierdo_montado',(-1,-.75,.2),(-44,0,48),67,'original')]:
+        scene=bpy.data.scenes.new('CAD21_'+name);scene.unit_settings.system='METRIC';scene.unit_settings.scale_length=.001
+        scene.render.engine='BLENDER_EEVEE';scene.render.resolution_x=1400;scene.render.resolution_y=1050;scene.render.resolution_percentage=100
+        scene.world=bpy.data.worlds.new(scene.name+'_World');scene.world.use_nodes=True
+        bg=scene.world.node_tree.nodes.get('Background');bg.inputs[0].default_value=(.12,.12,.12,1);bg.inputs[1].default_value=.6
+        for title in ('CUERPO_ORIGINAL','ARMADURA_ORIGINAL','ARMADURA_CAD'):
+            col=bpy.data.collections.new(scene.name+'_'+title);scene.collection.children.link(col)
+        bcol,ocol,ccol=list(scene.collection.children)
+        def put(n,col,reference):
+            ob=bpy.data.objects.new(n,meshes[n]);col.objects.link(ob)
+            ob['role']='Reference original, nominal pose' if reference else 'CAD candidate'
+            if reference:
+                ob.hide_select=True;ob.lock_location=(True,)*3;ob.lock_rotation=(True,)*3;ob.lock_scale=(True,)*3
+            return ob
+        if mode not in ('none','chest_only','chest_original','back_only','back_original'):
+            for n in refs:
+                ob=put(n,bcol,True)
+                if n=='Waist_key':
+                    # Scenes are constructed before activation. Object-level visibility
+                    # does not depend on the currently active ViewLayer.
+                    ob.hide_viewport=True
+                    ob.hide_render=True
+                if mode=='wire':ob.display_type='WIRE';ob.hide_render=True
+        if mode=='back_only':put(manifest['back_asset'],ccol,False)
+        elif mode=='back_original':put('Original_Espaldar',ocol,True)
+        elif mode=='chest_only':put(manifest['chest_asset'],ccol,False)
+        elif mode=='chest_original':put('Original_Pechera',ocol,True)
+        elif mode=='original':
+            for n in originals:put(n,ocol,True)
+        else:
+            for n in candidates:put(n,ccol,False)
+        center=Vector(center);forward=Vector(direction).normalized();rot=(-forward).to_track_quat('-Z','Y')
+        right=rot@Vector((1,0,0));up=rot@Vector((0,1,0))
+        cd=bpy.data.cameras.new(scene.name+'_Camera');cam=bpy.data.objects.new(scene.name+'_Camera',cd);scene.collection.objects.link(cam)
+        cam.location=center+forward*220;cam.rotation_euler=rot.to_euler();cd.type='ORTHO';cd.ortho_scale=scale;cd.clip_end=700;scene.camera=cam
+        for light,pos,energy,size in [('Key',forward*80+up*65-right*40,450000,80),('Fill',forward*60+right*65,220000,65),('Rim',-forward*45+up*50,280000,55)]:
+            ld=bpy.data.lights.new(light,'AREA');ld.energy=energy;ld.shape='DISK';ld.size=size
+            ob=bpy.data.objects.new(light,ld);scene.collection.objects.link(ob);ob.location=center+pos;ob.rotation_euler=(center-ob.location).to_track_quat('-Z','Y').to_euler()
+        scene['status']='Nominal assembly; CAD13 left / CAD14 right / CAD19 chest / CAD21 back; no print approval';scenes.append(scene)
+    if bpy.context.window:
+        bpy.context.window.scene=next(s for s in scenes if s.name.startswith('CAD21_Cuerpo_posterior'))
+        for area in bpy.context.screen.areas:
+            if area.type=='VIEW_3D':area.spaces.active.region_3d.view_perspective='CAMERA';area.spaces.active.overlay.show_overlays=False
+    print('CAD21: espaldar de placas planas CAD21, pechera CAD19 y ocho piezas de brazo, coordenadas reales.')
+if __name__=='__main__':main()

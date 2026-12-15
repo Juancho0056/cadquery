@@ -84,8 +84,36 @@
     "other_neighbors": "bounds disjoint where skipped"
   },
   "limitations": [
-    "Local checks used equivalent geometry, not the published wrapper. Circular floor locations tested; rim depth check added to CLI and remains to run.",
-    "Caps use same constructor as CAD23; full mixed configuration, all body components and cap checks in CLI pending.",
+    "Local checks used equivalent geometry, not the complete published wrapper. All eight vent and five circle depth probes passed.",
+    "Caps use same constructor as CAD23 and were rechecked against new back and each other. Mixed fin/cap configuration, cap vs full body, and cap extraction checks in CLI remain pending.",
     "Gold/red material labels for visual review only. No physical load, insertion, min thickness or print approval. Blender not executed."
-  ]
+  ],
+  "circle_depth_measured_mm": [
+    0.6000022888183594,
+    0.6000022888183594,
+    0.5999984741210938,
+    0.6000022888183594,
+    0.6000022888183594
+  ],
+  "cap_checks": {
+    "valid_closed": 3,
+    "triangles_each": 564,
+    "back_cap_intersection_mm3": 0,
+    "cap_cap_intersection_mm3": 0,
+    "min_back_cap_distance_mm": 0.25
+  },
+  "full_body_screen": {
+    "body_parts": 13,
+    "assets": [
+      "back",
+      "L",
+      "C",
+      "R",
+      "chest equivalent"
+    ],
+    "all_overlap_points": 0,
+    "spacing_mm": 0.25,
+    "back_points_within_1mm": 17542,
+    "minimum_sample_distance_mm": 0.3535533905932738
+  }
 }

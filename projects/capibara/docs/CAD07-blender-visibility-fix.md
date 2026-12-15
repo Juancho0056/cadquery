@@ -1,0 +1,3 @@
+# CAD07 — corrección de visibilidad en Blender
+
+El constructor de escenas fallaba al llamar `hide_set(True)` sobre Waist_key mientras la capa de vista activa pertenecía a otra escena. Se sustituye por `hide_viewport=True` y `hide_render=True` en el objeto creado en cada escena. La llave sigue cargada y puede habilitarse desde las propiedades del objeto. No se modifican geometrías, coordenadas, hashes ni archivos generados CAD07. Si hubo una ejecución parcial, abrir un proyecto Blender nuevo y volver a abrir el script actualizado para evitar duplicados. No se requiere regenerar CAD07. No se dispone de Blender en el entorno de desarrollo para ejecutar la prueba de interfaz.

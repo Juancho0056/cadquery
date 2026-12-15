@@ -54,7 +54,11 @@ def main():
         if mode!='none':
             for n in refs:
                 ob=put(n,bcol,True)
-                if n=='Waist_key':ob.hide_set(True);ob.hide_render=True
+                if n=='Waist_key':
+                    # Scenes are constructed before activation. Object-level visibility
+                    # does not depend on the currently active ViewLayer.
+                    ob.hide_viewport=True
+                    ob.hide_render=True
                 if mode=='wire':ob.display_type='WIRE';ob.hide_render=True
         if mode=='original':
             for n in originals:put(n,ocol,True)

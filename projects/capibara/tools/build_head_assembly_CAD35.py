@@ -176,13 +176,35 @@ def geometry_check(modified,obstacles):
                 raise ValueError('Static overlap '+k+'/'+name)
     if pair(data['mask'],data['helmet'])['overlap_points']:
         raise ValueError('Mask/helmet overlap')
-    # Straight forward removal; sampled checkpoints, not continuous certification.
+    # CAD31/32 considered an initial lift. Retain that alternative rather
+    # than rejecting all otherwise valid candidates on a straight-only path.
     v,f=data['mask']
-    for dy in (.5,1,2,3,4,6,8,12,16,30):
-        moved=(v+[0,-dy,0],f)
-        for name,other in {**obstacles,'helmet':data['helmet']}.items():
-            if pair(moved,other)['overlap_points']:
-                raise ValueError('Removal blocked '+str(dy)+'/'+name)
+    paths={
+        'straight': [(0,0),(.5,0),(1,0),(2,0),(3,0),(4,0),(6,0),(8,0),(12,0),(16,0),(30,0)],
+        'lift_then_forward': [(0,0),(.5,.5),(1,1),(2,2),(3,2),(4,2),(6,1),(8,0),(12,0),(16,0),(30,0)],
+    }
+    blockers={}
+    for label,points in paths.items():
+        clear=True
+        samples=0
+        for a,b in zip(points,points[1:]):
+            count=int(np.ceil(np.linalg.norm(np.subtract(b,a))/.5))
+            for dy,dz in np.linspace(a,b,count+1)[1:]:
+                moved=(v+[0,-dy,dz],f)
+                samples+=1
+                for name,other in {**obstacles,'helmet':data['helmet']}.items():
+                    if pair(moved,other)['overlap_points']:
+                        blockers[label]={'part':name,'dy':float(dy),'dz':float(dz)}
+                        clear=False
+                        break
+                if not clear:
+                    break
+            if not clear:
+                break
+        if clear:
+            return {'path':label,'checkpoints_mm':points,'samples':samples,
+                    'max_step_mm':.5,'continuous_certification':False}
+    raise ValueError('Removal blocked: '+json.dumps(blockers))
 
 
 def main(project,out,build=False):
@@ -218,7 +240,7 @@ def main(project,out,build=False):
             result={k:modify(m,sites,k) for k,m in original.items()}
             for k,m in result.items():
                 verify_seats(original[k],m,sites,k)
-            geometry_check(result,obstacles)
+            removal=geometry_check(result,obstacles)
         except (ValueError,RuntimeError) as e:
             errors.append({'site':p,'error':str(e)})
             continue
@@ -243,7 +265,7 @@ def main(project,out,build=False):
             assets[k]={'name':name,'sha256':hashlib.sha256(f.read_bytes()).hexdigest(),
                        'triangles':len(m.faces),'volume_mm3':float(m.volume)}
         report.update(status='candidate passed sampled checks; physical trial pending',
-                      selected=p,assets=assets,rejected=errors,
+                      selected=p,assets=assets,rejected=errors,removal=removal,
                       unchanged_baseline='CAD34',retention_scope='mask-to-helmet only')
         (folder/'head_candidate.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
         out.mkdir(exist_ok=False)

@@ -123,6 +123,11 @@ def build_helmet(original, layouts):
     return result
 
 
+def disc_pocket(p):
+    return axis_cylinder(p['side'],p['y'],p['z'],
+                         p['disc_inner']-.15,p['disc_inner']+DEPTH,R)
+
+
 def build_disc(original,p):
     s,y,z=p['side'],p['y'],p['z']
     v=original.vertices.copy()
@@ -130,8 +135,7 @@ def build_disc(original,p):
     # Preserve original radial silhouette; stretch axial profile only.
     v[:,0]=s*(p['disc_inner']+(s*v[:,0]-a)*DISC_THICKNESS/(b-a))
     d=checked(trimesh.Trimesh(v,original.faces,process=False))
-    pocket=axis_cylinder(s,y,z,p['disc_inner']-.15,p['disc_inner']+DEPTH,R)
-    return cut(d,pocket)
+    return cut(d,disc_pocket(p))
 
 
 def sphere(p,r):
@@ -234,8 +238,17 @@ def make_attachment(mask, disc, p, obstacles, helmet):
                     if length>MAX_RIB_LENGTH+12.:
                         errors['route_too_long']+=1;continue
                     r=union([rib(q,w) for q,w in zip(points,points[1:])])
+                    # Reserve the magnet pocket before attaching the rib.
+                    # A rounded connector can otherwise refill an already cut seat.
+                    pocket=disc_pocket(p)
+                    intrusion=intersection_volume(r,pocket)
+                    if intrusion>1e-6:
+                        try:
+                            r=cut(r,pocket)
+                        except ValueError:
+                            errors['pocket_trim_disconnected_rib']+=1;continue
                     if intersection_volume(mask,r)<2. or intersection_volume(disc,r)<2.:
-                        errors['insufficient_rib_attachment']+=1;continue
+                        errors['insufficient_rib_attachment_after_trim']+=1;continue
                     if pair(data(r),data(helmet))['overlap_points']:
                         errors['sampled_helmet_collision']+=1;continue
                     blocked=[name for name,d in obstacles.items()
@@ -256,7 +269,7 @@ def make_attachment(mask, disc, p, obstacles, helmet):
                     return r,dict(anchor_mm=anchor.tolist(),root_center_mm=a.tolist(),
                                   disc_end_mm=b.tolist(),route_mm=[q.tolist() for q in points],
                                   route_length_mm=float(length),rib_diameter_mm=2*RIB_R,
-                                  removal_precheck=removal,rejected=dict(errors))
+                                  removal_precheck=removal,pocket_intrusion_removed_mm3=float(intrusion),rejected=dict(errors))
     raise ValueError('No exterior lateral rib: '+json.dumps(
         dict(side=side,anchor_count=len(candidates),rejections=dict(errors))))
 
@@ -282,7 +295,10 @@ def verify_pocket(m,p,role):
                 empty=not any(a<target-.05 and b>p['disc_inner']+.05
                               for a,b in intervals)
             if not (ok and empty):
-                raise ValueError('Pocket floor or depth failed '+role+' '+str(s))
+                raise ValueError('Pocket floor or depth failed '+json.dumps(
+                    dict(role=role,side=s,y=float(yy),z=float(zz),
+                         radius=float(r),floor_ok=bool(ok),cavity_empty=bool(empty),
+                         target=float(target),intervals=intervals)))
 
 
 def main(project,out,build):
@@ -322,6 +338,23 @@ def main(project,out,build):
             ribs.append(r);report['ribs'].append(info)
             print('Exterior rib accepted: '+json.dumps(info),flush=True)
         mask=union([head['mask'],*discs,*ribs])
+        report['final_pocket_checks']=[]
+        for p in layouts:
+            pocket=disc_pocket(p)
+            # Never let the final subtraction modify the original facial shell.
+            if intersection_volume(head['mask'],pocket)>.001:
+                raise ValueError('Disc pocket would cut original mask')
+            intrusion=intersection_volume(mask,pocket)
+            if intrusion>1e-6:
+                mask=cut(mask,pocket)
+            residual=intersection_volume(mask,pocket)
+            if residual>.001:
+                raise ValueError('Residual material in final magnet cavity: '+str(residual))
+            verify_pocket(mask,p,'disc')
+            report['final_pocket_checks'].append(dict(side=p['side'],
+                removed_after_union_mm3=float(intrusion),
+                residual_mm3=float(residual),depth_verified=True,floor_verified=True))
+        # Verify both seats again on the final, fully fused and trimmed mask.
         for p in layouts:
             verify_pocket(mask,p,'disc')
         report['removal']=geometry_check({'helmet':helmet,'mask':mask},obstacles)
@@ -338,7 +371,9 @@ def main(project,out,build):
                     payload['materials']=labels
                 path=folder/(k+'.npz');np.savez_compressed(path,**payload)
                 m.export(folder/(k+'.stl'))
-                checked(trimesh.load(folder/(k+'.stl'),force='mesh'))
+                exported=checked(trimesh.load(folder/(k+'.stl'),force='mesh'))
+                for p in layouts:
+                    verify_pocket(exported,p,'disc' if k.startswith('Mascara') else 'helmet')
                 assets[k]=dict(sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
                                triangles=len(m.faces),volume_mm3=float(m.volume))
             report['assets']=assets

@@ -1,0 +1,82 @@
+{
+  "revision": "CAD33",
+  "status": "Local CAD platform and exact source-derived bilateral boot mesh cuts tested; full portable assembly and Blender pending",
+  "base": {
+    "size_mm": [
+      100,
+      90,
+      9
+    ],
+    "volume_mm3": 76120.46177607519,
+    "triangles": 1412,
+    "closed_oriented_single_component": true,
+    "steel_seat_mm": [
+      10.3,
+      1.7
+    ],
+    "steel_nominal_mm": [
+      10,
+      1.5
+    ],
+    "paint_labels": [
+      0,
+      1,
+      2
+    ]
+  },
+  "cover": {
+    "diameter_mm": 8,
+    "thickness_mm": 0.8,
+    "quantity": 2,
+    "volume_mm3": 40.21238596594935,
+    "triangles": 628,
+    "closed_oriented_single_component": true
+  },
+  "boot_pockets": {
+    "diameter_mm": 6.2,
+    "depth_mm": 2.95,
+    "cover_seat_mm": [
+      8.2,
+      0.9
+    ],
+    "centers_xy_mm": {
+      "L": [
+        -17.4,
+        1
+      ],
+      "R": [
+        17.4,
+        1
+      ]
+    },
+    "source_sha_verified": true,
+    "source_first_interval_min_mm": 11.509310364723206,
+    "sampled_residual_wall_mm": 9.19999964237213,
+    "source_rays_per_boot": 192,
+    "cut_rays_per_boot": 160,
+    "max_axial_error_mm": 3.8146972691777137e-7,
+    "L": {
+      "triangles": 456538,
+      "removed_volume_mm3": 104.60771753689005,
+      "remote_vertices_checked": 227347,
+      "remote_max_deviation_mm": 0,
+      "closed": true,
+      "stl_roundtrip": true
+    },
+    "R": {
+      "triangles": 456536,
+      "removed_volume_mm3": 104.60478811305438,
+      "remote_vertices_checked": 227343,
+      "remote_max_deviation_mm": 0,
+      "closed": true,
+      "stl_roundtrip": true,
+      "local_repair": "One triangular opening at boolean boundary, extent <0.05 mm, filled; no other repair authorized"
+    }
+  },
+  "limitations": [
+    "Actual magnet diameter/thickness and steel material/thickness must be confirmed. Geometry is not proof of holding force, glue retention or stability.",
+    "Local boot tests use original ZIP source, matching SHA-256 from CAD30. Local analytic base and cover tests passed; complete portable assembly, steel depth probes and all pair screens pending. Blender not executed.",
+    "Platform labels are paint hints. Boot-to-body retention, helmet, mask, belt and yellow piece remain unresolved; unchanged.",
+    "Platform is an optional display accessory, not a child-safe toy. Magnets and disks must be permanently secured and inaccessible. No manufacturing approval."
+  ]
+}

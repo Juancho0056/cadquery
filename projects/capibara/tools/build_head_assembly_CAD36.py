@@ -10,6 +10,8 @@ import json
 from pathlib import Path
 import tempfile
 import shutil
+import zipfile
+import xml.etree.ElementTree as ET
 
 import numpy as np
 import trimesh
@@ -305,7 +307,10 @@ def verify_pocket(m,p,role):
 
 
 def topology(m):
-    return dict(watertight=bool(m.is_watertight),
+    counts=np.bincount(m.edges_unique_inverse,minlength=len(m.edges_unique))
+    return dict(boundary_edges=int(np.count_nonzero(counts==1)),
+                nonmanifold_edges=int(np.count_nonzero(counts>2)),
+                exact_duplicate_vertices=int(len(m.vertices)-len(np.unique(m.vertices,axis=0))),watertight=bool(m.is_watertight),
                 winding_consistent=bool(m.is_winding_consistent),
                 volume_mm3=float(m.volume),
                 degenerate_faces=int(np.count_nonzero(m.area_faces<=1e-10)),
@@ -351,6 +356,84 @@ def assemble_mask(mask, discs, layouts, routes, report):
         report['final_pocket_checks'].append(dict(side=p['side'],
             residual_mm3=float(residual),depth_verified=True,floor_verified=True))
     return result
+
+
+CORE_NS='http://schemas.microsoft.com/3dmanufacturing/core/2015/02'
+MODEL_PATH='3D/3dmodel.model'
+
+
+def write_indexed_3mf(path,m,name):
+    # Preserve vertex identities and original triangle indices, unlike STL.
+    ET.register_namespace('',CORE_NS)
+    def tag(n):return '{'+CORE_NS+'}'+n
+    root=ET.Element(tag('model'),unit='millimeter')
+    resources=ET.SubElement(root,tag('resources'))
+    obj=ET.SubElement(resources,tag('object'),id='1',type='model',name=name)
+    geo=ET.SubElement(obj,tag('mesh'))
+    verts=ET.SubElement(geo,tag('vertices'))
+    faces=ET.SubElement(geo,tag('triangles'))
+    for x,y,z in m.vertices:
+        ET.SubElement(verts,tag('vertex'),x=format(float(x),'.17g'),
+                      y=format(float(y),'.17g'),z=format(float(z),'.17g'))
+    for a,b,c in m.faces:
+        ET.SubElement(faces,tag('triangle'),v1=str(int(a)),v2=str(int(b)),v3=str(int(c)))
+    build=ET.SubElement(root,tag('build'))
+    ET.SubElement(build,tag('item'),objectid='1')
+    types=b'<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/></Types>'
+    rels=b'<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Target="/3D/3dmodel.model" Id="rel0" Type="http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"/></Relationships>'
+    with zipfile.ZipFile(path,'w',compression=zipfile.ZIP_DEFLATED) as z:
+        z.writestr('[Content_Types].xml',types)
+        z.writestr('_rels/.rels',rels)
+        z.writestr(MODEL_PATH,ET.tostring(root,encoding='utf-8',xml_declaration=True))
+
+
+def read_indexed_3mf(path):
+    ns={'m':CORE_NS}
+    with zipfile.ZipFile(path) as z:
+        if z.testzip() is not None:
+            raise ValueError('Corrupt 3MF package')
+        root=ET.fromstring(z.read(MODEL_PATH))
+    if root.get('unit')!='millimeter':
+        raise ValueError('Unexpected 3MF units')
+    verts=root.findall('./m:resources/m:object/m:mesh/m:vertices/m:vertex',ns)
+    faces=root.findall('./m:resources/m:object/m:mesh/m:triangles/m:triangle',ns)
+    v=np.array([[float(q.get(k)) for k in ('x','y','z')] for q in verts])
+    f=np.array([[int(q.get(k)) for k in ('v1','v2','v3')] for q in faces],dtype=np.int64)
+    return trimesh.Trimesh(v,f,process=False)
+
+
+def export_formats(folder,k,m,layouts,report):
+    role='disc' if k.startswith('Mascara') else 'helmet'
+    path=folder/(k+'.3mf')
+    write_indexed_3mf(path,m,k)
+    restored=checked_stage(read_indexed_3mf(path),k+'_3mf_roundtrip',report)
+    if not np.array_equal(restored.vertices,m.vertices) or not np.array_equal(restored.faces,m.faces):
+        raise ValueError('3MF changed indexed mesh '+k)
+    for p in layouts:
+        verify_pocket(restored,p,role)
+    info=dict(indexed_3mf=path.name,stl_status='pending')
+    stl=folder/(k+'.stl')
+    try:
+        m.export(stl)
+        restored=trimesh.load(stl,force='mesh')
+        checked_stage(restored,k+'_stl_roundtrip',report)
+        for p in layouts:
+            verify_pocket(restored,p,role)
+        info.update(stl_status='passed',stl=stl.name)
+    except (ValueError,RuntimeError) as e:
+        # Do not release an invalid STL or block inspection of the valid NPZ.
+        # Diagnose the STL's loss of connectivity with an exact coordinate weld.
+        info.update(stl_status='rejected',stl_reason=str(e))
+        if stl.exists():
+            try:
+                raw=trimesh.load(stl,force='mesh',process=False)
+                v,inverse=np.unique(raw.vertices,axis=0,return_inverse=True)
+                exact=trimesh.Trimesh(v,inverse[raw.faces],process=False)
+                report.setdefault('topology_checks',{})[k+'_stl_exact_weld']=topology(exact)
+            except (ValueError,RuntimeError) as diagnostic:
+                info['stl_exact_weld_error']=str(diagnostic)
+            stl.unlink()
+    return info
 
 
 def main(project,out,build):
@@ -400,7 +483,7 @@ def main(project,out,build):
         report['status']='sampled geometry candidate; visual and physical trials pending'
         out.parent.mkdir(parents=True,exist_ok=True)
         with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
-            folder=Path(tmp);assets={}
+            folder=Path(tmp);assets={};report['formats']={}
             for k,m in [('Casco_CAD36',helmet),('Mascara_con_discos_CAD36',mask)]:
                 payload=dict(vertices=m.vertices,faces=m.faces)
                 if k.startswith('Mascara'):
@@ -409,14 +492,14 @@ def main(project,out,build):
                         raise ValueError('Eye material missing')
                     payload['materials']=labels
                 path=folder/(k+'.npz');np.savez_compressed(path,**payload)
-                m.export(folder/(k+'.stl'))
-                exported=checked_stage(trimesh.load(folder/(k+'.stl'),force='mesh'),
-                                       k+'_stl_roundtrip',report)
-                for p in layouts:
-                    verify_pocket(exported,p,'disc' if k.startswith('Mascara') else 'helmet')
+                report['formats'][k]=export_formats(folder,k,m,layouts,report)
                 assets[k]=dict(sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
                                triangles=len(m.faces),volume_mm3=float(m.volume))
             report['stage']='completed'
+            report['stl_complete']=all(f['stl_status']=='passed' for f in report['formats'].values())
+            report['status']=('sampled geometry candidate; visual and physical trials pending'
+                              if report['stl_complete'] else
+                              'indexed visual candidate; STL validation incomplete; not approved for printing')
             report['assets']=assets
             (folder/'head_candidate.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
             out.mkdir(exist_ok=False)

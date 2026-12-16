@@ -1,0 +1,63 @@
+{
+  "revision": "CAD35",
+  "status": "Reinforcement kernel executed against original unchanged underside datum; full CAD35 builder and Blender pending",
+  "belt": {
+    "source": "Correa_ensamblaje.npz; CAD27/28 preserve local bridge; CAD35 verifies exact equality before adapting CAD29",
+    "changed_vertices": 9555,
+    "max_downward_displacement_mm": 3.5,
+    "triangles": 210026,
+    "front": {
+      "center_xy": [
+        0,
+        -16.76
+      ],
+      "min_before_mm": 1.8756980895996094,
+      "min_after_mm": 4.87569785118103,
+      "max_inside_change_mm": 9.5367431640625e-7
+    },
+    "rear": {
+      "center_xy": [
+        0,
+        13.75
+      ],
+      "min_before_mm": 1.5289721488952637,
+      "min_after_mm": 5.028972029685974,
+      "max_inside_change_mm": 4.76837158203125e-7
+    },
+    "source_test_volume_before_mm3": 10526.364520814637,
+    "source_test_volume_after_mm3": 10958.853774509358,
+    "closed": true,
+    "winding": true,
+    "reversed_faces": 0,
+    "degenerate_faces": 0,
+    "stl_roundtrip": true,
+    "local_sampled_overlaps": {
+      "Body_lower": 0,
+      "Foot_L": 0,
+      "Foot_R": 0,
+      "Waist_key": 0,
+      "CAD33_Bota_L": 0,
+      "CAD33_Bota_R": 0
+    },
+    "pockets": "NOT CUT. Trial front cut required a local triangular repair; rear boolean failed. Neither cut is included."
+  },
+  "mask": {
+    "axes": 9,
+    "tested_centers_and_axes": 24309,
+    "centers_passing_single_ray": 261,
+    "full_footprints": 0,
+    "best_samples": 26,
+    "total_samples_per_footprint": 48,
+    "best_axis_deg": 15,
+    "best_projected_center_mm": [
+      28,
+      80
+    ],
+    "criterion": "0.8mm mask, 1.6mm shell, 0..4mm gap, no Body_upper in gap; preliminary, not seat approval"
+  },
+  "limitations": [
+    "Local tests use original underside datum, not entire generated CAD29 belt. Full CLI asserts local equality and tests all neighbors; not executed here.",
+    "The original paint labels are retained, no geometry changed outside underside. No new magnet pockets or actual retentions are approved.",
+    "CAD35 audit resolver is added but full assembly and Blender remain pending. Yellow piece, helmet/mask/disc retention and printing certification remain unresolved."
+  ]
+}

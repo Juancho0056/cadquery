@@ -149,44 +149,116 @@ def rib(a,b):
 def anchor_options(mask,p):
     s,y,z=p['side'],p['y'],p['z']
     v=mask.vertices
-    target=np.array([s*(p['disc_outer']-1.4),y-4.4,z])
-    # Only lateral mask wall; leave eyes and central face untouched.
-    keep=(s*v[:,0]>=18.)&(v[:,1]<y-2.)&(abs(v[:,2]-z)<11.)
+    # Sample the whole lateral edge, not only the nearest 18 vertices.
+    # Prefer contact on the visible mask edge, away from its eyes.
+    keep=(s*v[:,0]>=18.)&(v[:,1]<y-2.)&(abs(v[:,2]-z)<13.)
     v=v[keep]
     if not len(v):
         return []
+    target=np.array([s*(p['disc_outer']-1.4),y-4.4,z])
     dist=np.linalg.norm(v-target,axis=1)
-    result=[]
+    selected={}
     for i in np.argsort(dist):
-        a=v[i]
-        if dist[i]>MAX_RIB_LENGTH:
+        if dist[i]>MAX_RIB_LENGTH+8.:
             break
-        if all(np.linalg.norm(a-q)>1.4 for q in result):
-            result.append(a)
-        if len(result)==18:
-            break
-    return [(a,target) for a in result]
+        q=v[i]; key=tuple(np.floor(q/1.5).astype(int))
+        if key not in selected:
+            selected[key]=q
+    return list(selected.values())[:220]
+
+
+def distance_function(m):
+    import vtk
+    from build_arm_union_CAD07 import polydata
+    fn=vtk.vtkImplicitPolyDataDistance()
+    fn.SetInput(polydata(m.vertices,m.faces))
+    return fn.EvaluateFunction
+
+
+def segment_clear(a,b,distance):
+    # The connector is contained in the radius-RIB_R capsule. Sample its
+    # centerline at <=0.4 mm, adding a conservative half-step margin.
+    count=max(1,int(np.ceil(np.linalg.norm(b-a)/.4)))
+    return all(distance(q.tolist())>=RIB_R+.20
+               for q in np.linspace(a,b,count+1))
+
+
+def route_options(a,b,p):
+    side=p['side']
+    # An exterior rail is parallel to Y. Reach it at the anchor's own Y,
+    # instead of crossing the shell on a diagonal toward the disc.
+    # Bound the rail envelope to the allowed maximum disc extension.
+    limit=p['disc_outer']-p['outward_change_mm']+MAX_OUTWARD_CHANGE-RIB_R
+    minimum=max(abs(a[0]),abs(b[0]),p['helmet_face']+RIB_R+.4)
+    for x in (minimum,min(minimum+1.4,limit),limit):
+        if x>limit+1e-8:continue
+        x=side*x
+        for forward in (0.,2.,4.):
+            exit_point=a+np.array([0.,-forward,0.])
+            for lift in (0.,2.,-2.):
+                p1=np.array([x,exit_point[1],exit_point[2]+lift])
+                p2=np.array([x,b[1],b[2]])
+                points=[a,exit_point,p1,p2,b]
+                points=[points[0]]+[q for i,q in enumerate(points[1:],1)
+                                   if np.linalg.norm(q-points[i-1])>1e-7]
+                yield points
 
 
 def make_attachment(mask, disc, p, obstacles, helmet):
-    errors=[]
-    for a,b in anchor_options(mask,p):
-        for outward in (0.,1.5,3.):
-            # Route a rounded rib toward the existing disc forward edge.
-            mid=(a+b)/2
-            mid[0]=p['side']*(max(abs(a[0]),abs(b[0]))+outward)
-            r=union([rib(a,mid),rib(mid,b)])
-            if intersection_volume(mask,r)<2. or intersection_volume(disc,r)<2.:
-                errors.append('insufficient rib attachment');continue
-            if pair(data(r),data(helmet))['overlap_points']:
-                errors.append('rib intersects helmet');continue
-            blocked=[name for name,d in obstacles.items()
-                     if pair(data(r),d)['overlap_points']]
-            if blocked:
-                errors.append('rib blocked by '+','.join(blocked));continue
-            return r,dict(anchor_mm=a.tolist(),disc_end_mm=b.tolist(),
-                          route_mid_mm=mid.tolist(),rib_diameter_mm=2*RIB_R)
-    raise ValueError('No lateral rib: '+str(p['side'])+' '+str(errors[:12]))
+    from collections import Counter
+    errors=Counter()
+    distance=distance_function(helmet)
+    candidates=anchor_options(mask,p)
+    side,y,z=p['side'],p['y'],p['z']
+    # Use the disc's front rim, away from its magnet pocket.
+    targets=[np.array([side*(p['disc_outer']-1.4),y-d,z+dz])
+             for d,dz in [(4.4,0.),(4.8,0.),(4.2,2.),(4.2,-2.)]]
+    for b in targets:
+        if distance(b.tolist())<RIB_R+.20:
+            errors['disc_endpoint_too_close_to_helmet']+=1;continue
+        for anchor in candidates:
+            # Move the center of the rounded root outwards while retaining
+            # a minimum solid intersection with the original mask.
+            for shift in (0.,.6,1.2,1.5):
+                a=anchor+np.array([side*shift,0.,0.])
+                if distance(a.tolist())<RIB_R+.20:
+                    errors['mask_root_too_close_to_helmet']+=1;continue
+                root=sphere(a,RIB_R)
+                if intersection_volume(mask,root)<2.:
+                    errors['insufficient_mask_root']+=1;continue
+                for points in route_options(a,b,p):
+                    if not all(segment_clear(q,w,distance)
+                               for q,w in zip(points,points[1:])):
+                        errors['exterior_route_intersects_helmet']+=1;continue
+                    length=sum(np.linalg.norm(w-q) for q,w in zip(points,points[1:]))
+                    if length>MAX_RIB_LENGTH+12.:
+                        errors['route_too_long']+=1;continue
+                    r=union([rib(q,w) for q,w in zip(points,points[1:])])
+                    if intersection_volume(mask,r)<2. or intersection_volume(disc,r)<2.:
+                        errors['insufficient_rib_attachment']+=1;continue
+                    if pair(data(r),data(helmet))['overlap_points']:
+                        errors['sampled_helmet_collision']+=1;continue
+                    blocked=[name for name,d in obstacles.items()
+                             if pair(data(r),d)['overlap_points']]
+                    if blocked:
+                        errors['rib_blocked_by_'+','.join(blocked)]+=1;continue
+                    # Reject a route that traps the rib during initial withdrawal.
+                    # Full assembled removal is checked again before export.
+                    v,f=data(r)
+                    if all(pair((v+[0,-dy,0],f),data(helmet))['overlap_points']==0
+                           for dy in (.5,1.,2.,3.,4.,6.,8.)):
+                        removal='straight'
+                    elif all(pair((v+[0,-dy,dz],f),data(helmet))['overlap_points']==0
+                             for dy,dz in [(.5,.5),(1,1),(2,2),(3,2),(4,2),(6,1),(8,0)]):
+                        removal='lift_then_forward'
+                    else:
+                        errors['rib_removal_blocked']+=1;continue
+                    return r,dict(anchor_mm=anchor.tolist(),root_center_mm=a.tolist(),
+                                  disc_end_mm=b.tolist(),route_mm=[q.tolist() for q in points],
+                                  route_length_mm=float(length),rib_diameter_mm=2*RIB_R,
+                                  removal_precheck=removal,rejected=dict(errors))
+    raise ValueError('No exterior lateral rib: '+json.dumps(
+        dict(side=side,anchor_count=len(candidates),rejections=dict(errors))))
 
 
 def verify_pocket(m,p,role):
@@ -248,6 +320,7 @@ def main(project,out,build):
         for p,d in zip(layouts,discs):
             r,info=make_attachment(head['mask'],d,p,obstacles,helmet)
             ribs.append(r);report['ribs'].append(info)
+            print('Exterior rib accepted: '+json.dumps(info),flush=True)
         mask=union([head['mask'],*discs,*ribs])
         for p in layouts:
             verify_pocket(mask,p,'disc')

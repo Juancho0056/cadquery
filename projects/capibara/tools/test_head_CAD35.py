@@ -31,6 +31,25 @@ class TestCAD35(unittest.TestCase):
         self.assertGreaterEqual(p['max_extension'],2)
         self.assertLessEqual(p['max_extension'],cad.MAX_EXTENSION)
 
+    def test_oblique_frame_roundtrip(self):
+        for side in (-1,1):
+            t=cad.frame(side,45,20)
+            self.assertAlmostEqual(np.linalg.det(t[:3,:3]),1.)
+            v=self.mask.vertices
+            local,f=cad.local_data((v,self.mask.faces),t)
+            restored=local@t[:3,:3].T+t[:3,3]
+            np.testing.assert_allclose(restored,v,atol=1e-10)
+
+    def test_bridge_moderate_gap_without_thinning(self):
+        m=[(-30.,-28.)]
+        h=[(-20.,-18.)]
+        p=cad.planes(m,h,m,h)
+        self.assertIsNotNone(p)
+        self.assertAlmostEqual(p['face_gap'],.8,places=5)
+        self.assertLessEqual(p['max_extension'],cad.MAX_EXTENSION+1e-9)
+        self.assertGreaterEqual(p['mask_face']-cad.DEPTH-m[0][0],cad.FLOOR-1e-9)
+        self.assertGreaterEqual(h[0][1]-p['helmet_face']-cad.DEPTH,cad.FLOOR-1e-9)
+
     def test_missing_wall_rejected(self):
         self.assertIsNone(cad.site(self.ml,self.hl,27,84))
 

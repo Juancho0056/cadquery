@@ -1,0 +1,78 @@
+{
+  "revision": "CAD32",
+  "status": "Local source-derived geometry and selected validations executed; complete portable CLI and Blender pending",
+  "source": "R13_08B helmet/mask with CAD31 planar trims, P01_03/P01_04 original disc poses",
+  "helmet": {
+    "vertices": 60334,
+    "triangles": 120680,
+    "changed_vertices": 2508,
+    "max_displacement_mm": 0.08,
+    "volume_mm3": 7812.99738040119
+  },
+  "mask": {
+    "vertices": 29470,
+    "triangles": 59026,
+    "changed_vertices": 1165,
+    "max_displacement_mm": 0.08,
+    "volume_mm3": 4590.652510615767,
+    "white_faces": 1364,
+    "white_area_mm2": 142.55530006810093,
+    "white_area_by_side_mm2": [
+      71.70287183759662,
+      70.85242823050432
+    ]
+  },
+  "discs": {
+    "diameter_mm": 12.72,
+    "thickness_mm": 3.025,
+    "triangles_each": 2682,
+    "original_triangles_each": 11152,
+    "volume_each_mm3": 281.9341394301415,
+    "centers_yz_mm": [
+      [
+        1.4422875564320918,
+        79.95132387768687
+      ],
+      [
+        1.4315523572644082,
+        79.95364200554539
+      ]
+    ]
+  },
+  "tests": {
+    "all_four_closed_oriented_single_component": true,
+    "stl_roundtrip_triangles": [
+      120680,
+      59026,
+      2682,
+      2682
+    ],
+    "six_head_pair_overlap_points": 0,
+    "body_parts": 13,
+    "body_pair_overlap_points": 0,
+    "spacing_mm": 0.25
+  },
+  "magnet_diagnostic": {
+    "disc_center_shell_interval_mm": [
+      2.9874,
+      2.9863
+    ],
+    "disc_center_gap_mm": [
+      0.135,
+      0.137
+    ],
+    "mask_example_xz_mm": [
+      22,
+      88
+    ],
+    "mask_wall_y_mm": 1.48,
+    "front_shell_interval_y_mm": 3.6251,
+    "mask_to_shell_y_gap_mm": 1.2323,
+    "status": "No cuts; center measurements do not establish diameter, residual wall or attachment force"
+  },
+  "limitations": [
+    "Conservative surface smoothing, not a full planar BREP rebuild of shell/mask. Eye zones are paint/material labels only, not separate inserts or openings.",
+    "Original lower rim, ears and connection areas are not deliberately modified. Disc size conservatively reduced; mounting retention remains unresolved.",
+    "Local checks against body and new head pieces only. Full arm/torso screening and removal checkpoints included in builder but not executed here. No continuous removal, magnetic holding, minimum thickness, or physical approval. Blender unavailable."
+  ]
+}

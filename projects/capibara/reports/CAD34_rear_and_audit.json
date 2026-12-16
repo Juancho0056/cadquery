@@ -1,0 +1,36 @@
+{
+  "revision": "CAD34",
+  "status": "Local rear refinement on actual CAD32 equivalent mesh; portable full assembly and Blender pending",
+  "helmet": {
+    "vertices": 60334,
+    "triangles": 120680,
+    "changed_vertices": 4220,
+    "protected_vertices": 56112,
+    "max_displacement_mm": 0.09821615876956617,
+    "volume_before_mm3": 7812.99738040119,
+    "volume_after_mm3": 7777.126979997712,
+    "affected_edge_mean_angle_before_deg": 1.3489988355149558,
+    "affected_edge_mean_angle_after_deg": 1.284518730697775,
+    "local_overlaps_body_13": 0,
+    "local_overlaps_mask_discs": 0,
+    "stl_roundtrip_closed": true
+  },
+  "mask_diagnostic": {
+    "method": "Positive-X side, nine centers x=22,23,24; z=84,88,92; 48 rays per center at radii 0,1.5,3.1 mm along Y; count nearby shell intervals within 5 mm of mask first interval; preliminary only, not certified seat",
+    "best_candidate": {
+      "xz": [
+        23,
+        84
+      ],
+      "matched_rays": 27,
+      "total_rays": 48,
+      "minimum_mask_axial_interval_mm": 0.30886268615722656
+    },
+    "conclusion": "No complete footprint found in this small scan. Do not cut seats; other axes and reinforcement remain to design."
+  },
+  "belt_and_yellow": "No geometry changes. CAD28 diagnostics still apply.",
+  "limitations": [
+    "Refinement is small and does not reconstruct original surfaces; review actual render. The full CLI and audit not executed in this environment; no local generated torso assets.",
+    "No new magnetic interface, no global polygon reduction, no continuous extraction or physical approval. Arm export preserves geometry and is a trial only."
+  ]
+}

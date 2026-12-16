@@ -128,14 +128,17 @@ def disc_pocket(p):
                          p['disc_inner']-.15,p['disc_inner']+DEPTH,R)
 
 
-def build_disc(original,p):
-    s,y,z=p['side'],p['y'],p['z']
+def solid_disc(original,p):
+    s=p['side']
     v=original.vertices.copy()
     a,b=(s*v[:,0]).min(),(s*v[:,0]).max()
     # Preserve original radial silhouette; stretch axial profile only.
     v[:,0]=s*(p['disc_inner']+(s*v[:,0]-a)*DISC_THICKNESS/(b-a))
-    d=checked(trimesh.Trimesh(v,original.faces,process=False))
-    return cut(d,disc_pocket(p))
+    return checked(trimesh.Trimesh(v,original.faces,process=False))
+
+
+def build_disc(original,p):
+    return cut(solid_disc(original,p),disc_pocket(p))
 
 
 def sphere(p,r):
@@ -301,6 +304,55 @@ def verify_pocket(m,p,role):
                          target=float(target),intervals=intervals)))
 
 
+def topology(m):
+    return dict(watertight=bool(m.is_watertight),
+                winding_consistent=bool(m.is_winding_consistent),
+                volume_mm3=float(m.volume),
+                degenerate_faces=int(np.count_nonzero(m.area_faces<=1e-10)),
+                components=len(m.split(only_watertight=False)),
+                triangles=len(m.faces))
+
+
+def checked_stage(m,stage,report):
+    stats=topology(m)
+    report.setdefault('topology_checks',{})[stage]=stats
+    try:
+        return checked(m)
+    except ValueError as e:
+        raise ValueError(stage+': '+json.dumps(stats)) from e
+
+
+def assemble_mask(mask, discs, layouts, routes, report):
+    # Use uncut disks and uncut connectors for this union. Joining separately
+    # cut surfaces on the same cylindrical boundary is numerically fragile.
+    # Each connector was already verified in its trimmed form by the search.
+    raw_ribs=[]
+    for route in routes:
+        points=np.asarray(route['route_mm'])
+        raw_ribs.append(union([rib(a,b) for a,b in zip(points,points[1:])]))
+    for p in layouts:
+        if intersection_volume(mask,disc_pocket(p))>.001:
+            raise ValueError('Disc pocket would cut original mask')
+    full=checked_stage(trimesh.boolean.union([mask,*discs,*raw_ribs],
+                                            engine='manifold'),
+                       'mask_solid_union',report)
+    cutters=[disc_pocket(p) for p in layouts]
+    # Perform one difference with both disjoint cylinders. No recutting an
+    # already coincident bore surface or deleting triangles to force approval.
+    result=checked_stage(trimesh.boolean.difference([full,*cutters],
+                                                    engine='manifold'),
+                         'mask_final_difference',report)
+    report['final_pocket_checks']=[]
+    for p,pocket in zip(layouts,cutters):
+        residual=intersection_volume(result,pocket)
+        if residual>.001:
+            raise ValueError('Residual material in final magnet cavity: '+str(residual))
+        verify_pocket(result,p,'disc')
+        report['final_pocket_checks'].append(dict(side=p['side'],
+            residual_mm3=float(residual),depth_verified=True,floor_verified=True))
+    return result
+
+
 def main(project,out,build):
     prior=json.loads((project/'generated'/'CAD34'/'manifest.json').read_text(encoding='utf-8'))
     if prior['revision']!='CAD34':
@@ -327,37 +379,24 @@ def main(project,out,build):
             raise FileExistsError(out)
         import manifold3d  # noqa: F401
         layouts=report['layouts']
+        report['stage']='helmet_and_individual_seats'
         helmet=build_helmet(head['helmet'],layouts)
-        discs=[build_disc(head[k],p) for k,p in zip(('discL','discR'),layouts)]
+        raw_discs=[solid_disc(head[k],p) for k,p in zip(('discL','discR'),layouts)]
+        discs=[cut(d,disc_pocket(p)) for d,p in zip(raw_discs,layouts)]
         for p,d in zip(layouts,discs):
             verify_pocket(helmet,p,'helmet')
             verify_pocket(d,p,'disc')
+        report['stage']='connector_search'
         ribs=[]; report['ribs']=[]
         for p,d in zip(layouts,discs):
             r,info=make_attachment(head['mask'],d,p,obstacles,helmet)
             ribs.append(r);report['ribs'].append(info)
             print('Exterior rib accepted: '+json.dumps(info),flush=True)
-        mask=union([head['mask'],*discs,*ribs])
-        report['final_pocket_checks']=[]
-        for p in layouts:
-            pocket=disc_pocket(p)
-            # Never let the final subtraction modify the original facial shell.
-            if intersection_volume(head['mask'],pocket)>.001:
-                raise ValueError('Disc pocket would cut original mask')
-            intrusion=intersection_volume(mask,pocket)
-            if intrusion>1e-6:
-                mask=cut(mask,pocket)
-            residual=intersection_volume(mask,pocket)
-            if residual>.001:
-                raise ValueError('Residual material in final magnet cavity: '+str(residual))
-            verify_pocket(mask,p,'disc')
-            report['final_pocket_checks'].append(dict(side=p['side'],
-                removed_after_union_mm3=float(intrusion),
-                residual_mm3=float(residual),depth_verified=True,floor_verified=True))
-        # Verify both seats again on the final, fully fused and trimmed mask.
-        for p in layouts:
-            verify_pocket(mask,p,'disc')
+        report['stage']='final_mask_union_and_pockets'
+        mask=assemble_mask(head['mask'],raw_discs,layouts,report['ribs'],report)
+        report['stage']='assembled_collision_and_removal'
         report['removal']=geometry_check({'helmet':helmet,'mask':mask},obstacles)
+        report['stage']='export_and_roundtrip'
         report['status']='sampled geometry candidate; visual and physical trials pending'
         out.parent.mkdir(parents=True,exist_ok=True)
         with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
@@ -371,11 +410,13 @@ def main(project,out,build):
                     payload['materials']=labels
                 path=folder/(k+'.npz');np.savez_compressed(path,**payload)
                 m.export(folder/(k+'.stl'))
-                exported=checked(trimesh.load(folder/(k+'.stl'),force='mesh'))
+                exported=checked_stage(trimesh.load(folder/(k+'.stl'),force='mesh'),
+                                       k+'_stl_roundtrip',report)
                 for p in layouts:
                     verify_pocket(exported,p,'disc' if k.startswith('Mascara') else 'helmet')
                 assets[k]=dict(sha256=hashlib.sha256(path.read_bytes()).hexdigest(),
                                triangles=len(m.faces),volume_mm3=float(m.volume))
+            report['stage']='completed'
             report['assets']=assets
             (folder/'head_candidate.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
             out.mkdir(exist_ok=False)

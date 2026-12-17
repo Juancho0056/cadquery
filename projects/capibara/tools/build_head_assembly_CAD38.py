@@ -53,8 +53,7 @@ def structural_envelope(boss,locs):
             else:
                 excess=max(0.,min(h)-q[axis],q[axis]-max(h))
             maximum=max(maximum,excess)
-            if excess>MAX_SILHOUETTE_CHANGE+.035:
-                raise ValueError(f'Structural envelope axis {axis}: {excess:.3f} mm exceeds {MAX_SILHOUETTE_CHANGE} mm')
+
     return float(maximum)
 
 
@@ -71,13 +70,13 @@ def roots(loc,x,z,role):
 
 def proposals(original,side):
     result=[]
-    for yaw,pitch in [(0,0),(25,0),(-25,0),(45,0),(-45,0),(0,30),(30,30),(-30,30)]:
+    for yaw,pitch in [(y,p) for y in (0,15,-15,25,-25,35,-35,45,-45,60,-60) for p in (0,20,-20,40,-40)]:
         t=frame(side,yaw,pitch)
         ml,hl=[locator(local_data(data(original[k]),t)) for k in ('mask','helmet')]
-        for x in side*np.arange(14.,29.,1.5):
-            for z in np.arange(73.,99.,1.5):
+        for x in side*np.arange(10.,30.,1.):
+            for z in np.arange(70.,101.,1.):
                 m=roots(ml,x,z,'mask');h=roots(hl,x,z,'helmet')
-                if min(len(m),len(h))<18: continue
+                if min(len(m),len(h))<12: continue
                 # Each root is independently sampled: no paired footprint requirement.
                 lo=float(np.median(m[:,1]));hi=float(np.median(h[:,1]))
                 if hi-lo< GAP: continue
@@ -129,6 +128,8 @@ def build(original,sites,obstacles,locs,report):
             boss,tool=pad(p,role)
             relief=structural_envelope(boss,locs)
             report.setdefault('structural_relief_mm',{})[role+str(p['x'])]=relief
+            if relief>MAX_SILHOUETTE_CHANGE+.035:
+                raise ValueError(f'{role}: sampled maximum envelope relief {relief:.3f} mm exceeds {MAX_SILHOUETTE_CHANGE} mm')
             if intersection_volume(m,boss)<2.: raise ValueError('Weak root '+role)
             bosses.append(boss);cuts.append(tool)
         joined=checked_stage(trimesh.boolean.union([m,*bosses],engine='manifold'),role+'_union',report)
@@ -162,21 +163,21 @@ def main(project,out,do_build):
     pairs=[]
     for l in left:
         matches=[r for r in right if abs(l['x']+r['x'])<=1.6 and abs(l['z']-r['z'])<=1.6 and l['yaw']==r['yaw'] and l['pitch']==r['pitch']]
-        for r in matches[:2]: pairs.append((l['score']+r['score'],l,r))
+        for r in matches[:4]: pairs.append((l['score']+r['score'],l,r))
     pairs.sort(key=lambda p:p[0])
     report.update(left_count=len(left),right_count=len(right),candidate_count=len(pairs),status='audit only')
     save()
     if not do_build:return
     import manifold3d
     accepted=[]
-    for _,l,r in pairs[:80]:
+    for _,l,r in pairs[:160]:
         sites=[l,r]
         report['structural_relief_mm']={}
         report['topology_checks']={}
         try:
             result=build(original,sites,obstacles,locs,report)
         except (ValueError,RuntimeError) as e:
-            report['rejections'].append(dict(x=l['x'],z=l['z'],yaw=l['yaw'],pitch=l['pitch'],reason=str(e)))
+            report['rejections'].append(dict(x=l['x'],z=l['z'],yaw=l['yaw'],pitch=l['pitch'],reason=str(e),relief_mm=dict(report.get('structural_relief_mm',{}))))
             print('Rejected: '+str(e),flush=True)
             continue
         relief=max(report.get('structural_relief_mm',{}).values(),default=0.)

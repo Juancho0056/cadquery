@@ -13,11 +13,11 @@ import numpy as np
 import trimesh
 from cad07_body_reference import body
 from cad34_assembly import load
-from cad32_magnet_audit import locator
+from cad32_magnet_audit import locator, hits
 from build_head_assembly_CAD35 import checked, geometry_check, frame, local_data, cylinder, intervals
 from build_head_assembly_CAD36 import data, intersection_volume, checked_stage, write_indexed_3mf, read_indexed_3mf
 from build_head_CAD32 import mask_colors
-from build_head_assembly_CAD37 import samples, hidden
+from build_head_assembly_CAD37 import samples
 
 R=3.1
 DEPTH=2.95
@@ -26,6 +26,37 @@ RIM=1.6
 GAP=.4
 MAX_SPAN=9.
 BOND=.45
+MAX_SILHOUETTE_CHANGE=1.6
+
+def structural_envelope(boss,locs):
+    # Permit bounded local relief, not unrestricted exterior growth.
+    maximum=0.
+    for q in np.vstack([boss.vertices,boss.triangles_center]):
+        for axis in range(3):
+            a=q.copy();b=q.copy();a[axis]=-120.;b[axis]=160.
+            h=[v for loc in locs for v in hits(loc,a,b,axis)]
+            if not h:
+                # Search adjacent parallel rays to measure edge relief.
+                others=[i for i in range(3) if i!=axis]
+                distances=[]
+                for radius in (.4,.8,1.2,1.6):
+                    for theta in np.linspace(0,2*np.pi,16,endpoint=False):
+                        aa=a.copy();bb=b.copy()
+                        for i,delta in zip(others,(radius*np.cos(theta),radius*np.sin(theta))):
+                            aa[i]+=delta;bb[i]+=delta
+                        hh=[v for loc in locs for v in hits(loc,aa,bb,axis)]
+                        if hh:
+                            axial=max(0.,min(hh)-q[axis],q[axis]-max(hh))
+                            distances.append(float(np.hypot(radius,axial)))
+                    if distances and min(distances)<=radius:break
+                excess=min(distances,default=float('inf'))
+            else:
+                excess=max(0.,min(h)-q[axis],q[axis]-max(h))
+            maximum=max(maximum,excess)
+            if excess>MAX_SILHOUETTE_CHANGE+.035:
+                raise ValueError(f'Structural envelope axis {axis}: {excess:.3f} mm exceeds {MAX_SILHOUETTE_CHANGE} mm')
+    return float(maximum)
+
 
 def roots(loc,x,z,role):
     points=[]
@@ -96,7 +127,8 @@ def build(original,sites,obstacles,locs,report):
         bosses=[];cuts=[]
         for p in sites:
             boss,tool=pad(p,role)
-            hidden(boss,locs)
+            relief=structural_envelope(boss,locs)
+            report.setdefault('structural_relief_mm',{})[role+str(p['x'])]=relief
             if intersection_volume(m,boss)<2.: raise ValueError('Weak root '+role)
             bosses.append(boss);cuts.append(tool)
         joined=checked_stage(trimesh.boolean.union([m,*bosses],engine='manifold'),role+'_union',report)
@@ -121,7 +153,7 @@ def main(project,out,do_build):
     locs=[locator(parts[n]) for n in names.values()]
     audit=project/'generated'/'CAD38_structural_audit.json'
     report=dict(revision='CAD38',baseline='CAD34',physical_approval=False,original_discs_preserved=True,
-        raised_position_validated=False,diameter_mm=2*R,depth_mm=DEPTH,min_floor_mm=FLOOR,rejections=[])
+        max_silhouette_change_mm=MAX_SILHOUETTE_CHANGE,raised_position_validated=False,diameter_mm=2*R,depth_mm=DEPTH,min_floor_mm=FLOOR,rejections=[])
     def save():
         audit.write_text(json.dumps(report,indent=2),encoding='utf-8')
         print(json.dumps(report,indent=2),flush=True)

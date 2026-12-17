@@ -1,0 +1,179 @@
+#!/usr/bin/env python3
+"""CAD38: independently rooted, rounded structural pads on CAD34.
+Closed-position candidate only; raised docking remains a separate validation.
+No original assets are overwritten.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import shutil
+import numpy as np
+import trimesh
+from cad07_body_reference import body
+from cad34_assembly import load
+from cad32_magnet_audit import locator
+from build_head_assembly_CAD35 import checked, geometry_check, frame, local_data, cylinder, intervals
+from build_head_assembly_CAD36 import data, intersection_volume, checked_stage, write_indexed_3mf, read_indexed_3mf
+from build_head_CAD32 import mask_colors
+from build_head_assembly_CAD37 import samples, hidden
+
+R=3.1
+DEPTH=2.95
+FLOOR=1.2
+RIM=1.6
+GAP=.4
+MAX_SPAN=9.
+BOND=.45
+
+def roots(loc,x,z,role):
+    points=[]
+    for dx,dz in samples(R+RIM,3,32):
+        q=intervals(loc,x+dx,z+dz)
+        if not q: continue
+        a,b=q[0]
+        if b-a<.6: continue
+        y=b-min(BOND,(b-a)/2) if role=='mask' else a+min(BOND,(b-a)/2)
+        points.append([x+dx,y,z+dz])
+    return np.asarray(points).reshape(-1,3)
+
+def proposals(original,side):
+    result=[]
+    for yaw,pitch in [(0,0),(25,0),(-25,0),(45,0),(-45,0),(0,30),(30,30),(-30,30)]:
+        t=frame(side,yaw,pitch)
+        ml,hl=[locator(local_data(data(original[k]),t)) for k in ('mask','helmet')]
+        for x in side*np.arange(14.,29.,1.5):
+            for z in np.arange(73.,99.,1.5):
+                m=roots(ml,x,z,'mask');h=roots(hl,x,z,'helmet')
+                if min(len(m),len(h))<18: continue
+                # Each root is independently sampled: no paired footprint requirement.
+                lo=float(np.median(m[:,1]));hi=float(np.median(h[:,1]))
+                if hi-lo< GAP: continue
+                mid=(lo+hi)/2
+                mf=mid-GAP/2;hf=mid+GAP/2
+                span=max(np.max(np.abs(m[:,1]-mf)),np.max(np.abs(h[:,1]-hf)))
+                if span>MAX_SPAN: continue
+                result.append(dict(x=float(x),z=float(z),frame=t.tolist(),yaw=yaw,pitch=pitch,
+                    mask_face=mf,helmet_face=hf,mask_roots=m.tolist(),helmet_roots=h.tolist(),
+                    score=float(span+.02*(abs(yaw)+abs(pitch)))))
+    return sorted(result,key=lambda p:p['score'])
+
+def pad(p,role):
+    x,z=p['x'],p['z'];face=p[role+'_face']
+    # Full-depth solid seat, tapered/rounded root via convex hull of sampled
+    # attachment points and two circular sections. No rod or routed connector.
+    sign=-1 if role=='mask' else 1
+    bottom=face+sign*(DEPTH+FLOOR+.15)
+    a,b=sorted((face,bottom))
+    seat=cylinder(x,z,a,b,R+RIM)
+    root=np.asarray(p[role+'_roots'])
+    boss=checked(trimesh.convex.convex_hull(np.vstack([seat.vertices,root])))
+    a,b=sorted((face-sign*.15,face+sign*DEPTH))
+    tool=cylinder(x,z,a,b,R)
+    t=np.asarray(p['frame'])
+    boss.apply_transform(t);tool.apply_transform(t)
+    return boss,tool
+
+def verify(m,p,role):
+    loc=locator(local_data(data(m),np.asarray(p['frame'])))
+    face=p[role+'_face'];sign=-1 if role=='mask' else 1
+    target=face+sign*DEPTH
+    lo,hi=sorted((face,target))
+    for dx,dz in samples(R-.12,3,48):
+        q=intervals(loc,p['x']+dx,p['z']+dz)
+        floor=any(abs((b if sign<0 else a)-target)<.05 and b-a>=FLOOR-.035 for a,b in q)
+        empty=not any(a<hi-.05 and b>lo+.05 for a,b in q)
+        if not (floor and empty): raise ValueError('Pocket floor or clearance '+role)
+    for dx,dz in samples(R+RIM*.5,1,48)[1:]:
+        q=intervals(loc,p['x']+dx,p['z']+dz)
+        if not any(abs((b if sign<0 else a)-face)<.05 for a,b in q):
+            raise ValueError('Missing rim '+role)
+
+def build(original,sites,obstacles,locs,report):
+    result={}
+    for role,m in original.items():
+        bosses=[];cuts=[]
+        for p in sites:
+            boss,tool=pad(p,role)
+            hidden(boss,locs)
+            if intersection_volume(m,boss)<2.: raise ValueError('Weak root '+role)
+            bosses.append(boss);cuts.append(tool)
+        joined=checked_stage(trimesh.boolean.union([m,*bosses],engine='manifold'),role+'_union',report)
+        result[role]=checked_stage(trimesh.boolean.difference([joined,*cuts],engine='manifold'),role+'_cut',report)
+        for p,tool in zip(sites,cuts):
+            verify(result[role],p,role)
+            if intersection_volume(result[role],tool)>.001: raise ValueError('Residual pocket material')
+    for role,m in result.items():
+        for name,d in obstacles.items():
+            other=trimesh.Trimesh(*d,process=False)
+            if other.is_volume and intersection_volume(m,other)>.01: raise ValueError('Collision '+role+'/'+name)
+    if intersection_volume(result['mask'],result['helmet'])>.001: raise ValueError('Mask/helmet collision')
+    report['removal']=geometry_check(result,obstacles)
+    return result
+
+def main(project,out,do_build):
+    prior=json.loads((project/'generated'/'CAD34'/'manifest.json').read_text(encoding='utf-8'))
+    if prior['revision']!='CAD34': raise ValueError('Wrong baseline')
+    parts=load(project,prior);names=prior['head_assets']
+    original={k:checked(trimesh.Trimesh(*parts[names[k]],process=False)) for k in ('mask','helmet')}
+    obstacles={**body(project/'master'),**{n:d for n,d in parts.items() if n not in (names['mask'],names['helmet'],prior['cover_asset'])}}
+    locs=[locator(parts[n]) for n in names.values()]
+    audit=project/'generated'/'CAD38_structural_audit.json'
+    report=dict(revision='CAD38',baseline='CAD34',physical_approval=False,original_discs_preserved=True,
+        raised_position_validated=False,diameter_mm=2*R,depth_mm=DEPTH,min_floor_mm=FLOOR,rejections=[])
+    def save():
+        audit.write_text(json.dumps(report,indent=2),encoding='utf-8')
+        print(json.dumps(report,indent=2),flush=True)
+    if do_build and out.exists(): raise FileExistsError(out)
+    left,right=[proposals(original,s) for s in (-1,1)]
+    pairs=[]
+    for l in left:
+        matches=[r for r in right if abs(l['x']+r['x'])<=1.6 and abs(l['z']-r['z'])<=1.6 and l['yaw']==r['yaw'] and l['pitch']==r['pitch']]
+        for r in matches[:2]: pairs.append((l['score']+r['score'],l,r))
+    pairs.sort(key=lambda p:p[0])
+    report.update(left_count=len(left),right_count=len(right),candidate_count=len(pairs),status='audit only')
+    save()
+    if not do_build:return
+    import manifold3d
+    for _,l,r in pairs[:80]:
+        sites=[l,r]
+        try:
+            result=build(original,sites,obstacles,locs,report)
+        except (ValueError,RuntimeError) as e:
+            report['rejections'].append(dict(x=l['x'],z=l['z'],yaw=l['yaw'],pitch=l['pitch'],reason=str(e)))
+            print('Rejected: '+str(e),flush=True)
+            continue
+        break
+    else:
+        report['status']='no structural candidate validated; CAD34 unchanged'
+        save();raise SystemExit(2)
+    report.update(status='closed-position candidate; raised position and physical trial pending',selected=sites,assets={},formats={})
+    out.parent.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
+        folder=Path(tmp)
+        for role,m in result.items():
+            name='Casco_CAD38' if role=='helmet' else 'Mascara_CAD38'
+            payload=dict(vertices=m.vertices,faces=m.faces)
+            if role=='mask':
+                labels=mask_colors(m.vertices,m.faces)
+                if set(np.unique(labels))!={0,1}: raise ValueError('Eye material lost')
+                payload['materials']=labels
+            p=folder/(name+'.npz');np.savez_compressed(p,**payload)
+            f=folder/(name+'.3mf');write_indexed_3mf(f,m,name)
+            restored=checked(read_indexed_3mf(f))
+            if not np.array_equal(restored.vertices,m.vertices) or not np.array_equal(restored.faces,m.faces):raise ValueError('3MF roundtrip changed mesh')
+            for site in sites:verify(restored,site,role)
+            report['assets'][name]=dict(sha256=hashlib.sha256(p.read_bytes()).hexdigest(),triangles=len(m.faces))
+            report['formats'][name]=dict(npz=p.name,three_mf=f.name)
+        (folder/'head_candidate.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+        out.mkdir(exist_ok=False)
+        for f in folder.iterdir():shutil.move(str(f),str(out/f.name))
+    save()
+
+if __name__=='__main__':
+    project=Path(__file__).resolve().parent.parent
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--build',action='store_true')
+    p.add_argument('--output',type=Path,default=project/'generated'/'CAD38')
+    a=p.parse_args();main(project,a.output,a.build)

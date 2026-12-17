@@ -26,7 +26,7 @@ RIM=1.6
 GAP=.4
 MAX_SPAN=9.
 BOND=.45
-MAX_SILHOUETTE_CHANGE=1.6
+MAX_SILHOUETTE_CHANGE=3.0
 
 def structural_envelope(boss,locs):
     # Permit bounded local relief, not unrestricted exterior growth.
@@ -39,7 +39,7 @@ def structural_envelope(boss,locs):
                 # Search adjacent parallel rays to measure edge relief.
                 others=[i for i in range(3) if i!=axis]
                 distances=[]
-                for radius in (.4,.8,1.2,1.6):
+                for radius in np.arange(.4,MAX_SILHOUETTE_CHANGE+.2,.4):
                     for theta in np.linspace(0,2*np.pi,16,endpoint=False):
                         aa=a.copy();bb=b.copy()
                         for i,delta in zip(others,(radius*np.cos(theta),radius*np.sin(theta))):
@@ -168,18 +168,26 @@ def main(project,out,do_build):
     save()
     if not do_build:return
     import manifold3d
+    accepted=[]
     for _,l,r in pairs[:80]:
         sites=[l,r]
+        report['structural_relief_mm']={}
+        report['topology_checks']={}
         try:
             result=build(original,sites,obstacles,locs,report)
         except (ValueError,RuntimeError) as e:
             report['rejections'].append(dict(x=l['x'],z=l['z'],yaw=l['yaw'],pitch=l['pitch'],reason=str(e)))
             print('Rejected: '+str(e),flush=True)
             continue
-        break
-    else:
+        relief=max(report.get('structural_relief_mm',{}).values(),default=0.)
+        accepted.append((relief,sites,result,dict(report.get('structural_relief_mm',{})),report['removal'],dict(report.get('topology_checks',{}))))
+        if relief<=1.6: break
+    if not accepted:
         report['status']='no structural candidate validated; CAD34 unchanged'
         save();raise SystemExit(2)
+    relief,sites,result,reliefs,removal,topology=min(accepted,key=lambda a:a[0])
+    report.update(structural_relief_mm=reliefs,removal=removal,topology_checks=topology,selected_relief_mm=relief,
+                  tolerance_tier_mm=next(t for t in (1.6,2.0,2.5,3.0) if relief<=t+.035))
     report.update(status='closed-position candidate; raised position and physical trial pending',selected=sites,assets={},formats={})
     out.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:

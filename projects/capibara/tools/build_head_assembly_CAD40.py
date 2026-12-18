@@ -107,7 +107,7 @@ def pad(p,role):
     boss.apply_transform(t);tool.apply_transform(t)
     return boss,tool
 
-def verify(m,p,role):
+def verify(m,p,role,report=None):
     loc=locator(local_data(data(m),np.asarray(p['frame'])))
     face=p[role+'_face'];sign=-1 if role=='mask' else 1
     target=face+sign*DEPTH
@@ -117,10 +117,18 @@ def verify(m,p,role):
         floor=any(abs((b if sign<0 else a)-target)<.05 and b-a>=FLOOR-.035 for a,b in q)
         empty=not any(a<hi-.05 and b>lo+.05 for a,b in q)
         if not (floor and empty): raise ValueError('Pocket floor or clearance '+role)
+    rim=[]
     for dx,dz in samples(R+RIM*.5,1,48)[1:]:
         q=intervals(loc,p['x']+dx,p['z']+dz)
-        if not any(abs((b if sign<0 else a)-face)<.05 for a,b in q):
-            raise ValueError('Missing rim '+role)
+        candidates=[(b if sign<0 else a) for a,b in q
+                    if a<=target+.05 and b>=target-.05]
+        rim.append(None if not candidates else float(min(candidates,key=lambda v:abs(v-face))-face))
+    if report is not None:
+        report.setdefault('rim_audit',{})[role+str(p['x'])]=dict(
+            offsets_mm=rim,missing_samples=sum(v is None for v in rim),
+            nominal_face_mm=face)
+    if any(v is None or abs(v)>.05 for v in rim):
+        raise ValueError('Missing or nonplanar rim '+role)
 
 def connected_cut(joined,tools,role,report):
     # Preserve manifold boolean topology; negative shells indicate enclosed cavities.
@@ -148,7 +156,7 @@ def build(original,sites,obstacles,locs,report,preview=False):
         # existing pad envelope, by extending the root towards original shell.
         result[role]=connected_cut(joined,cuts,role,report)
         for p,tool in zip(sites,cuts):
-            verify(result[role],p,role)
+            verify(result[role],p,role,report)
             if intersection_volume(result[role],tool)>.001: raise ValueError('Residual pocket material')
     if preview:
         report['removal']={'status':'not evaluated'}

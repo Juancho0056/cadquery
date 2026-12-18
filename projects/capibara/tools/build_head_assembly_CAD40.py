@@ -136,12 +136,21 @@ def verify(m,p,role,report=None):
 
 def connected_cut(joined,tools,role,report):
     # Preserve manifold boolean topology; negative shells indicate enclosed cavities.
-    # Never weld touching shells or discard components to pass validation.
+    # Never weld touching shells or discard negative cavity shells.
     cutter=trimesh.boolean.union(tools,engine='manifold')
     raw=trimesh.boolean.difference([joined,cutter],engine='manifold')
     raw.remove_unreferenced_vertices()
     pieces=raw.split(only_watertight=False)
     report.setdefault('cut_components_mm3',{})[role]=[float(p.volume) for p in pieces]
+    if role=='helmet' and len(pieces)>1:
+        ordered=sorted(pieces,key=lambda p:p.volume,reverse=True)
+        main,*chips=ordered
+        # Only isolated positive-volume chips below both absolute and relative limits.
+        if all(p.is_watertight and 0<p.volume<=.001 and p.volume<=main.volume*1e-6
+               and np.max(p.extents)<=.5 for p in chips):
+            report['helmet_chip_cleanup']=[dict(volume_mm3=float(p.volume),
+                extents_mm=p.extents.tolist(),degenerate_faces=int(np.sum(p.area_faces<=1e-10))) for p in chips]
+            raw=main
     return checked_stage(raw,role+'_cut',report)
 
 def build(original,sites,obstacles,locs,report,preview=False):

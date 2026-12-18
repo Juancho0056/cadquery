@@ -269,7 +269,10 @@ def build(original,sites,obstacles,locs,report,preview=False):
                     original_loss=intersection_volume(removed,original[role])
                     remaining=intersection_volume(candidate,result[opposite])
                     trial.update(removed_mm3=loss,original_loss_mm3=float(original_loss),remaining_mm3=float(remaining))
-                    if not 0<=loss<=10. or original_loss>.001 or remaining>.001:
+                    # Permit only a tiny local trim of the mask's original shell.
+                    original_budget=.5 if role=='mask' else .001
+                    trial['original_loss_budget_mm3']=original_budget
+                    if not 0<=loss<=10. or original_loss>original_budget or remaining>.001:
                         raise ValueError('Relief exceeds protected geometry limits')
                     for p in sites:
                         verify(candidate,p,role,report)

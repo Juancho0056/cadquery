@@ -89,7 +89,7 @@ def proposals(original,side):
                     score=float(span+.02*(abs(yaw)+abs(pitch)))))
     return sorted(result,key=lambda p:p['score'])
 
-def pad(p,role):
+def pad(p,role,phase=0.):
     x,z=p['x'],p['z'];face=p[role+'_face']
     # Full-depth solid seat, tapered/rounded root via convex hull of sampled
     # attachment points and two circular sections. No rod or routed connector.
@@ -108,6 +108,9 @@ def pad(p,role):
     # Use a radius between the audited rim and the full pad radius.
     sa,sb=sorted((entry,face))
     spot=cylinder(x,z,sa,sb,R+RIM*.75)
+    if phase:
+        rotation=trimesh.transformations.rotation_matrix(np.deg2rad(phase),[0,1,0],[x,0,z])
+        tool.apply_transform(rotation);spot.apply_transform(rotation)
     boss.apply_transform(t);tool.apply_transform(t);spot.apply_transform(t)
     return boss,tool,spot
 
@@ -168,10 +171,24 @@ def build(original,sites,obstacles,locs,report,preview=False):
         joined=checked_stage(trimesh.boolean.union([m,*bosses],engine='manifold'),role+'_union',report)
         # Preserve the accepted exterior: add only material inside the
         # existing pad envelope, by extending the root towards original shell.
-        result[role]=connected_cut(joined,[*cuts,*spotfaces],role,report)
-        for p,tool in zip(sites,cuts):
-            verify(result[role],p,role,report)
-            if intersection_volume(result[role],tool)>.001: raise ValueError('Residual pocket material')
+        attempts=report.setdefault('cut_attempts',{}).setdefault(role,[])
+        for phase in ((0.,) if role=='mask' else (0.,.37,1.13,2.41,3.77,5.19)):
+            try:
+                if phase:
+                    rotated=[pad(p,role,phase) for p in sites]
+                    cuts=[v[1] for v in rotated];spotfaces=[v[2] for v in rotated]
+                candidate=connected_cut(joined,[*cuts,*spotfaces],role,report)
+                for p,tool in zip(sites,cuts):
+                    verify(candidate,p,role,report)
+                    if intersection_volume(candidate,tool)>.001: raise ValueError('Residual pocket material')
+                result[role]=candidate
+                attempts.append(dict(phase_deg=phase,status='accepted'))
+                break
+            except (ValueError,RuntimeError) as e:
+                attempts.append(dict(phase_deg=phase,status='rejected',reason=str(e)))
+                print(f'{role} cutter phase {phase}: {e}',flush=True)
+        else:
+            raise ValueError(f'{role}: all bounded cutter phases rejected')
     if preview:
         report['removal']={'status':'not evaluated'}
         report['pockets_cut']=True

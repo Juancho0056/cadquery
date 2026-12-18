@@ -440,9 +440,17 @@ def build(original,sites,obstacles,locs,report,preview=False):
     if pair_volume>.001: collisions.append('mask/helmet')
     if collisions: raise ValueError('Collision '+', '.join(collisions))
     if not preview:
+        # Preserve the validated closed geometry for independent visual review.
+        cache=Path(__file__).resolve().parent.parent/'generated'/'CAD41_review'
+        cache.mkdir(parents=True,exist_ok=True)
+        for role,mesh in result.items():
+            np.savez_compressed(cache/(role+'.npz'),vertices=mesh.vertices,faces=mesh.faces)
+        (cache/'sites.json').write_text(json.dumps(sites,indent=2),encoding='utf-8')
+        report['review_cache']=str(cache)
+        report['raised_pose_study']=raised_pose_study(result,obstacles,sites)
+        (cache/'raised_pose_study.json').write_text(json.dumps(report['raised_pose_study'],indent=2),encoding='utf-8')
         result=frontal_relief(result,original,sites,obstacles,report)
         report['removal']=removal_check(result,obstacles,report,original)
-        report['raised_pose_study']=raised_pose_study(result,obstacles,sites)
     else:
         report['removal']={'status':'not evaluated'}
     return result

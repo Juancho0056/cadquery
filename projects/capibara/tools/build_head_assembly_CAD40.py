@@ -104,8 +104,12 @@ def pad(p,role):
     a,b=sorted((entry,face+sign*DEPTH))
     tool=cylinder(x,z,a,b,R)
     t=np.asarray(p['frame'])
-    boss.apply_transform(t);tool.apply_transform(t)
-    return boss,tool
+    # Spotface the protruding entry only, leaving the nominal pocket floor intact.
+    # Use a radius between the audited rim and the full pad radius.
+    sa,sb=sorted((entry,face))
+    spot=cylinder(x,z,sa,sb,R+RIM*.75)
+    boss.apply_transform(t);tool.apply_transform(t);spot.apply_transform(t)
+    return boss,tool,spot
 
 def verify(m,p,role,report=None):
     loc=locator(local_data(data(m),np.asarray(p['frame'])))
@@ -133,7 +137,8 @@ def verify(m,p,role,report=None):
 def connected_cut(joined,tools,role,report):
     # Preserve manifold boolean topology; negative shells indicate enclosed cavities.
     # Never weld touching shells or discard components to pass validation.
-    raw=trimesh.boolean.difference([joined,*tools],engine='manifold')
+    cutter=trimesh.boolean.union(tools,engine='manifold')
+    raw=trimesh.boolean.difference([joined,cutter],engine='manifold')
     raw.remove_unreferenced_vertices()
     pieces=raw.split(only_watertight=False)
     report.setdefault('cut_components_mm3',{})[role]=[float(p.volume) for p in pieces]
@@ -142,19 +147,19 @@ def connected_cut(joined,tools,role,report):
 def build(original,sites,obstacles,locs,report,preview=False):
     result={}
     for role,m in original.items():
-        bosses=[];cuts=[]
+        bosses=[];cuts=[];spotfaces=[]
         for p in sites:
-            boss,tool=pad(p,role)
+            boss,tool,spot=pad(p,role)
             relief=None  # CAD39 exterior is the visually accepted baseline
             report.setdefault('structural_relief_mm',{})[role+str(p['x'])]=relief
             if relief is not None and relief>MAX_SILHOUETTE_CHANGE+.035:
                 raise ValueError(f'{role}: sampled maximum envelope relief {relief:.3f} mm exceeds {MAX_SILHOUETTE_CHANGE} mm')
             if intersection_volume(m,boss)<2.: raise ValueError('Weak root '+role)
-            bosses.append(boss);cuts.append(tool)
+            bosses.append(boss);cuts.append(tool);spotfaces.append(spot)
         joined=checked_stage(trimesh.boolean.union([m,*bosses],engine='manifold'),role+'_union',report)
         # Preserve the accepted exterior: add only material inside the
         # existing pad envelope, by extending the root towards original shell.
-        result[role]=connected_cut(joined,cuts,role,report)
+        result[role]=connected_cut(joined,[*cuts,*spotfaces],role,report)
         for p,tool in zip(sites,cuts):
             verify(result[role],p,role,report)
             if intersection_volume(result[role],tool)>.001: raise ValueError('Residual pocket material')

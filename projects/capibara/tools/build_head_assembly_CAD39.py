@@ -126,20 +126,23 @@ def build(original,sites,obstacles,locs,report,preview=False):
         bosses=[];cuts=[]
         for p in sites:
             boss,tool=pad(p,role)
-            relief=0. if preview else structural_envelope(boss,locs)
+            relief=None if preview else structural_envelope(boss,locs)
             report.setdefault('structural_relief_mm',{})[role+str(p['x'])]=relief
-            if relief>MAX_SILHOUETTE_CHANGE+.035:
+            if relief is not None and relief>MAX_SILHOUETTE_CHANGE+.035:
                 raise ValueError(f'{role}: sampled maximum envelope relief {relief:.3f} mm exceeds {MAX_SILHOUETTE_CHANGE} mm')
             if intersection_volume(m,boss)<2.: raise ValueError('Weak root '+role)
             bosses.append(boss);cuts.append(tool)
         joined=checked_stage(trimesh.boolean.union([m,*bosses],engine='manifold'),role+'_union',report)
+        if preview:
+            result[role]=joined
+            continue
         result[role]=checked_stage(trimesh.boolean.difference([joined,*cuts],engine='manifold'),role+'_cut',report)
-        if preview: continue
         for p,tool in zip(sites,cuts):
             verify(result[role],p,role)
             if intersection_volume(result[role],tool)>.001: raise ValueError('Residual pocket material')
     if preview:
         report['removal']={'status':'not evaluated'}
+        report['pockets_cut']=False
         return result
     for role,m in result.items():
         for name,d in obstacles.items():
@@ -189,16 +192,16 @@ def main(project,out,do_build,preview=False):
             report['rejections'].append(dict(x=l['x'],z=l['z'],yaw=l['yaw'],pitch=l['pitch'],reason=str(e),relief_mm=dict(report.get('structural_relief_mm',{}))))
             print('Rejected: '+str(e),flush=True)
             continue
-        relief=max(report.get('structural_relief_mm',{}).values(),default=0.)
+        relief=max((v for v in report.get('structural_relief_mm',{}).values() if v is not None),default=0.)
         accepted.append((relief,sites,result,dict(report.get('structural_relief_mm',{})),report['removal'],dict(report.get('topology_checks',{}))))
         if relief<=1.6: break
     if not accepted:
         report['status']='no structural candidate validated; CAD34 unchanged'
         save();raise SystemExit(2)
     relief,sites,result,reliefs,removal,topology=min(accepted,key=lambda a:a[0])
-    report.update(structural_relief_mm=reliefs,removal=removal,topology_checks=topology,selected_relief_mm=relief,
-                  tolerance_tier_mm=next(t for t in (1.6,2.0,2.5,3.0) if relief<=t+.035))
-    report.update(status='visual preview only; NOT PRINTABLE' if preview else 'closed-position candidate; raised position and physical trial pending',selected=sites,assets={},formats={})
+    report.update(structural_relief_mm=reliefs,removal=removal,topology_checks=topology,selected_relief_mm=None if preview else relief,
+                  tolerance_tier_mm=None if preview else next(t for t in (1.6,2.0,2.5,3.0) if relief<=t+.035))
+    report.update(status='solid reinforcement preview; pockets not cut; NOT PRINTABLE' if preview else 'closed-position candidate; raised position and physical trial pending',selected=sites,assets={},formats={})
     out.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
         folder=Path(tmp)

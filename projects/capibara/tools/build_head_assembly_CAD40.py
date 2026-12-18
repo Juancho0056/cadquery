@@ -99,7 +99,9 @@ def pad(p,role):
     seat=cylinder(x,z,a,b,R+RIM)
     root=np.asarray(p[role+'_roots'])
     boss=checked(trimesh.convex.convex_hull(np.vstack([seat.vertices,root])))
-    a,b=sorted((face-sign*.15,face+sign*DEPTH))
+    # Extend the entry through the complete convex pad, without moving the pocket floor.
+    entry=(float(boss.vertices[:,1].max())+.5 if sign<0 else float(boss.vertices[:,1].min())-.5)
+    a,b=sorted((entry,face+sign*DEPTH))
     tool=cylinder(x,z,a,b,R)
     t=np.asarray(p['frame'])
     boss.apply_transform(t);tool.apply_transform(t)
@@ -121,10 +123,9 @@ def verify(m,p,role):
             raise ValueError('Missing rim '+role)
 
 def connected_cut(joined,tools,role,report):
-    # Boolean output can contain coincident vertices or isolated chips.
-    # Weld only exact duplicates; never silently discard a substantial island.
+    # Preserve manifold boolean topology; negative shells indicate enclosed cavities.
+    # Never weld touching shells or discard components to pass validation.
     raw=trimesh.boolean.difference([joined,*tools],engine='manifold')
-    raw.merge_vertices(digits_vertex=8)
     raw.remove_unreferenced_vertices()
     pieces=raw.split(only_watertight=False)
     report.setdefault('cut_components_mm3',{})[role]=[float(p.volume) for p in pieces]

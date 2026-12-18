@@ -248,6 +248,38 @@ def build(original,sites,obstacles,locs,report,preview=False):
                 print(f'{role} cutter phase {phase}: {e}',flush=True)
         else:
             raise ValueError(f'{role}: all bounded cutter phases rejected')
+    # Local relief against the immutable printed body. Never accept a cut
+    # that compromises a magnet floor, rim or mesh integrity.
+    body=trimesh.Trimesh(*obstacles['Body_upper'],process=False)
+    if not body.is_volume:
+        raise ValueError('Body_upper is not a closed volume')
+    relief_audit=report.setdefault('body_relief',{})
+    for role in ('mask','helmet'):
+        m=result[role]
+        initial=intersection_volume(m,body)
+        if initial<=.01: continue
+        # Sample clearance in six axial directions plus the original body.
+        # This is a sampled allowance, not a certified Euclidean offset.
+        cutters=[body]
+        for axis in np.eye(3):
+            for sign in (-1,1):
+                shifted=body.copy()
+                shifted.apply_translation(axis*sign*.3)
+                cutters.append(shifted)
+        trial=m
+        for cutter in cutters:
+            if intersection_volume(trial,cutter)>.0001:
+                trial=trimesh.boolean.difference([trial,cutter],engine='manifold')
+        relief_audit[role]=dict(initial_mm3=float(initial),
+            removed_mm3=float(m.volume-trial.volume),
+            sampled_clearance_mm=.3)
+        trial=checked_stage(trial,role+'_body_relief',report)
+        for p in sites:
+            verify(trial,p,role,report)
+        residual=[float(intersection_volume(trial,c)) for c in cutters]
+        relief_audit[role]['residual_mm3']=residual
+        if max(residual)>.01: raise ValueError('Body relief residual '+role)
+        result[role]=trial
     if preview:
         report['removal']={'status':'not evaluated'}
         report['pockets_cut']=True

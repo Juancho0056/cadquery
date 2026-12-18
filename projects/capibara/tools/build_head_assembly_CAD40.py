@@ -248,42 +248,6 @@ def build(original,sites,obstacles,locs,report,preview=False):
                 print(f'{role} cutter phase {phase}: {e}',flush=True)
         else:
             raise ValueError(f'{role}: all bounded cutter phases rejected')
-    # Local relief against the immutable printed body. Never accept a cut
-    # that compromises a magnet floor, rim or mesh integrity.
-    body=trimesh.Trimesh(*obstacles['Body_upper'],process=False)
-    if not body.is_volume:
-        raise ValueError('Body_upper is not a closed volume')
-    relief_audit=report.setdefault('body_relief',{})
-    for role in ('mask','helmet'):
-        m=result[role]
-        initial=intersection_volume(m,body)
-        if initial<=.01: continue
-        # Sample clearance in six axial directions plus the original body.
-        # This is a sampled allowance, not a certified Euclidean offset.
-        cutters=[body]
-        for axis in np.eye(3):
-            for sign in (-1,1):
-                shifted=body.copy()
-                shifted.apply_translation(axis*sign*.3)
-                cutters.append(shifted)
-        trial=m
-        for cutter in cutters:
-            if intersection_volume(trial,cutter)>.0001:
-                trial=trimesh.boolean.difference([trial,cutter],engine='manifold')
-        relief_audit[role]=dict(initial_mm3=float(initial),
-            removed_mm3=float(m.volume-trial.volume),
-            sampled_clearance_mm=.3)
-        trial=checked_stage(trial,role+'_body_relief',report)
-        for p in sites:
-            verify(trial,p,role,report)
-        residual=[float(intersection_volume(trial,c)) for c in cutters]
-        relief_audit[role]['residual_mm3']=residual
-        if max(residual)>.01: raise ValueError('Body relief residual '+role)
-        result[role]=trial
-    if preview:
-        report['removal']={'status':'not evaluated'}
-        report['pockets_cut']=True
-        return result
     collisions=[]
     audit=report.setdefault('collision_audit',{})
     for role,m in result.items():
@@ -309,7 +273,7 @@ def build(original,sites,obstacles,locs,report,preview=False):
         baseline_mm3=float(intersection_volume(original['mask'],original['helmet'])))
     if pair_volume>.001: collisions.append('mask/helmet')
     if collisions: raise ValueError('Collision '+', '.join(collisions))
-    report['removal']=geometry_check(result,obstacles)
+    report['removal']=geometry_check(result,obstacles) if not preview else {'status':'not evaluated'}
     return result
 
 def main(project,out,do_build,preview=False):
@@ -326,17 +290,33 @@ def main(project,out,do_build,preview=False):
         audit.write_text(json.dumps(report,indent=2),encoding='utf-8')
         print(json.dumps(report,indent=2),flush=True)
     if do_build and out.exists(): raise FileExistsError(out)
-    sites=[]
-    for side in (-1,1):
-        x,z,yaw,pitch=side*20.,92.5,-25,0
-        t=frame(side,yaw,pitch)
-        ml,hl=[locator(local_data(data(original[k]),t)) for k in ('mask','helmet')]
-        m=roots(ml,x,z,'mask');h=roots(hl,x,z,'helmet')
-        if min(len(m),len(h))<12: raise ValueError('Directed site has insufficient root samples')
-        mid=(float(np.median(m[:,1]))+float(np.median(h[:,1])))/2
-        sites.append(dict(x=x,z=z,yaw=yaw,pitch=pitch,frame=t.tolist(),mask_face=mid-GAP/2,helmet_face=mid+GAP/2,mask_roots=m.tolist(),helmet_roots=h.tolist()))
-    left,right=[sites[0]],[sites[1]]
-    pairs=[(0.,*sites)]
+    pairs=[]
+    body_mesh=trimesh.Trimesh(*obstacles['Body_upper'],process=False)
+    # Move the paired seats laterally while keeping their common axis.
+    # Screen the complete cylindrical seat envelope before expensive booleans.
+    for offset in (1.,2.,3.,4.,5.,6.):
+        sites=[]
+        for side in (-1,1):
+            x,z,yaw,pitch=side*(20.+offset),92.5,-25,0
+            t=frame(side,yaw,pitch)
+            ml,hl=[locator(local_data(data(original[k]),t)) for k in ('mask','helmet')]
+            m=roots(ml,x,z,'mask');h=roots(hl,x,z,'helmet')
+            if min(len(m),len(h))<12: break
+            mid=(float(np.median(m[:,1]))+float(np.median(h[:,1])))/2
+            p=dict(x=x,z=z,yaw=yaw,pitch=pitch,frame=t.tolist(),mask_face=mid-GAP/2,helmet_face=mid+GAP/2,mask_roots=m.tolist(),helmet_roots=h.tolist())
+            clear=True
+            for role,sign in (('mask',-1),('helmet',1)):
+                face=p[role+'_face']
+                lo,hi=sorted((face,face+sign*(DEPTH+FLOOR+.15)))
+                envelope=cylinder(x,z,lo-.3,hi+.3,R+RIM+.3)
+                envelope.apply_transform(t)
+                if intersection_volume(envelope,body_mesh)>.001:
+                    clear=False;break
+            if not clear: break
+            sites.append(p)
+        if len(sites)==2: pairs.append((offset,*sites))
+    left=[p[1] for p in pairs];right=[p[2] for p in pairs]
+    report['screened_offsets_mm']=[p[0] for p in pairs]
     report.update(left_count=len(left),right_count=len(right),candidate_count=len(pairs),status='audit only')
     save()
     if not do_build:return

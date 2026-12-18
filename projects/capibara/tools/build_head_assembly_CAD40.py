@@ -28,7 +28,7 @@ MAX_SPAN=9.
 BOND=.45
 MAX_SILHOUETTE_CHANGE=3.0
 
-def removal_check(result,obstacles,report):
+def removal_check(result,obstacles,report,original):
     # Preserve the static checks; only extend the rigid extraction paths.
     try:
         return geometry_check(result,obstacles)
@@ -48,6 +48,10 @@ def removal_check(result,obstacles,report):
         paths[f'rotate_{angle}']=[(0,0,0),(0,0,angle),(30,0,angle)]
         paths[f'combined_{angle}']=[(0,0,0),(1,1,angle),(4,3,angle),(30,3,angle)]
     audit=report.setdefault('extended_removal_audit',{})
+    report.setdefault('removal_candidate_audits',[]).append(audit)
+    audit={}
+    report['removal_candidate_audits'][-1]=audit
+    report['extended_removal_audit']=audit
     for label,points in paths.items():
         blocker=None
         count=0
@@ -69,6 +73,16 @@ def removal_check(result,obstacles,report):
                         overlap=volume>.001
                     if overlap:
                         blocker=dict(part=name,dy=float(dy),dz=float(dz),angle_deg=float(angle),overlap_mm3=volume)
+                        if name=='helmet' and volume is not None:
+                            hit=trimesh.boolean.intersection([moved,other],engine='manifold')
+                            blocker['bounds_mm']=hit.bounds.tolist()
+                            blocker['original_helmet_overlap_mm3']=float(intersection_volume(moved,original['helmet']))
+                            base_mask=original['mask'].copy()
+                            base_mask.apply_transform(trimesh.transformations.rotation_matrix(np.deg2rad(angle),[1,0,0],pivot))
+                            base_mask.apply_translation([0,-dy,dz])
+                            blocker['original_pair_overlap_mm3']=float(intersection_volume(base_mask,original['helmet']))
+                            blocker['original_mask_vs_modified_helmet_mm3']=float(intersection_volume(base_mask,other))
+                            blocker['components']=[dict(volume_mm3=float(p.volume),bounds_mm=p.bounds.tolist()) for p in hit.split(only_watertight=False)]
                         break
                 if blocker: break
             if blocker: break
@@ -359,7 +373,7 @@ def build(original,sites,obstacles,locs,report,preview=False):
         baseline_mm3=float(intersection_volume(original['mask'],original['helmet'])))
     if pair_volume>.001: collisions.append('mask/helmet')
     if collisions: raise ValueError('Collision '+', '.join(collisions))
-    report['removal']=removal_check(result,obstacles,report) if not preview else {'status':'not evaluated'}
+    report['removal']=removal_check(result,obstacles,report,original) if not preview else {'status':'not evaluated'}
     return result
 
 def main(project,out,do_build,preview=False):

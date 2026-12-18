@@ -28,6 +28,56 @@ MAX_SPAN=9.
 BOND=.45
 MAX_SILHOUETTE_CHANGE=3.0
 
+def removal_check(result,obstacles,report):
+    # Preserve the static checks; only extend the rigid extraction paths.
+    try:
+        return geometry_check(result,obstacles)
+    except ValueError as e:
+        if not str(e).startswith('Removal blocked:'): raise
+        report['initial_removal_failure']=str(e)
+    mask=result['mask']
+    others={**{k:trimesh.Trimesh(*d,process=False) for k,d in obstacles.items()},
+            'helmet':result['helmet']}
+    pivot=np.array([0.,float(mask.bounds[0,1]+mask.bounds[1,1])/2,
+                    float(mask.bounds[1,2])])
+    radius=float(np.max(np.linalg.norm(mask.vertices-pivot,axis=1)))
+    paths={}
+    for dz in (1.,2.,4.,6.):
+        paths[f'lift_{dz}']=[(0,0,0),(0,dz,0),(30,dz,0)]
+    for angle in (5.,-5.,10.,-10.,20.,-20.):
+        paths[f'rotate_{angle}']=[(0,0,0),(0,0,angle),(30,0,angle)]
+        paths[f'combined_{angle}']=[(0,0,0),(1,1,angle),(4,3,angle),(30,3,angle)]
+    audit=report.setdefault('extended_removal_audit',{})
+    for label,points in paths.items():
+        blocker=None
+        count=0
+        for a,b in zip(points,points[1:]):
+            delta=np.subtract(b,a)
+            steps=max(1,int(np.ceil((np.linalg.norm(delta[:2])+radius*abs(np.deg2rad(delta[2])))/.25)))
+            for dy,dz,angle in np.linspace(a,b,steps+1)[1:]:
+                moved=mask.copy()
+                moved.apply_transform(trimesh.transformations.rotation_matrix(np.deg2rad(angle),[1,0,0],pivot))
+                moved.apply_translation([0,-dy,dz])
+                count+=1
+                for name,other in others.items():
+                    if not other.is_volume:
+                        from cad32_magnet_audit import pair
+                        overlap=bool(pair(data(moved),data(other))['overlap_points'])
+                        volume=None
+                    else:
+                        volume=intersection_volume(moved,other)
+                        overlap=volume>.001
+                    if overlap:
+                        blocker=dict(part=name,dy=float(dy),dz=float(dz),angle_deg=float(angle),overlap_mm3=volume)
+                        break
+                if blocker: break
+            if blocker: break
+        audit[label]=dict(samples=count,blocker=blocker)
+        if blocker is None:
+            return dict(path=label,checkpoints_mm_deg=points,pivot_mm=pivot.tolist(),
+                        samples=count,max_vertex_step_mm=.25,continuous_certification=False)
+    raise ValueError('Removal blocked on all extended rigid paths')
+
 def structural_envelope(boss,locs):
     # Permit bounded local relief, not unrestricted exterior growth.
     maximum=0.
@@ -309,7 +359,7 @@ def build(original,sites,obstacles,locs,report,preview=False):
         baseline_mm3=float(intersection_volume(original['mask'],original['helmet'])))
     if pair_volume>.001: collisions.append('mask/helmet')
     if collisions: raise ValueError('Collision '+', '.join(collisions))
-    report['removal']=geometry_check(result,obstacles) if not preview else {'status':'not evaluated'}
+    report['removal']=removal_check(result,obstacles,report) if not preview else {'status':'not evaluated'}
     return result
 
 def main(project,out,do_build,preview=False):

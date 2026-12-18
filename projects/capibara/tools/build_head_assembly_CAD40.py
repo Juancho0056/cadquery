@@ -295,36 +295,39 @@ def main(project,out,do_build,preview=False):
     # Move the paired seats laterally while keeping their common axis.
     # Screen the complete cylindrical seat envelope before expensive booleans.
     screening=[]
-    variants=sorted([(dx,dz,yaw) for dx in (0.,2.,4.,6.) for dz in (0.,2.,4.,-2.) for yaw in (-25,-15,-35)],key=lambda v:abs(v[0])+abs(v[1])+abs(v[2]+25)*.15)
-    for offset,dz,yaw in variants:
-        sites=[]
-        record=dict(offset_mm=offset,z_offset_mm=dz,yaw=yaw,sides=[])
-        for side in (-1,1):
-            x,z,pitch=side*(20.+offset),92.5+dz,0
-            t=frame(side,yaw,pitch)
-            ml,hl=[locator(local_data(data(original[k]),t)) for k in ('mask','helmet')]
-            m=roots(ml,x,z,'mask');h=roots(hl,x,z,'helmet')
-            detail=dict(side=side,mask_roots=len(m),helmet_roots=len(h))
-            record['sides'].append(detail)
-            if min(len(m),len(h))<12:
-                detail['reason']='insufficient roots';break
-            mid=(float(np.median(m[:,1]))+float(np.median(h[:,1])))/2
-            p=dict(x=x,z=z,yaw=yaw,pitch=pitch,frame=t.tolist(),mask_face=mid-GAP/2,helmet_face=mid+GAP/2,mask_roots=m.tolist(),helmet_roots=h.tolist())
-            overlaps={}
-            for role,sign in (('mask',-1),('helmet',1)):
-                face=p[role+'_face']
-                lo,hi=sorted((face,face+sign*(DEPTH+FLOOR+.15)))
-                envelope=cylinder(x,z,lo-.3,hi+.3,R+RIM+.3)
-                envelope.apply_transform(t)
-                overlaps[role]=float(intersection_volume(envelope,body_mesh))
-            detail['envelope_overlap_mm3']=overlaps
-            if max(overlaps.values())>.001:
-                detail['reason']='body envelope overlap';break
-            detail['reason']='passed'
-            sites.append(p)
-        screening.append(record)
-        if len(sites)==2: pairs.append((offset,*sites))
-        if len(pairs)>=3: break
+    # Decouple the seat center from the original shell root footprint.
+    for anchor_dx,anchor_dz,yaw in ((2.,0.,-15),(0.,2.,-25),(0.,4.,-15)):
+        for shift in (.5,1.,1.5,2.):
+            sites=[]
+            record=dict(anchor_dx=anchor_dx,anchor_dz=anchor_dz,yaw=yaw,seat_shift_mm=shift,sides=[])
+            for side in (-1,1):
+                ax,z,pitch=side*(20.+anchor_dx),92.5+anchor_dz,0
+                x=ax+side*shift
+                t=frame(side,yaw,pitch)
+                ml,hl=[locator(local_data(data(original[k]),t)) for k in ('mask','helmet')]
+                m=roots(ml,ax,z,'mask');h=roots(hl,ax,z,'helmet')
+                detail=dict(side=side,mask_roots=len(m),helmet_roots=len(h))
+                record['sides'].append(detail)
+                if min(len(m),len(h))<12:
+                    detail['reason']='insufficient roots';break
+                mid=(float(np.median(m[:,1]))+float(np.median(h[:,1])))/2
+                p=dict(x=x,z=z,yaw=yaw,pitch=pitch,frame=t.tolist(),mask_face=mid-GAP/2,helmet_face=mid+GAP/2,mask_roots=m.tolist(),helmet_roots=h.tolist(),anchor_x=ax,seat_shift_mm=shift)
+                overlaps={}
+                for role,sign in (('mask',-1),('helmet',1)):
+                    face=p[role+'_face']
+                    lo,hi=sorted((face,face+sign*(DEPTH+FLOOR+.15)))
+                    envelope=cylinder(x,z,lo-.3,hi+.3,R+RIM+.3)
+                    envelope.apply_transform(t)
+                    overlaps[role]=float(intersection_volume(envelope,body_mesh))
+                detail['envelope_overlap_mm3']=overlaps
+                if max(overlaps.values())>.001:
+                    detail['reason']='body envelope overlap';break
+                detail['reason']='passed'
+                sites.append(p)
+            screening.append(record)
+            if len(sites)==2: pairs.append((shift,*sites))
+    pairs.sort(key=lambda p:p[0])
+    pairs=pairs[:3]
     report['site_screening']=screening
     left=[p[1] for p in pairs];right=[p[2] for p in pairs]
     report['screened_offsets_mm']=[p[0] for p in pairs]

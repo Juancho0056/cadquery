@@ -89,6 +89,26 @@ def proposals(original,side):
                     score=float(span+.02*(abs(yaw)+abs(pitch)))))
     return sorted(result,key=lambda p:p['score'])
 
+def stepped_tool(x,z,entry,face,target,phase=0.,n=96):
+    # One continuous boundary, no coincident cylinder caps.
+    theta=np.arange(n)*2*np.pi/n+np.deg2rad(phase)
+    rings=[(entry,R+RIM*.75),(face,R+RIM*.75),(face,R),(target,R)]
+    vertices=[[x+rad*np.cos(t),y,z+rad*np.sin(t)] for y,rad in rings for t in theta]
+    vertices.extend([[x,entry,z],[x,target,z]])
+    faces=[]
+    for k in range(3):
+        for i in range(n):
+            j=(i+1)%n
+            a,b=k*n+i,k*n+j
+            c,d=(k+1)*n+i,(k+1)*n+j
+            faces.extend([[a,b,d],[a,d,c]])
+    for i in range(n):
+        j=(i+1)%n
+        faces.extend([[4*n,j,i],[4*n+1,3*n+i,3*n+j]])
+    mesh=trimesh.Trimesh(vertices=vertices,faces=faces,process=False)
+    if mesh.volume<0: mesh.invert()
+    return checked(mesh)
+
 def pad(p,role,phase=0.):
     x,z=p['x'],p['z'];face=p[role+'_face']
     # Full-depth solid seat, tapered/rounded root via convex hull of sampled
@@ -111,6 +131,8 @@ def pad(p,role,phase=0.):
     if phase:
         rotation=trimesh.transformations.rotation_matrix(np.deg2rad(phase),[0,1,0],[x,0,z])
         tool.apply_transform(rotation);spot.apply_transform(rotation)
+    if role=='helmet':
+        spot=stepped_tool(x,z,entry,face,face+sign*DEPTH,phase)
     boss.apply_transform(t);tool.apply_transform(t);spot.apply_transform(t)
     return boss,tool,spot
 
@@ -140,8 +162,13 @@ def verify(m,p,role,report=None):
 def connected_cut(joined,tools,role,report):
     # Preserve manifold boolean topology; negative shells indicate enclosed cavities.
     # Never weld touching shells or discard negative cavity shells.
-    cutter=trimesh.boolean.union(tools,engine='manifold')
-    raw=trimesh.boolean.difference([joined,cutter],engine='manifold')
+    if role=='helmet':
+        raw=joined
+        for cutter in tools:
+            raw=trimesh.boolean.difference([raw,cutter],engine='manifold')
+    else:
+        cutter=trimesh.boolean.union(tools,engine='manifold')
+        raw=trimesh.boolean.difference([joined,cutter],engine='manifold')
     raw.remove_unreferenced_vertices()
     pieces=raw.split(only_watertight=False)
     report.setdefault('cut_components_mm3',{})[role]=[float(p.volume) for p in pieces]
@@ -172,12 +199,12 @@ def build(original,sites,obstacles,locs,report,preview=False):
         # Preserve the accepted exterior: add only material inside the
         # existing pad envelope, by extending the root towards original shell.
         attempts=report.setdefault('cut_attempts',{}).setdefault(role,[])
-        for phase in ((0.,) if role=='mask' else (0.,.37,1.13,2.41,3.77,5.19)):
+        for phase in ((0.,) if role=='mask' else (0.,)):
             try:
                 if phase:
                     rotated=[pad(p,role,phase) for p in sites]
                     cuts=[v[1] for v in rotated];spotfaces=[v[2] for v in rotated]
-                candidate=connected_cut(joined,[*cuts,*spotfaces],role,report)
+                candidate=connected_cut(joined,spotfaces if role=='helmet' else [*cuts,*spotfaces],role,report)
                 for p,tool in zip(sites,cuts):
                     verify(candidate,p,role,report)
                     if intersection_volume(candidate,tool)>.001: raise ValueError('Residual pocket material')

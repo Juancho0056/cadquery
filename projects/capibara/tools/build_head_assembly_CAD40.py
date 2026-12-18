@@ -181,6 +181,38 @@ def connected_cut(joined,tools,role,report):
             report['helmet_chip_cleanup']=[dict(volume_mm3=float(p.volume),
                 extents_mm=p.extents.tolist(),degenerate_faces=int(np.sum(p.area_faces<=1e-10))) for p in chips]
             raw=main
+    if role=='helmet' and np.any(raw.area_faces<=1e-10):
+        before=raw
+        # Contract only short edges belonging to the rejected triangles.
+        for limit in (1e-5, 1e-4, .001):
+            v=before.vertices.copy()
+            f=before.faces.copy()
+            parent=np.arange(len(v))
+            def root(i):
+                while parent[i]!=i:
+                    i=parent[i]
+                return i
+            for tri in f[before.area_faces<=1e-10]:
+                a,b=min(((tri[0],tri[1]),(tri[1],tri[2]),(tri[2],tri[0])),
+                        key=lambda e:np.linalg.norm(v[e[0]]-v[e[1]]))
+                a,b=root(a),root(b)
+                if a!=b and np.linalg.norm(v[a]-v[b])<=limit:
+                    parent[b]=a
+            mapped=np.array([root(i) for i in range(len(v))])
+            f=mapped[f]
+            f=f[(f[:,0]!=f[:,1])&(f[:,1]!=f[:,2])&(f[:,2]!=f[:,0])]
+            candidate=trimesh.Trimesh(vertices=v,faces=f,process=False)
+            candidate.remove_unreferenced_vertices()
+            try:
+                checked(candidate)
+                if abs(candidate.volume-before.volume)>.001: continue
+                checked_stage(candidate,role+'_repair_trial',report)
+            except (ValueError,RuntimeError):
+                continue
+            report['helmet_edge_repair']=dict(limit_mm=limit,volume_delta_mm3=float(candidate.volume-before.volume),
+                faces_removed=int(len(before.faces)-len(candidate.faces)))
+            raw=candidate
+            break
     return checked_stage(raw,role+'_cut',report)
 
 def build(original,sites,obstacles,locs,report,preview=False):

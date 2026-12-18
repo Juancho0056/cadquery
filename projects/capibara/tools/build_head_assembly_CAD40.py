@@ -252,11 +252,31 @@ def build(original,sites,obstacles,locs,report,preview=False):
         report['removal']={'status':'not evaluated'}
         report['pockets_cut']=True
         return result
+    collisions=[]
+    audit=report.setdefault('collision_audit',{})
     for role,m in result.items():
         for name,d in obstacles.items():
             other=trimesh.Trimesh(*d,process=False)
-            if other.is_volume and intersection_volume(m,other)>.01: raise ValueError('Collision '+role+'/'+name)
-    if intersection_volume(result['mask'],result['helmet'])>.001: raise ValueError('Mask/helmet collision')
+            if not other.is_volume:
+                audit[role+'/'+name]={'status':'obstacle not a closed volume'}
+                continue
+            current=intersection_volume(m,other)
+            if current>.01:
+                baseline=intersection_volume(original[role],other)
+                overlap=trimesh.boolean.intersection([m,other],engine='manifold')
+                added=trimesh.boolean.difference([m,original[role]],engine='manifold')
+                introduced=intersection_volume(added,other) if len(added.faces) else 0.
+                audit[role+'/'+name]=dict(baseline_mm3=float(baseline),
+                    current_mm3=float(current),introduced_mm3=float(introduced),
+                    bounds_mm=overlap.bounds.tolist(),
+                    components=[dict(volume_mm3=float(p.volume),bounds_mm=p.bounds.tolist())
+                                for p in overlap.split(only_watertight=False)])
+                collisions.append(role+'/'+name)
+    pair_volume=intersection_volume(result['mask'],result['helmet'])
+    audit['mask/helmet']=dict(current_mm3=float(pair_volume),
+        baseline_mm3=float(intersection_volume(original['mask'],original['helmet'])))
+    if pair_volume>.001: collisions.append('mask/helmet')
+    if collisions: raise ValueError('Collision '+', '.join(collisions))
     report['removal']=geometry_check(result,obstacles)
     return result
 

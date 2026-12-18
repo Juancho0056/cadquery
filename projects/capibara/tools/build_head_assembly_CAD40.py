@@ -248,6 +248,39 @@ def build(original,sites,obstacles,locs,report,preview=False):
                 print(f'{role} cutter phase {phase}: {e}',flush=True)
         else:
             raise ValueError(f'{role}: all bounded cutter phases rejected')
+    # Bounded local relief of the added reinforcement, never of the original shell.
+    initial_pair=intersection_volume(result['mask'],result['helmet'])
+    report['pair_relief_attempts']=[]
+    if .001<initial_pair<=5.:
+        for role,opposite in (('helmet','mask'),('mask','helmet')):
+            before=result[role]
+            for clearance in (.2,.1):
+                trial=dict(role=role,clearance_mm=clearance,initial_overlap_mm3=float(initial_pair))
+                report['pair_relief_attempts'].append(trial)
+                try:
+                    shifted=result[opposite].copy()
+                    shifted.apply_translation([0,clearance if role=='helmet' else -clearance,0])
+                    cutter=trimesh.boolean.union([result[opposite],shifted],engine='manifold')
+                    raw=trimesh.boolean.difference([before,cutter],engine='manifold')
+                    raw.remove_unreferenced_vertices()
+                    candidate=checked(raw)
+                    removed=trimesh.boolean.difference([before,candidate],engine='manifold')
+                    loss=float(before.volume-candidate.volume)
+                    original_loss=intersection_volume(removed,original[role])
+                    remaining=intersection_volume(candidate,result[opposite])
+                    trial.update(removed_mm3=loss,original_loss_mm3=float(original_loss),remaining_mm3=float(remaining))
+                    if not 0<=loss<=10. or original_loss>.001 or remaining>.001:
+                        raise ValueError('Relief exceeds protected geometry limits')
+                    for p in sites:
+                        verify(candidate,p,role,report)
+                    checked_stage(candidate,role+'_pair_relief',report)
+                    result[role]=candidate
+                    trial['status']='accepted'
+                    break
+                except (ValueError,RuntimeError) as e:
+                    trial.update(status='rejected',reason=str(e))
+            if intersection_volume(result['mask'],result['helmet'])<=.001:
+                break
     collisions=[]
     audit=report.setdefault('collision_audit',{})
     for role,m in result.items():

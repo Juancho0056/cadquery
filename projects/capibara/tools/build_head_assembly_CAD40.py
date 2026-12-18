@@ -92,6 +92,55 @@ def removal_check(result,obstacles,report,original):
                         samples=count,max_vertex_step_mm=.25,continuous_certification=False)
     raise ValueError('Removal blocked on all extended rigid paths')
 
+def frontal_relief(result,original,sites,obstacles,report):
+    # Sweep the stationary helmet backwards in mask coordinates.
+    # Collect only actual intersections, not the entire opposing shell.
+    mask,helmet=result['mask'],result['helmet']
+    audit=report['frontal_relief']=dict(samples=[],status='pending')
+    hits=[]
+    for dy in np.arange(.25,30.01,.25):
+        other=helmet.copy()
+        other.apply_translation([0,float(dy),0])
+        if intersection_volume(mask,other)<=.001: continue
+        hit=trimesh.boolean.intersection([mask,other],engine='manifold')
+        if len(hit.faces):
+            hits.append(hit)
+            audit['samples'].append(dict(dy_mm=float(dy),volume_mm3=float(hit.volume),bounds_mm=hit.bounds.tolist()))
+    if not hits: return result
+    # Small local clearance around the actual swept contact regions.
+    cutters=[]
+    for hit in hits:
+        for part in hit.split(only_watertight=False):
+            if part.volume<=1e-8: continue
+            lo,hi=part.bounds
+            extent=hi-lo+.2
+            cutter=trimesh.creation.box(extents=extent)
+            cutter.apply_translation((lo+hi)/2)
+            cutters.append(cutter)
+    if not cutters: raise ValueError('No valid swept contact cutters')
+    cutter=trimesh.boolean.union(cutters,engine='manifold')
+    raw=trimesh.boolean.difference([mask,cutter],engine='manifold')
+    raw.remove_unreferenced_vertices()
+    candidate=checked(raw)
+    loss=float(mask.volume-candidate.volume)
+    removed=trimesh.boolean.difference([mask,candidate],engine='manifold')
+    original_loss=intersection_volume(removed,original['mask'])
+    audit.update(removed_mm3=loss,original_loss_mm3=float(original_loss))
+    if not 0<=loss<=15. or original_loss>2.:
+        raise ValueError('Swept relief exceeds local material budget')
+    for p in sites: verify(candidate,p,'mask',report)
+    checked_stage(candidate,'mask_frontal_relief',report)
+    trial=dict(result,mask=candidate)
+    # Check every sampled pose against all obstacles, including the helmet.
+    for dy in np.arange(0.,30.01,.25):
+        moved=candidate.copy()
+        moved.apply_translation([0,-float(dy),0])
+        if intersection_volume(moved,helmet)>.001:
+            raise ValueError('Residual frontal interference at '+str(dy))
+    removal=geometry_check(trial,obstacles)
+    audit.update(status='accepted',removal=removal)
+    return trial
+
 def structural_envelope(boss,locs):
     # Permit bounded local relief, not unrestricted exterior growth.
     maximum=0.
@@ -373,7 +422,11 @@ def build(original,sites,obstacles,locs,report,preview=False):
         baseline_mm3=float(intersection_volume(original['mask'],original['helmet'])))
     if pair_volume>.001: collisions.append('mask/helmet')
     if collisions: raise ValueError('Collision '+', '.join(collisions))
-    report['removal']=removal_check(result,obstacles,report,original) if not preview else {'status':'not evaluated'}
+    if not preview:
+        result=frontal_relief(result,original,sites,obstacles,report)
+        report['removal']=removal_check(result,obstacles,report,original)
+    else:
+        report['removal']={'status':'not evaluated'}
     return result
 
 def main(project,out,do_build,preview=False):
@@ -427,7 +480,7 @@ def main(project,out,do_build,preview=False):
             screening.append(record)
             if len(sites)==2: pairs.append((shift,*sites))
     pairs.sort(key=lambda p:p[0])
-    pairs=pairs[:3]
+    pairs=[p for p in pairs if abs(p[1]['x']+23.)<1e-6 and p[1]['z']==92.5 and p[1]['yaw']==-15]
     report['site_screening']=screening
     left=[p[1] for p in pairs];right=[p[2] for p in pairs]
     report['screened_offsets_mm']=[p[0] for p in pairs]

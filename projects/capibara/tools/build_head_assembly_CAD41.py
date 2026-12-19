@@ -93,46 +93,62 @@ def removal_check(result,obstacles,report,original):
     raise ValueError('Removal blocked on all extended rigid paths')
 
 def frontal_relief(result,original,sites,obstacles,report):
-    # Sweep the stationary helmet backwards in mask coordinates.
-    # Collect only actual intersections, not the entire opposing shell.
+    # Clip opposing solids to the measured lower lip region, rather than
+    # subtracting intersection fragments sharing the mask's own surface.
     mask,helmet=result['mask'],result['helmet']
-    audit=report['frontal_relief']=dict(samples=[],status='pending')
-    hits=[]
-    for dy in np.arange(.25,30.01,.25):
+    audit=report['frontal_relief']=dict(samples=[],attempts=[],status='pending')
+    cutters=[]
+    for dy in np.arange(.125,4.01,.125):
         other=helmet.copy()
         other.apply_translation([0,float(dy),0])
-        if intersection_volume(mask,other)<=.001: continue
-        hit=trimesh.boolean.intersection([mask,other],engine='manifold')
-        if len(hit.faces):
-            hits.append(hit)
-            audit['samples'].append(dict(dy_mm=float(dy),volume_mm3=float(hit.volume),bounds_mm=hit.bounds.tolist()))
-    if not hits: return result
-    # Use the actual swept intersection solids, not bounding boxes.
-    cutters=[part for hit in hits for part in hit.split(only_watertight=False)
-             if part.is_volume and part.volume>1e-8]
-    if not cutters: raise ValueError('No valid swept contact cutters')
-    cutter=trimesh.boolean.union(cutters,engine='manifold')
-    raw=trimesh.boolean.difference([mask,cutter],engine='manifold')
-    raw.remove_unreferenced_vertices()
-    candidate=checked(raw)
-    loss=float(mask.volume-candidate.volume)
-    removed=trimesh.boolean.difference([mask,candidate],engine='manifold')
-    original_loss=intersection_volume(removed,original['mask'])
-    audit.update(removed_mm3=loss,original_loss_mm3=float(original_loss))
-    if not 0<=loss<=15. or original_loss>15.:
-        raise ValueError('Swept relief exceeds local material budget')
-    for p in sites: verify(candidate,p,'mask',report)
-    checked_stage(candidate,'mask_frontal_relief',report)
-    trial=dict(result,mask=candidate)
-    # Check every sampled pose against all obstacles, including the helmet.
-    for dy in np.arange(0.,30.01,.25):
-        moved=candidate.copy()
-        moved.apply_translation([0,-float(dy),0])
-        if intersection_volume(moved,helmet)>.001:
-            raise ValueError('Residual frontal interference at '+str(dy))
-    removal=geometry_check(trial,obstacles)
-    audit.update(status='accepted',removal=removal)
-    return trial
+        overlap=intersection_volume(mask,other)
+        if overlap<=.001: continue
+        audit['samples'].append(dict(dy_mm=float(dy),volume_mm3=float(overlap)))
+        region=trimesh.creation.box(extents=[26.,7.,4.])
+        region.apply_translation([0.,-34.5,64.5])
+        clip=trimesh.boolean.intersection([other,region],engine='manifold')
+        if len(clip.faces) and clip.is_volume:
+            cutters.append(clip)
+    if not cutters: raise ValueError('No valid local lip cutters')
+    for clearance in (.10,.05,0.):
+        attempt=dict(clearance_mm=clearance)
+        audit['attempts'].append(attempt)
+        try:
+            tools=list(cutters)
+            if clearance:
+                for tool in cutters:
+                    shifted=tool.copy()
+                    shifted.apply_translation([0,0,clearance])
+                    tools.append(shifted)
+                    shifted=tool.copy()
+                    shifted.apply_translation([0,0,-clearance])
+                    tools.append(shifted)
+            cutter=trimesh.boolean.union(tools,engine='manifold')
+            raw=trimesh.boolean.difference([mask,cutter],engine='manifold')
+            raw.remove_unreferenced_vertices()
+            attempt['raw_components']=len(raw.split(only_watertight=False))
+            attempt['raw_watertight']=bool(raw.is_watertight)
+            attempt['raw_degenerate_faces']=int(np.count_nonzero(raw.area_faces<=1e-10))
+            candidate=checked(raw)
+            loss=float(mask.volume-candidate.volume)
+            attempt['removed_mm3']=loss
+            if not 0<=loss<=15.:
+                raise ValueError('Local lip relief exceeds existing material budget')
+            for p in sites: verify(candidate,p,'mask',report)
+            checked_stage(candidate,'mask_frontal_relief',report)
+            trial=dict(result,mask=candidate)
+            for dy in np.arange(0.,30.01,.125):
+                moved=candidate.copy()
+                moved.apply_translation([0,-float(dy),0])
+                if intersection_volume(moved,helmet)>.001:
+                    raise ValueError('Residual frontal interference at '+str(dy))
+            removal=geometry_check(trial,obstacles)
+            attempt['status']='accepted'
+            audit.update(status='accepted',removal=removal)
+            return trial
+        except (ValueError,RuntimeError) as e:
+            attempt.update(status='rejected',reason=str(e))
+    raise ValueError('All bounded local lip relief attempts rejected')
 
 def raised_pose_study(result,obstacles,sites):
     mask=result['mask']

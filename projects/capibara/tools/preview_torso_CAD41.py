@@ -14,9 +14,9 @@ def main():
     if not (folder/'manifest.json').exists():raise RuntimeError('Ejecutar build_head_assembly_CAD34.py en PowerShell primero.')
     manifest=json.loads((folder/'manifest.json').read_text(encoding='utf-8'))
     if manifest['revision']!='CAD34' or manifest.get('back_revision')!='CAD25' or manifest.get('chest_revision')!='CAD22' or manifest.get('left_revision')!='CAD13' or manifest.get('right_revision')!='CAD14':raise ValueError('Wrong manifest')
-    new_folder=project/'generated'/'CAD41_review'
-    report=json.loads((new_folder/'raised_pose_study.json').read_text(encoding='utf-8'))
-    pose=next(p for p in report['poses'] if p['static_clear'] and p['angle_deg']==-30 and p['lift_mm']==12)
+    new_folder=project/'generated'/'CAD41'
+    report=json.loads((new_folder/'head_candidate.json').read_text(encoding='utf-8'))
+    if report.get('removal',{}).get('path')!='straight':raise ValueError('Missing validated frontal removal')
     refs=body(project/'master');originals=armor(project/'master')
     candidates={n:npz((project/'generated'/('CAD13' if k=='glove' else 'CAD12'))/(n+'.npz'),manifest['assets'][n]['sha256']) for k,n in manifest['left_assets'].items()}
     candidates.update({n:npz(project/'generated'/'CAD14'/(n+'.npz'),manifest['assets'][n]['sha256']) for n in manifest['right_assets'].values()})
@@ -57,7 +57,7 @@ def main():
     head_names=set(head.values())
     for role,n in head.items():
         if role in ('helmet','mask'):
-            with np.load(new_folder/(role+'.npz'),allow_pickle=False) as d:
+            with np.load(new_folder/(n+'.npz'),allow_pickle=False) as d:
                 candidates[n]=(d['vertices'],d['faces'])
         else:
             candidates[n]=npz(head_folder/(n+'.npz'),manifest['assets'][n]['sha256'])
@@ -66,7 +66,7 @@ def main():
         originals[n]=npz((folder if role=='helmet' else head_folder)/(n+'.npz'),manifest['assets'][n]['sha256'])
     oldhelmet='Casco_CAD32'
     originals[oldhelmet]=npz(head_folder/(oldhelmet+'.npz'),manifest['assets'][oldhelmet]['sha256'])
-    mask_materials=np.zeros(len(candidates[head['mask']][1]),dtype=int) # review cache has no color labels
+    with np.load(new_folder/(head['mask']+'.npz'),allow_pickle=False) as d:mask_materials=d['materials']
     with np.load(head_folder/(baseline_head['mask']+'.npz'),allow_pickle=False) as data:baseline_mask_materials=data['materials']
     if len(mask_materials)!=len(candidates[head['mask']][1]) or not np.isin(mask_materials,[0,1]).all():raise ValueError('Invalid CAD41 mask labels')
     if len(baseline_mask_materials)!=len(originals[baseline_head['mask']][1]) or not np.isin(baseline_mask_materials,[0,1]).all():raise ValueError('Invalid CAD34 mask labels')
@@ -130,9 +130,6 @@ def main():
     scenes=[]
     # Absolute world coordinates are preserved, even in detail views.
     for name,direction,center,scale,mode in [
-        ('Mascara_elevada_frontal',(0,-1,.08),(0,0,85),100,'head_raised'),
-        ('Mascara_elevada_perfil',(1,0,.05),(0,0,85),100,'head_raised'),
-        ('Mascara_elevada_oblicua',(.65,-1,.25),(0,0,85),100,'head_raised'),
         ('Plataforma_completa',(.65,-1,.22),(0,0,48),180,'platform_full'),
         ('Plataforma_frontal',(0,-1,.08),(0,0,48),180,'platform_full'),
         ('Plataforma_aislada',(.6,-1,1.4),(0,0,-19),118,'platform_only'),
@@ -286,8 +283,6 @@ def main():
                 if n in fins and mode not in ('fins','head_fins','platform_full'):continue
                 if n in caps and mode not in ('caps','head_closed','head_open'):continue
                 ob=put(n,ccol,False)
-                if mode=='head_raised' and n==head['mask']:
-                    ob.matrix_world=Matrix(pose['transform'])
         center=Vector(center);forward=Vector(direction).normalized();rot=(-forward).to_track_quat('-Z','Y')
         right=rot@Vector((1,0,0));up=rot@Vector((0,1,0))
         cd=bpy.data.cameras.new(scene.name+'_Camera');cam=bpy.data.objects.new(scene.name+'_Camera',cd);scene.collection.objects.link(cam)
@@ -295,9 +290,9 @@ def main():
         for light,pos,energy,size in [('Key',forward*80+up*65-right*40,450000,80),('Fill',forward*60+right*65,220000,65),('Rim',-forward*45+up*50,280000,55)]:
             ld=bpy.data.lights.new(light,'AREA');ld.energy=energy;ld.shape='DISK';ld.size=size
             ob=bpy.data.objects.new(light,ld);scene.collection.objects.link(ob);ob.location=center+pos;ob.rotation_euler=(center-ob.location).to_track_quat('-Z','Y').to_euler()
-        scene['status']='CAD41 review only; raised static pose, no docking or extraction approval; mask color provisional';scene['sampled_removal']=json.dumps(report.get('removal',{}));scenes.append(scene)
+        scene['status']='CAD41 sampled frontal removal validated; physical trial pending';scene['sampled_removal']=json.dumps(report.get('removal',{}));scenes.append(scene)
     if bpy.context.window:
-        bpy.context.window.scene=next(s for s in scenes if s.name.startswith('CAD41_Mascara_elevada_oblicua'))
+        bpy.context.window.scene=next(s for s in scenes if s.name.startswith('CAD41_Casco_detalle'))
         for area in bpy.context.screen.areas:
             if area.type=='VIEW_3D':area.spaces.active.region_3d.view_perspective='CAMERA';area.spaces.active.overlay.show_overlays=False;area.spaces.active.shading.type='SOLID';area.spaces.active.shading.color_type='MATERIAL'
     print('CAD41: casco y mascara sin tubos, discos en pose CAD34, resto intacto. Sin aprobacion de impresion.')

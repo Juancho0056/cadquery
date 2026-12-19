@@ -470,6 +470,31 @@ def build(original,sites,obstacles,locs,report,preview=False):
         report['removal']={'status':'not evaluated'}
     return result
 
+def export_candidate(out,result,sites,report,preview=False):
+    out.parent.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
+        folder=Path(tmp)
+        for role,m in result.items():
+            name='Casco_CAD41' if role=='helmet' else 'Mascara_CAD41'
+            payload=dict(vertices=m.vertices,faces=m.faces)
+            if role=='mask':
+                labels=mask_colors(m.vertices,m.faces)
+                if set(np.unique(labels))!={0,1}: raise ValueError('Eye material lost')
+                payload['materials']=labels
+            p=folder/(name+'.npz');np.savez_compressed(p,**payload)
+            if preview:
+                report['assets'][name]=dict(sha256=hashlib.sha256(p.read_bytes()).hexdigest(),triangles=len(m.faces))
+                continue
+            f=folder/(name+'.3mf');write_indexed_3mf(f,m,name)
+            restored=checked(read_indexed_3mf(f))
+            if not np.array_equal(restored.vertices,m.vertices) or not np.array_equal(restored.faces,m.faces):raise ValueError('3MF roundtrip changed mesh')
+            for site in sites:verify(restored,site,role)
+            report['assets'][name]=dict(sha256=hashlib.sha256(p.read_bytes()).hexdigest(),triangles=len(m.faces))
+            report['formats'][name]=dict(npz=p.name,three_mf=f.name)
+        (folder/'head_candidate.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+        out.mkdir(exist_ok=False)
+        for f in folder.iterdir():shutil.move(str(f),str(out/f.name))
+
 def main(project,out,do_build,preview=False,reuse=False):
     prior=json.loads((project/'generated'/'CAD34'/'manifest.json').read_text(encoding='utf-8'))
     if prior['revision']!='CAD34': raise ValueError('Wrong baseline')
@@ -505,6 +530,9 @@ def main(project,out,do_build,preview=False,reuse=False):
                 report.update(status='cached geometry preserved; removal pending',rejections=[str(e)])
                 save();raise SystemExit(2)
         report.update(status='cached removal candidate; physical trial pending',selected=sites)
+        if do_build:
+            report.update(assets={},formats={})
+            export_candidate(out,result,sites,report)
         save()
         return
     pairs=[]
@@ -573,29 +601,7 @@ def main(project,out,do_build,preview=False,reuse=False):
     report.update(structural_relief_mm=reliefs,removal=removal,topology_checks=topology,selected_relief_mm=None,
                   tolerance_tier_mm=None)
     report.update(status='perforated reinforcement preview; NOT PRINTABLE' if preview else 'closed-position candidate; raised position and physical trial pending',selected=sites,assets={},formats={})
-    out.parent.mkdir(parents=True,exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=out.parent) as tmp:
-        folder=Path(tmp)
-        for role,m in result.items():
-            name='Casco_CAD41' if role=='helmet' else 'Mascara_CAD41'
-            payload=dict(vertices=m.vertices,faces=m.faces)
-            if role=='mask':
-                labels=mask_colors(m.vertices,m.faces)
-                if set(np.unique(labels))!={0,1}: raise ValueError('Eye material lost')
-                payload['materials']=labels
-            p=folder/(name+'.npz');np.savez_compressed(p,**payload)
-            if preview:
-                report['assets'][name]=dict(sha256=hashlib.sha256(p.read_bytes()).hexdigest(),triangles=len(m.faces))
-                continue
-            f=folder/(name+'.3mf');write_indexed_3mf(f,m,name)
-            restored=checked(read_indexed_3mf(f))
-            if not np.array_equal(restored.vertices,m.vertices) or not np.array_equal(restored.faces,m.faces):raise ValueError('3MF roundtrip changed mesh')
-            for site in sites:verify(restored,site,role)
-            report['assets'][name]=dict(sha256=hashlib.sha256(p.read_bytes()).hexdigest(),triangles=len(m.faces))
-            report['formats'][name]=dict(npz=p.name,three_mf=f.name)
-        (folder/'head_candidate.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
-        out.mkdir(exist_ok=False)
-        for f in folder.iterdir():shutil.move(str(f),str(out/f.name))
+    export_candidate(out,result,sites,report,preview)
     save()
 
 if __name__=='__main__':
@@ -604,7 +610,7 @@ if __name__=='__main__':
     p.add_argument('--build',action='store_true')
     p.add_argument('--output',type=Path,default=project/'generated'/'CAD41')
     p.add_argument('--preview',action='store_true')
-    p.add_argument('--reuse',action='store_true',help='Audit cached geometry and removal without rebuilding seats or exporting')
+    p.add_argument('--reuse',action='store_true',help='Reuse cached seats; combine with --build to export validated candidate')
     a=p.parse_args()
     if a.preview and a.build:p.error('Choose --preview or --build')
     out=project/'generated'/'CAD41_preview' if a.preview else a.output

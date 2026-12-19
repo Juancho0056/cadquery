@@ -447,15 +447,14 @@ def build(original,sites,obstacles,locs,report,preview=False):
             np.savez_compressed(cache/(role+'.npz'),vertices=mesh.vertices,faces=mesh.faces)
         (cache/'sites.json').write_text(json.dumps(sites,indent=2),encoding='utf-8')
         report['review_cache']=str(cache)
-        report['raised_pose_study']=raised_pose_study(result,obstacles,sites)
-        (cache/'raised_pose_study.json').write_text(json.dumps(report['raised_pose_study'],indent=2),encoding='utf-8')
+        report['scope']='removable mask; four magnets; no raised docking'
         result=frontal_relief(result,original,sites,obstacles,report)
         report['removal']=removal_check(result,obstacles,report,original)
     else:
         report['removal']={'status':'not evaluated'}
     return result
 
-def main(project,out,do_build,preview=False):
+def main(project,out,do_build,preview=False,reuse=False):
     prior=json.loads((project/'generated'/'CAD34'/'manifest.json').read_text(encoding='utf-8'))
     if prior['revision']!='CAD34': raise ValueError('Wrong baseline')
     parts=load(project,prior);names=prior['head_assets']
@@ -469,6 +468,29 @@ def main(project,out,do_build,preview=False):
         audit.write_text(json.dumps(report,indent=2),encoding='utf-8')
         print(json.dumps(report,indent=2),flush=True)
     if do_build and out.exists(): raise FileExistsError(out)
+    if reuse:
+        cache=project/'generated'/'CAD41_review'
+        sites=json.loads((cache/'sites.json').read_text(encoding='utf-8'))
+        result={}
+        for role in ('mask','helmet'):
+            with np.load(cache/(role+'.npz'),allow_pickle=False) as d:
+                result[role]=checked(trimesh.Trimesh(d['vertices'],d['faces'],process=False))
+            for site in sites: verify(result[role],site,role,report)
+            checked_stage(result[role],role+'_cached',report)
+        report['scope']='removable mask; four magnets; no raised docking'
+        report['cache_reused']=True
+        try:
+            report['removal']=removal_check(result,obstacles,report,original)
+        except ValueError:
+            try:
+                result=frontal_relief(result,original,sites,obstacles,report)
+                report['removal']=removal_check(result,obstacles,report,original)
+            except (ValueError,RuntimeError) as e:
+                report.update(status='cached geometry preserved; removal pending',rejections=[str(e)])
+                save();raise SystemExit(2)
+        report.update(status='cached removal candidate; physical trial pending',selected=sites)
+        save()
+        return
     pairs=[]
     body_mesh=trimesh.Trimesh(*obstacles['Body_upper'],process=False)
     # Move the paired seats laterally while keeping their common axis.
@@ -566,7 +588,8 @@ if __name__=='__main__':
     p.add_argument('--build',action='store_true')
     p.add_argument('--output',type=Path,default=project/'generated'/'CAD41')
     p.add_argument('--preview',action='store_true')
+    p.add_argument('--reuse',action='store_true',help='Audit cached geometry and removal without rebuilding seats or exporting')
     a=p.parse_args()
     if a.preview and a.build:p.error('Choose --preview or --build')
     out=project/'generated'/'CAD41_preview' if a.preview else a.output
-    main(project,out,a.build or a.preview,a.preview)
+    main(project,out,a.build or a.preview,a.preview,a.reuse)

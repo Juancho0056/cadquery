@@ -1,0 +1,107 @@
+"""CAD50: common anatomical U-shell, split after construction. Visual prototype only."""
+import argparse,json
+from pathlib import Path
+import numpy as np
+import cadquery as cq
+import trimesh
+from cad07_body_reference import body
+from build_arm_CAD12 import build_wrist,build_gold,build_shoulder,refine,raycheck
+from build_glove_CAD13 import build as glove
+from build_arm_CAD47 import mesh
+from build_torso_CAD25 import grid
+from build_arm_union_CAD06 import BODY_MOUTH,BODY_NORMAL
+from build_shoulder_CAD11 import seats
+
+# Shared sections, not independent cavities. X is lateral, +X opens toward torso.
+Z=[29,33,38,43,48,53,58,63,68,71]
+# Inboard sampling boundary follows the arm/torso junction; editable independently.
+LIMIT=[-38,-36,-34,-32,-30,-29,-28,-27,-26,-25]
+CLEARANCE=.65
+WALL=2.4
+SEAMS=[39.6,61.4]
+GAP=.4
+def wire(z,pts):
+    return cq.Workplane('XY',origin=(0,0,z)).polyline(pts).close().val()
+def loft(rows):
+    return cq.Solid.makeLoft([wire(z,p) for z,p in rows],ruled=True)
+def box(x0,x1,y0,y1,z0,z1):
+    return cq.Solid.makeBox(x1-x0,y1-y0,z1-z0,cq.Vector(x0,y0,z0))
+def cylinder(p,d,r,h):
+    return cq.Solid.makeCylinder(r,h,cq.Vector(*p),cq.Vector(*d))
+def profiles(m):
+    outer=[];inner=[];report=[]
+    for z,limit in zip(Z,LIMIT):
+        sec=m.section(plane_origin=[0,0,z],plane_normal=[0,0,1])
+        if sec is None:raise ValueError('Missing body section '+str(z))
+        # Clip section segments at the inboard boundary, not just vertices.
+        pts=[]
+        for loop in sec.discrete:
+            for a,b in zip(loop[:-1],loop[1:]):
+                if a[0]<=limit:pts.append(a)
+                if (a[0]-limit)*(b[0]-limit)<0:
+                    pts.append(a+(b-a)*(limit-a[0])/(b[0]-a[0]))
+        if len(pts)<3:raise ValueError('No lateral arm section '+str(z))
+        p=np.asarray(pts);x=float(p[:,0].min())-CLEARANCE
+        y0=float(p[:,1].min())-CLEARANCE;y1=float(p[:,1].max())+CLEARANCE
+        # Conservative rectangular cavity with bevels outside, not inside.
+        inner.append((z,[(x,y0),(limit+8,y0),(limit+8,y1),(x,y1)]))
+        a=x-WALL;b=y0-WALL;d=y1+WALL;e=limit
+        outer.append((z,[(a,b+1),(a+1,b),(e,b),(e,d),(a+1,d),(a,d-1)]))
+        report.append(dict(z=z,x=x,ymin=y0,ymax=y1,inboard=limit))
+    # Extend cutter beyond both end faces.
+    inner=[(Z[0]-1,inner[0][1])]+inner+[(Z[-1]+1,inner[-1][1])]
+    return loft(outer).cut(loft(inner)).clean(),report
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--build',action='store_true');args=p.parse_args()
+    project=Path(__file__).resolve().parent.parent;out=project/'generated/CAD50'
+    if out.exists():raise FileExistsError(out)
+    refs=body(project/'master');v,f=refs['Body_upper']
+    shell,sections=profiles(trimesh.Trimesh(v,f,process=False))
+    old={k:refine(k,b()) for k,b in [('wrist',build_wrist),('gold',build_gold),('shoulder',build_shoulder)]}
+    # Preserve the original functional connectors locally, not the old cavities.
+    defs={'wrist':[([-58.45,-.5,35.5],[1,0,0],5.2,6),([-44.5,-7.5,38.5],[0,0,-1],5.1,10),([-49,0,25.15],[.175,0,1],9,6)],
+          'gold':[(BODY_MOUTH,BODY_NORMAL,5.2,6),([-44.5,-7.5,38.7],[0,0,1],5.1,6),([-37,-3.5,60.5],[0,0,-1],5.1,6)],
+          'shoulder':[(p,-np.asarray(d),r+.8,h+1) for _,p,d,r,h in seats()]}
+    keep={};tools={}
+    for k,rows in defs.items():
+        volumes=[]
+        for p,d,r,h in rows:
+            d=np.asarray(d,dtype=float);d/=np.linalg.norm(d);p=np.asarray(p)
+            volumes.append(cylinder(p-.5*d,d,r,h+1))
+        tools[k]=volumes
+        keep[k]=[old[k].intersect(t) for t in volumes]
+    spans={'wrist':(28,SEAMS[0]-GAP/2),'gold':(SEAMS[0]+GAP/2,SEAMS[1]-GAP/2),'shoulder':(SEAMS[1]+GAP/2,72)}
+    result={};report={'revision':'CAD50','physical_approval':False,'sections':sections,'parts':{},'status':'visual study only'}
+    for k,(a,b) in spans.items():
+        s=shell.intersect(box(-80,0,-40,40,a,b))
+        # Clear connector envelopes before restoring exact original connector material.
+        for rows in tools.values():
+            for t in rows:s=s.cut(t)
+        for t in keep[k]:
+            if t.Volume()>1e-7:s=s.fuse(t)
+        s=s.clean();result[k]=s
+        report['parts'][k]={'solids':len(s.Solids()),'valid':s.isValid(),'volume_mm3':s.Volume()}
+    lo=(-75,-25,18);shape=(201,201,241)
+    forbidden=np.zeros(shape,dtype=bool)
+    for v,f in refs.values():forbidden|=grid(v,f,lo,shape)
+    for k,s in result.items():
+        r=report['parts'][k]
+        try:
+            m=mesh(s);r['watertight']=bool(m.is_watertight);r['body_overlap']=int((grid(m.vertices,m.faces,lo,shape)&forbidden).sum())
+            r['magnet_rays']=raycheck(k,mesh(old[k]),m)
+        except Exception as e:r['validation_error']=str(e)
+    result['glove']=glove()
+    report['pair_overlap_mm3']={a+'/'+b:s.intersect(t).Volume() for a,s in result.items() for b,t in result.items() if a<b}
+    report['limitations']=['Left prototype only','Section boundaries and seam planes provisional','No extraction or physical approval','Exterior styling deferred']
+    print(json.dumps(report,indent=2))
+    if args.build:
+        out.mkdir(parents=True)
+        (out/'study.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
+        # Export explicitly labelled inspection geometry even when validation fails.
+        cq.exporters.export(shell,str(out/'INSPECT_common_shell.step'))
+        for k,s in result.items():
+            if k!='glove' and s.Volume()>0:
+                cq.exporters.export(s,str(out/('INSPECT_'+k+'.step')))
+                cq.exporters.export(s,str(out/('INSPECT_'+k+'.stl')),tolerance=.035,angularTolerance=.1)
+if __name__=='__main__':main()

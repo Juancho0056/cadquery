@@ -59,6 +59,18 @@ def profiles(meshes):
         raise ValueError('Missing intermediate anatomical section: '+str(report))
     missing=[q for q in report if q.get('missing')]
     report=[q for q in report if not q.get('missing')]
+    # End profiles are provisional design references, not measured anatomy.
+    ends={29:(-47.4,-5.2,5.2,-29),33:(-49.2,-7.5,7.5,-29),
+          63:(-46,-9.8,9.8,-31),68:(-44,-8,8,-31),71:(-43,-7,7,-31)}
+    for q in missing:
+        z=q['z']
+        if z not in ends:raise ValueError('No end design profile '+str(z))
+        x,y0,y1,limit=ends[z]
+        inner.append((z,[(x,y0),(limit+8,y0),(limit+8,y1),(x,y1)]))
+        a=x-WALL;b=y0-WALL;d=y1+WALL;e=limit
+        outer.append((z,[(a,b+1),(a+1,b),(e,b),(e,d),(a+1,d),(a,d-1)]))
+        report.append(dict(z=z,x=x,ymin=y0,ymax=y1,inboard=limit,source='provisional end design'))
+    outer.sort(key=lambda q:q[0]);inner.sort(key=lambda q:q[0]);report.sort(key=lambda q:q['z'])
     # Extend cutter beyond both end faces.
     inner=[(inner[0][0]-1,inner[0][1])]+inner+[(inner[-1][0]+1,inner[-1][1])]
     core=loft(outer).cut(loft(inner)).clean()
@@ -81,7 +93,7 @@ def main():
     if out.exists():raise FileExistsError(out)
     refs=body(project/'master');v,f=refs['Body_upper']
     shell,red,bridge,sections,missing=profiles([trimesh.Trimesh(*refs[k],process=False) for k in ('Body_upper','Hand_L')])
-    print('Measured sections:',json.dumps(sections),flush=True)
+    print('Construction sections:',json.dumps(sections),flush=True)
     print('Missing end sections:',json.dumps(missing),flush=True)
     old={k:refine(k,b()) for k,b in [('wrist',build_wrist),('gold',build_gold),('shoulder',build_shoulder)]}
     # Preserve the original functional connectors locally, not the old cavities.
@@ -110,11 +122,13 @@ def main():
     result={};report={'revision':'CAD50','physical_approval':False,'sections':sections,'missing_end_sections':missing,'nesting':{'overlap_mm':OVERLAP,'radial_clearance_mm':NEST_CLEARANCE,'red_wall_mm':RED_WALL},'parts':{},'status':'visual study only'}
     for k,(a,b) in spans.items():
         s=blanks[k]
+        if not s.Solids():raise ValueError('Empty shell before connector operations: '+k)
         # Clear connector envelopes before restoring exact original connector material.
         for rows in tools.values():
-            for t in rows:s=s.cut(t)
+            for t in rows:
+                if s.Solids() and s.intersect(t).Volume()>1e-8:s=s.cut(t)
         for t in keep[k]:
-            if t.Volume()>1e-7:s=s.fuse(t)
+            if t.Volume()>1e-7:s=s.fuse(t) if s.Solids() else t
         s=s.clean();result[k]=s
         report['parts'][k]={'solids':len(s.Solids()),'valid':s.isValid(),'volume_mm3':s.Volume()}
     lo=(-75,-25,18);shape=(201,201,241)

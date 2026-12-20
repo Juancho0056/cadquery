@@ -20,6 +20,9 @@ CLEARANCE=.65
 WALL=2.4
 SEAMS=[39.6,61.4]
 GAP=.4
+OVERLAP=3.0
+NEST_CLEARANCE=.35
+RED_WALL=2.0
 def wire(z,pts):
     return cq.Workplane('XY',origin=(0,0,z)).polyline(pts).close().val()
 def loft(rows):
@@ -50,14 +53,26 @@ def profiles(m):
         report.append(dict(z=z,x=x,ymin=y0,ymax=y1,inboard=limit))
     # Extend cutter beyond both end faces.
     inner=[(Z[0]-1,inner[0][1])]+inner+[(Z[-1]+1,inner[-1][1])]
-    return loft(outer).cut(loft(inner)).clean(),report
+    core=loft(outer).cut(loft(inner)).clean()
+    def expanded(extra):
+        rows=[]
+        for q in report:
+            a=q['x']-WALL-extra;b=q['ymin']-WALL-extra
+            d=q['ymax']+WALL+extra;e=q['inboard']
+            rows.append((q['z'],[(a,b+1),(a+1,b),(e,b),(e,d),(a+1,d),(a,d-1)]))
+        return loft(rows)
+    # Red shell surrounds the gold core with an independent assembly clearance.
+    red=expanded(NEST_CLEARANCE+RED_WALL).cut(expanded(NEST_CLEARANCE)).clean()
+    # Outside the overlap, red also carries the common anatomical inner wall.
+    bridge=expanded(NEST_CLEARANCE+RED_WALL).cut(loft(inner)).clean()
+    return core,red,bridge,report
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--build',action='store_true');args=p.parse_args()
-    project=Path(__file__).resolve().parent.parent;out=project/'generated/CAD50'
+    project=Path(__file__).resolve().parent.parent;out=project/'generated/CAD50_nested'
     if out.exists():raise FileExistsError(out)
     refs=body(project/'master');v,f=refs['Body_upper']
-    shell,sections=profiles(trimesh.Trimesh(v,f,process=False))
+    shell,red,bridge,sections=profiles(trimesh.Trimesh(v,f,process=False))
     old={k:refine(k,b()) for k,b in [('wrist',build_wrist),('gold',build_gold),('shoulder',build_shoulder)]}
     # Preserve the original functional connectors locally, not the old cavities.
     defs={'wrist':[([-58.45,-.5,35.5],[1,0,0],5.2,6),([-44.5,-7.5,38.5],[0,0,-1],5.1,10),([-49,0,25.15],[.175,0,1],9,6)],
@@ -71,10 +86,20 @@ def main():
             volumes.append(cylinder(p-.5*d,d,r,h+1))
         tools[k]=volumes
         keep[k]=[old[k].intersect(t) for t in volumes]
-    spans={'wrist':(28,SEAMS[0]-GAP/2),'gold':(SEAMS[0]+GAP/2,SEAMS[1]-GAP/2),'shoulder':(SEAMS[1]+GAP/2,72)}
-    result={};report={'revision':'CAD50','physical_approval':False,'sections':sections,'parts':{},'status':'visual study only'}
+    spans={'wrist':(28,SEAMS[0]),'gold':(SEAMS[0]-OVERLAP,SEAMS[1]+OVERLAP),'shoulder':(SEAMS[1],72)}
+    def clip(s,a,b):return s.intersect(box(-80,0,-40,40,a,b))
+    blanks={'gold':clip(shell,*spans['gold']),
+            'wrist':clip(red,*spans['wrist']).fuse(clip(shell,28,SEAMS[0]-OVERLAP-GAP)),
+            'shoulder':clip(red,*spans['shoulder']).fuse(clip(shell,SEAMS[1]+OVERLAP+GAP,72))}
+    # Bridge the radial clearance only beyond the gold ends, using a continuous band.
+    # The band is a full U-section, not a set of independent pads.
+    for k,a,b in [('wrist',SEAMS[0]-OVERLAP-GAP-1,SEAMS[0]-OVERLAP-GAP),
+                  ('shoulder',SEAMS[1]+OVERLAP+GAP,SEAMS[1]+OVERLAP+GAP+1)]:
+        band=clip(red.fuse(shell).fuse(bridge),a,b)
+        blanks[k]=blanks[k].fuse(band).clean()
+    result={};report={'revision':'CAD50','physical_approval':False,'sections':sections,'nesting':{'overlap_mm':OVERLAP,'radial_clearance_mm':NEST_CLEARANCE,'red_wall_mm':RED_WALL},'parts':{},'status':'visual study only'}
     for k,(a,b) in spans.items():
-        s=shell.intersect(box(-80,0,-40,40,a,b))
+        s=blanks[k]
         # Clear connector envelopes before restoring exact original connector material.
         for rows in tools.values():
             for t in rows:s=s.cut(t)
@@ -100,6 +125,7 @@ def main():
         (out/'study.json').write_text(json.dumps(report,indent=2),encoding='utf-8')
         # Export explicitly labelled inspection geometry even when validation fails.
         cq.exporters.export(shell,str(out/'INSPECT_common_shell.step'))
+        cq.exporters.export(red,str(out/'INSPECT_red_outer_shell.step'))
         for k,s in result.items():
             if k!='glove' and s.Volume()>0:
                 cq.exporters.export(s,str(out/('INSPECT_'+k+'.step')))

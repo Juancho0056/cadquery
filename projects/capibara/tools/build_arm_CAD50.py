@@ -31,19 +31,21 @@ def box(x0,x1,y0,y1,z0,z1):
     return cq.Solid.makeBox(x1-x0,y1-y0,z1-z0,cq.Vector(x0,y0,z0))
 def cylinder(p,d,r,h):
     return cq.Solid.makeCylinder(r,h,cq.Vector(*p),cq.Vector(*d))
-def profiles(m):
+def profiles(meshes):
     outer=[];inner=[];report=[]
     for z,limit in zip(Z,LIMIT):
-        sec=m.section(plane_origin=[0,0,z],plane_normal=[0,0,1])
-        if sec is None:raise ValueError('Missing body section '+str(z))
+        sections=[m.section(plane_origin=[0,0,z],plane_normal=[0,0,1]) for m in meshes]
+        loops=[loop for sec in sections if sec is not None for loop in sec.discrete]
         # Clip section segments at the inboard boundary, not just vertices.
         pts=[]
-        for loop in sec.discrete:
+        for loop in loops:
             for a,b in zip(loop[:-1],loop[1:]):
                 if a[0]<=limit:pts.append(a)
                 if (a[0]-limit)*(b[0]-limit)<0:
                     pts.append(a+(b-a)*(limit-a[0])/(b[0]-a[0]))
-        if len(pts)<3:raise ValueError('No lateral arm section '+str(z))
+        if len(pts)<3:
+            report.append(dict(z=z,inboard=limit,missing=True))
+            continue
         p=np.asarray(pts);x=float(p[:,0].min())-CLEARANCE
         y0=float(p[:,1].min())-CLEARANCE;y1=float(p[:,1].max())+CLEARANCE
         # Conservative rectangular cavity with bevels outside, not inside.
@@ -51,8 +53,14 @@ def profiles(m):
         a=x-WALL;b=y0-WALL;d=y1+WALL;e=limit
         outer.append((z,[(a,b+1),(a+1,b),(e,b),(e,d),(a+1,d),(a,d-1)]))
         report.append(dict(z=z,x=x,ymin=y0,ymax=y1,inboard=limit))
+    if len(outer)<3:raise ValueError('Insufficient measured lateral sections: '+str(report))
+    # Trim the shell to measured anatomy; do not invent missing end sections.
+    if any(q.get('missing') for q in report if outer[0][0]<q['z']<outer[-1][0]):
+        raise ValueError('Missing intermediate anatomical section: '+str(report))
+    missing=[q for q in report if q.get('missing')]
+    report=[q for q in report if not q.get('missing')]
     # Extend cutter beyond both end faces.
-    inner=[(Z[0]-1,inner[0][1])]+inner+[(Z[-1]+1,inner[-1][1])]
+    inner=[(inner[0][0]-1,inner[0][1])]+inner+[(inner[-1][0]+1,inner[-1][1])]
     core=loft(outer).cut(loft(inner)).clean()
     def expanded(extra):
         rows=[]
@@ -65,14 +73,16 @@ def profiles(m):
     red=expanded(NEST_CLEARANCE+RED_WALL).cut(expanded(NEST_CLEARANCE)).clean()
     # Outside the overlap, red also carries the common anatomical inner wall.
     bridge=expanded(NEST_CLEARANCE+RED_WALL).cut(loft(inner)).clean()
-    return core,red,bridge,report
+    return core,red,bridge,report,missing
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--build',action='store_true');args=p.parse_args()
     project=Path(__file__).resolve().parent.parent;out=project/'generated/CAD50_nested'
     if out.exists():raise FileExistsError(out)
     refs=body(project/'master');v,f=refs['Body_upper']
-    shell,red,bridge,sections=profiles(trimesh.Trimesh(v,f,process=False))
+    shell,red,bridge,sections,missing=profiles([trimesh.Trimesh(*refs[k],process=False) for k in ('Body_upper','Hand_L')])
+    print('Measured sections:',json.dumps(sections),flush=True)
+    print('Missing end sections:',json.dumps(missing),flush=True)
     old={k:refine(k,b()) for k,b in [('wrist',build_wrist),('gold',build_gold),('shoulder',build_shoulder)]}
     # Preserve the original functional connectors locally, not the old cavities.
     defs={'wrist':[([-58.45,-.5,35.5],[1,0,0],5.2,6),([-44.5,-7.5,38.5],[0,0,-1],5.1,10),([-49,0,25.15],[.175,0,1],9,6)],
@@ -97,7 +107,7 @@ def main():
                   ('shoulder',SEAMS[1]+OVERLAP+GAP,SEAMS[1]+OVERLAP+GAP+1)]:
         band=clip(red.fuse(shell).fuse(bridge),a,b)
         blanks[k]=blanks[k].fuse(band).clean()
-    result={};report={'revision':'CAD50','physical_approval':False,'sections':sections,'nesting':{'overlap_mm':OVERLAP,'radial_clearance_mm':NEST_CLEARANCE,'red_wall_mm':RED_WALL},'parts':{},'status':'visual study only'}
+    result={};report={'revision':'CAD50','physical_approval':False,'sections':sections,'missing_end_sections':missing,'nesting':{'overlap_mm':OVERLAP,'radial_clearance_mm':NEST_CLEARANCE,'red_wall_mm':RED_WALL},'parts':{},'status':'visual study only'}
     for k,(a,b) in spans.items():
         s=blanks[k]
         # Clear connector envelopes before restoring exact original connector material.

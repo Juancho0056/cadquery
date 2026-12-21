@@ -63,18 +63,28 @@ def main():
             for t in (shoulder,wrist,hand):
                 for offset in ((0,0,0),(.4,0,0),(-.4,0,0),(0,.4,0),(0,-.4,0),(0,0,.4),(0,0,-.4)):
                     s=s.cut(t.translate(offset))
-            # Transplant only the exact local seat geometry, including the empty bore.
-            # Do not allow the new loft to intrude into the reference mouth.
+            # Preserve the entire reference ray corridor, including empty space
+            # before the mouth and the complete floor. No subsequent bore recut.
             for p,n,length in seats:
-                envelope=cyl(4.15, length+1.0,p-.5*n,n)
+                envelope=cyl(4.6,length+4.0,p-2*n,n)
                 s=s.cut(envelope).fuse(old.intersect(envelope)).clean()
-            # Original body bore starts .35 mm before the mouth; axial bores .4.
-            for i,(p,n,length) in enumerate(seats):
-                lead=.35 if i==2 else .4
-                s=s.cut(cyl(3.1,2.95+lead,p-lead*n,n)).clean()
             m=mesh(s);a=vox(m);new=a&~vox(mesh(old))
             r.update(volume_mm3=s.Volume(),body_overlap=int((a&b).sum()),new_body_gap_mm=float(d[new].min()) if new.any() else None,neighbor_overlap={k:s.intersect(t).Volume() for k,t in [('shoulder',shoulder),('wrist',wrist),('glove',hand)]})
             if not s.isValid() or len(s.Solids())!=1 or not m.is_watertight or r['body_overlap'] or max(r['neighbor_overlap'].values())>1e-6:raise ValueError('Static gate')
+            # Keep strict reference gate; additionally report actual ray deviations.
+            from build_arm_CAD12 import locator,hit
+            aa,bb=locator(mesh(old)),locator(m)
+            diagnostics={}
+            for i,(p,n,length) in enumerate(seats):
+                u=np.cross(n,[0,1,0]);u/=np.linalg.norm(u);v=np.cross(n,u)
+                diffs=[]
+                for radius in (0,1,2,2.8,3.55):
+                    for theta in np.linspace(0,2*np.pi,32,endpoint=False):
+                        q=p+radius*(np.cos(theta)*u+np.sin(theta)*v)-.1*n
+                        x,y=hit(aa,q,n),hit(bb,q,n)
+                        diffs.append(float(np.linalg.norm(x-y)))
+                diagnostics[('lower','upper','body')[i]]=max(diffs)
+            r['seat_ray_max_mm']=diagnostics
             r['magnet_rays']=raycheck('gold',mesh(old),m)
             r['accepted']=True;candidate=s;break
         except Exception as e:r['reason']=str(e)

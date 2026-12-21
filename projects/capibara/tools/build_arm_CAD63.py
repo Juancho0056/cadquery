@@ -17,6 +17,8 @@ def main():
     project=Path(__file__).resolve().parent.parent;g=project/'generated';out=g/'CAD63'
     if out.exists():raise FileExistsError(out)
     def step(role):return cq.importers.importStep(str(g/'CAD62'/f'INSPECT_{role}_L_CAD62.step')).val()
+    if not all((g/'CAD62'/f'INSPECT_{k}_L_CAD62.step').is_file() for k in ('shoulder','gold','wrist','glove')):
+        raise SystemExit('CAD63 blocked: CAD62 has no accepted STEP assembly. Review CAD62/study.json.')
     parts={k:step(k) for k in ('shoulder','gold','wrist','glove')}
     old=parts['wrist'];gold=parts['gold']
     lo=(-65,-20,18);shape=(201,161,241);h=.25

@@ -76,7 +76,7 @@ def main():
             aa,bb=locator(mesh(old)),locator(m)
             diagnostics={}
             for i,(p,n,length) in enumerate(seats):
-                u=np.cross(n,[0,1,0]);u/=np.linalg.norm(u);v=np.cross(n,u)
+                n=np.asarray(n,dtype=float);u=np.cross(n,[0.,1.,0.]);u/=np.linalg.norm(u);v=np.cross(n,u)
                 diffs=[]
                 for radius in (0,1,2,2.8,3.55):
                     for theta in np.linspace(0,2*np.pi,32,endpoint=False):

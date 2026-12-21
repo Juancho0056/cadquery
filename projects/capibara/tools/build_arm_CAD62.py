@@ -16,7 +16,7 @@ from build_arm_union_CAD06 import loft,outline,cyl,BODY_MOUTH,BODY_NORMAL
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--build',action='store_true');args=ap.parse_args()
     project=Path(__file__).resolve().parent.parent;g=project/'generated';out=g/'CAD62'
-    if out.exists():raise FileExistsError(out)
+    if out.exists() and any(x.name!='study.json' for x in out.iterdir()):raise FileExistsError(out)
     def step(rev,role):return cq.importers.importStep(str(g/rev/f'INSPECT_{role}_L_{rev}.step')).val()
     shoulder=step('CAD55','shoulder');old=step('CAD56','gold')
     wrist=refine('wrist',build_wrist());hand=glove()
@@ -63,7 +63,15 @@ def main():
             for t in (shoulder,wrist,hand):
                 for offset in ((0,0,0),(.4,0,0),(-.4,0,0),(0,.4,0),(0,-.4,0),(0,0,.4),(0,0,-.4)):
                     s=s.cut(t.translate(offset))
-            for p,n,length in seats:s=s.cut(cyl(3.1,3.35,p-.4*n,n)).clean()
+            # Transplant only the exact local seat geometry, including the empty bore.
+            # Do not allow the new loft to intrude into the reference mouth.
+            for p,n,length in seats:
+                envelope=cyl(4.15, length+1.0,p-.5*n,n)
+                s=s.cut(envelope).fuse(old.intersect(envelope)).clean()
+            # Original body bore starts .35 mm before the mouth; axial bores .4.
+            for i,(p,n,length) in enumerate(seats):
+                lead=.35 if i==2 else .4
+                s=s.cut(cyl(3.1,2.95+lead,p-lead*n,n)).clean()
             m=mesh(s);a=vox(m);new=a&~vox(mesh(old))
             r.update(volume_mm3=s.Volume(),body_overlap=int((a&b).sum()),new_body_gap_mm=float(d[new].min()) if new.any() else None,neighbor_overlap={k:s.intersect(t).Volume() for k,t in [('shoulder',shoulder),('wrist',wrist),('glove',hand)]})
             if not s.isValid() or len(s.Solids())!=1 or not m.is_watertight or r['body_overlap'] or max(r['neighbor_overlap'].values())>1e-6:raise ValueError('Static gate')
@@ -73,7 +81,7 @@ def main():
     report['limitations']=['New exterior loft uses existing design stations; exact exterior equivalence not certified','Convex section cavity may over-clear concavities','Extraction and physical approval pending','Wrist remains reference for next reconstruction']
     print(json.dumps(report,indent=2))
     if args.build:
-        out.mkdir(parents=True);(out/'study.json').write_text(json.dumps(report,indent=2))
+        out.mkdir(parents=True,exist_ok=True);(out/'study.json').write_text(json.dumps(report,indent=2))
         if candidate is None:return
         scene=trimesh.Scene()
         for k,t in [('shoulder',shoulder),('gold',candidate),('wrist',wrist),('glove',hand)]:
